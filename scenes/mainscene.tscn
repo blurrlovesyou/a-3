@@ -1180,6 +1180,8 @@ current = true
 fov = 73.4
 script = ExtResource("3_xl61e")
 pixel_effect = NodePath("../../../PostProcessing/ColorRect")
+zoom_fov = 40.0
+computer_zoom_strength = 0.4
 
 [node name="UI" type="Control" parent="3dWorld/Player/Camera3D" unique_id=267646034]
 layout_mode = 3
@@ -1229,6 +1231,7 @@ color_blend_speed = 20.0
 [node name="interact sphere" type="Area3D" parent="3dWorld/SCREEn" unique_id=1135750166 node_paths=PackedStringArray("camera_target", "computer_screen", "interaction_label", "screen_input")]
 script = ExtResource("7_hvbcb")
 camera_target = NodePath("../Marker3D")
+camera_follow_amount = 0.3
 computer_screen = NodePath("../../../ComputerScreen/Desktop")
 interaction_label = NodePath("../../Player/Camera3D/UI/Label")
 screen_input = NodePath("..")
