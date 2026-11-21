@@ -3,7 +3,7 @@ extends Area3D
 @export_group("Camera Target")
 @export var camera_target: Marker3D #positino for camera
 @export var transition_time := 1.0
-@export var camera_follow_amount := 0.03
+@export var camera_follow_amount := 0.20
 @export var camera_follow_speed := 10.0
 
 @export_group("UI References")
@@ -68,6 +68,8 @@ func enter_computer():
 		player.is_locked_in = true
 
 	original_camera_transform = camera.global_transform
+	
+	camera.zoom_strength = camera.computer_zoom_strength
 
 	if interaction_label:
 		interaction_label.hide()
@@ -131,6 +133,7 @@ func exit_computer():
 			player.is_locked_in = false
 		is_using_computer = false
 		is_transitioning = false
+		camera.zoom_strength = 1.0
 	)
 
 
@@ -138,21 +141,27 @@ func _process(delta):
 	if not is_using_computer or is_transitioning or not computer_screen or not computer_screen.visible or not camera or not camera_target:
 		return
 
-	# Get mouse offset from the center of the screen (-0.5 to 0.5)
 	var viewport_size = get_viewport().get_visible_rect().size
 	var mouse_position = get_viewport().get_mouse_position()
 	var mouse_offset = (mouse_position / viewport_size) - Vector2(0.5, 0.5)
 
-	# Start with the marker's global rotation as the base, then apply mouse offset
 	var base_euler = camera_target.global_rotation
+
+	var default_fov: float = camera.get("default_fov") if "default_fov" in camera else camera.fov
+	var aspect: float = viewport_size.x / viewport_size.y
+	var ndc := Vector2(mouse_offset.x * 2.0, -mouse_offset.y * 2.0) # -1..1, y up
+	var t0 := tan(deg_to_rad(default_fov) * 0.5)
+	var t1 := tan(deg_to_rad(camera.fov) * 0.5)
+	var zoom_yaw := -(atan(ndc.x * aspect * t0) - atan(ndc.x * aspect * t1))
+	var zoom_pitch := atan(ndc.y * t0) - atan(ndc.y * t1)
+
 	var target_euler = base_euler + Vector3(
-		-mouse_offset.y * camera_follow_amount,
-		-mouse_offset.x * camera_follow_amount,
+		-mouse_offset.y * camera_follow_amount + zoom_pitch,
+		-mouse_offset.x * camera_follow_amount + zoom_yaw,
 		0.0
-	)
+)
 
 	var target_quat = Basis.from_euler(target_euler).get_rotation_quaternion()
 	var current_quat = camera.global_transform.basis.get_rotation_quaternion()
 
-	# Smoothly slerp to the mouse-adjusted target rotation
 	camera.global_transform.basis = Basis(current_quat.slerp(target_quat, camera_follow_speed * delta))

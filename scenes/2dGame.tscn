@@ -154,11 +154,13 @@ theme_override_constants/margin_bottom = 41
 
 [node name="Content" type="Control" parent="WEBCAMEVENT/scary terminal/Margin" unique_id=534272475]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="WEBCAMEVENT/scary terminal/Margin/Content" unique_id=1397780526]
 layout_mode = 0
 offset_right = 540.0
 offset_bottom = 266.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="WEBCAMEVENT/scary terminal/Margin/Content" unique_id=2128579846]
@@ -205,9 +207,11 @@ vertical_alignment = 1
 
 [node name="MinButton" type="TextureButton" parent="WEBCAMEVENT/scary terminal/TitleBar" unique_id=1190142121]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="CloseButton" type="TextureButton" parent="WEBCAMEVENT/scary terminal/TitleBar" unique_id=213943317]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="debugFAIL" type="Control" parent="WEBCAMEVENT" unique_id=737549676]
 visible = false
@@ -215,6 +219,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="WEBCAMEVENT/debugFAIL" unique_id=26812053]
 layout_mode = 0
@@ -258,9 +263,6 @@ theme_override_constants/margin_top = 47
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 41
 
-[node name="Content" type="Control" parent="WEBCAMEVENT/camera border/Margin" unique_id=2110855629]
-layout_mode = 2
-
 [node name="TitleBar" type="HBoxContainer" parent="WEBCAMEVENT/camera border" unique_id=1653940153]
 layout_mode = 1
 anchors_preset = 10
@@ -288,6 +290,8 @@ vertical_alignment = 1
 
 [node name="MinButton" type="TextureButton" parent="WEBCAMEVENT/camera border/TitleBar" unique_id=33689239]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="CloseButton" type="TextureButton" parent="WEBCAMEVENT/camera border/TitleBar" unique_id=257270866]
 layout_mode = 2
+mouse_filter = 2
