@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://xqvlyofn6oyr" path="res://scripts/screenbridge.gd" id="5_457mv"]
 [ext_resource type="Script" uid="uid://gaee1fubtbni" path="res://scripts/screenlight.gd" id="6_l58e3"]
 [ext_resource type="Script" uid="uid://di48w00xuy58c" path="res://scripts/screenmovement.gd" id="7_hvbcb"]
+[ext_resource type="Script" uid="uid://pfxk0huq5aph" path="res://scenes/webcamlight.gd" id="8_jifap"]
 [ext_resource type="Shader" uid="uid://n5ynkek08ftl" path="res://scripts/pixelate3d.gdshader" id="8_owwh3"]
 [ext_resource type="PackedScene" uid="uid://bww3kejbro361" path="res://scenes/2dGame.tscn" id="9_lj14v"]
 
@@ -839,6 +840,40 @@ shadow_mesh = SubResource("ArrayMesh_2e82g")
 [sub_resource type="BoxShape3D" id="BoxShape3D_2dgxd"]
 size = Vector3(0.35361814, 0.049999997, 0.35361898)
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_cnswj"]
+_surfaces = [{
+"aabb": AABB(1.882431, 0.1, -4.213574, 0.8723979, 2.5613751, 2.675469),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgADAAAAAgABAAQAAAADAAUAAAAFAAEAAgAGAAMABgAFAAMABAAGAAIAAQAFAAcAAQAHAAQABwAFAAYABAAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAD//5gDAACT2P//AAAAAGsn/////wAAaycAAP//AAD/////ZvwAAAAAAACYAwAA//8AAGb8AACT2AAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0gm03"]
+resource_name = "server"
+_surfaces = [{
+"aabb": AABB(1.882431, 0.1, -4.213574, 0.8723979, 2.5613751, 2.675469),
+"attribute_data": PackedByteArray("/9//f/+f/3//3/8//5//P/+f/z//X/8//58AAP9fAAD/n////1////+f/7//X/+//1//f/8f/3//X/8//x//P/+f/3//X/9//5//P/9f/z//n/+//1//v/+f/3//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAD//5gDh/6T2P//AACH/msn/////4f+/////2b8h/7/////ZvwGwP//AABm/AbAayf/////BsBrJwAA//8GwGsn/////yTUaycAAP//JNQAAP//mAMk1AAAAACYAyTUk9gAAAAABsAAAAAAmAMGwP//AABm/AbAaycAAP//BsCT2P//AACJ1pPYAAAAAInW/////2b8idb//wAAZvyJ1gAA//+YA4f+AAAAAJgDh/6T2P//AACH/pPYAAAAAIf+m4Exv5uBMb+bgTG/m4ExvxoDGgMaAxoDGgMaAxoDGgMP1g/WD9YP1g/WD9YP1g/WMgbmfDIG5nwyBuZ8MgbmfGIrYitiK2IrYitiK2IrYivNwM3AzcDNwM3AzcDNwM3A")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_cnswj")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gyya"]
+size = Vector3(0.8723979, 2.5613751, 2.675469)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_fg81w"]
 _surfaces = [{
 "aabb": AABB(-2.706797, 0.2, -2.135225, 0.46625185, 0.049999997, 0.46625102),
@@ -877,40 +912,6 @@ size = Vector3(0.46625185, 0.049999997, 0.46625102)
 radius = 0.3
 height = 1.5
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_cnswj"]
-_surfaces = [{
-"aabb": AABB(1.882431, 0.1, -4.213574, 0.8723979, 2.5613751, 2.675469),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAgADAAAAAgABAAQAAAADAAUAAAAFAAEAAgAGAAMABgAFAAMABAAGAAIAAQAFAAcAAQAHAAQABwAFAAYABAAHAAYA"),
-"name": "Material",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAD//5gDAACT2P//AAAAAGsn/////wAAaycAAP//AAD/////ZvwAAAAAAACYAwAA//8AAGb8AACT2AAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_0gm03"]
-resource_name = "server"
-_surfaces = [{
-"aabb": AABB(1.882431, 0.1, -4.213574, 0.8723979, 2.5613751, 2.675469),
-"attribute_data": PackedByteArray("/9//f/+f/3//3/8//5//P/+f/z//X/8//58AAP9fAAD/n////1////+f/7//X/+//1//f/8f/3//X/8//x//P/+f/3//X/9//5//P/9f/z//n/+//1//v/+f/3//X/9/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"name": "Material",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAD//5gDh/6T2P//AACH/msn/////4f+/////2b8h/7/////ZvwGwP//AABm/AbAayf/////BsBrJwAA//8GwGsn/////yTUaycAAP//JNQAAP//mAMk1AAAAACYAyTUk9gAAAAABsAAAAAAmAMGwP//AABm/AbAaycAAP//BsCT2P//AACJ1pPYAAAAAInW/////2b8idb//wAAZvyJ1gAA//+YA4f+AAAAAJgDh/6T2P//AACH/pPYAAAAAIf+m4Exv5uBMb+bgTG/m4ExvxoDGgMaAxoDGgMaAxoDGgMP1g/WD9YP1g/WD9YP1g/WMgbmfDIG5nwyBuZ8MgbmfGIrYitiK2IrYitiK2IrYivNwM3AzcDNwM3AzcDNwM3A")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_cnswj")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8gyya"]
-size = Vector3(0.8723979, 2.5613751, 2.675469)
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_5i0pt"]
 size = Vector2(0.2, 0.15)
 
@@ -931,6 +932,21 @@ emission_texture = SubResource("ViewportTexture_fl65m")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3ek7m"]
 size = Vector3(0.2, 0.001, 0.15)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5i0pt"]
+radius = 0.003
+height = 0.001
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bw6rn"]
+metallic = 1.0
+metallic_specular = 1.0
+roughness = 0.06
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 1.59
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ipo6b"]
+emission_enabled = true
+emission = Color(18.892157, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i0pt"]
 shader = ExtResource("8_owwh3")
@@ -1133,6 +1149,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.473671, 0.17500001, -1.902
 [node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/pizza_001/StaticBody3D" unique_id=1599722725]
 shape = SubResource("BoxShape3D_2dgxd")
 
+[node name="server" type="MeshInstance3D" parent="3dWorld/room" unique_id=1321260939]
+mesh = SubResource("ArrayMesh_0gm03")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="3dWorld/room/server" unique_id=1920178519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.31863, 1.3806876, -2.8758395)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/server/StaticBody3D" unique_id=784282315]
+shape = SubResource("BoxShape3D_8gyya")
+
 [node name="pizza_002" type="MeshInstance3D" parent="3dWorld/room" unique_id=1952484089]
 mesh = SubResource("ArrayMesh_mj8x5")
 
@@ -1177,15 +1202,6 @@ text = "[press 'e' to interact]"
 script = ExtResource("4_0o2or")
 dot_size = 4
 
-[node name="server" type="MeshInstance3D" parent="3dWorld" unique_id=1321260939]
-mesh = SubResource("ArrayMesh_0gm03")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="3dWorld/server" unique_id=1920178519]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.31863, 1.3806876, -2.8758395)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/server/StaticBody3D" unique_id=784282315]
-shape = SubResource("BoxShape3D_8gyya")
-
 [node name="SCREEn" type="MeshInstance3D" parent="3dWorld" unique_id=1515653434 node_paths=PackedStringArray("sub_viewport", "screen_area")]
 transform = Transform3D(-1, -8.609463e-08, -1.5180811e-08, 5.4954423e-09, 0.11139929, -0.99377584, 8.7249894e-08, -0.99377584, -0.11139929, -0.013079576, 1.0301888, 1.6665233)
 layers = 16384
@@ -1228,6 +1244,19 @@ collision_layer = 524288
 transform = Transform3D(1, -7.1054274e-15, -8.881784e-16, 0, 1, 0, -8.881784e-16, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_3ek7m")
 
+[node name="webcam" type="MeshInstance3D" parent="3dWorld/SCREEn" unique_id=1377847670]
+transform = Transform3D(1, -9.2370556e-14, -2.6645353e-15, 0, 1, 0, -8.881784e-16, 0, 1, 0, 0.01881504, -0.08506441)
+layers = 16385
+mesh = SubResource("SphereMesh_5i0pt")
+surface_material_override/0 = SubResource("StandardMaterial3D_bw6rn")
+
+[node name="webcamlight" type="MeshInstance3D" parent="3dWorld/SCREEn/webcam" unique_id=765485310]
+transform = Transform3D(1, -2.4868996e-13, -4.440892e-15, 0, 1, 0, -8.881784e-16, 0, 1, -0.0069034146, -0.00042450428, 0.00049877167)
+layers = 16384
+mesh = SubResource("SphereMesh_5i0pt")
+surface_material_override/0 = SubResource("StandardMaterial3D_ipo6b")
+script = ExtResource("8_jifap")
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1599240723]
 
 [node name="ColorRect" type="ColorRect" parent="PostProcessing" unique_id=488072489]
@@ -1243,3 +1272,8 @@ size = Vector2i(1024, 768)
 render_target_update_mode = 4
 
 [node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
+
+[connection signal="webcam_ended" from="ComputerScreen/Desktop/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
+[connection signal="webcam_started" from="ComputerScreen/Desktop/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
+
+[editable path="ComputerScreen/Desktop"]
