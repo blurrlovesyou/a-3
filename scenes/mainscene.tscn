@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://bm8h2h4lummlo"]
 
 [ext_resource type="Texture2D" uid="uid://dm1u6raq3trbg" path="res://texture/view.png" id="1_bw6rn"]
+[ext_resource type="Texture2D" uid="uid://clwncprle7tej" path="res://texture/physicaltexture/note1.png" id="2_0o2or"]
 [ext_resource type="Script" uid="uid://bgp2s1l1dg7le" path="res://scripts/player.gd" id="2_jifap"]
+[ext_resource type="Texture2D" uid="uid://dt4j3wvqge4sh" path="res://texture/physicaltexture/note2.png" id="3_457mv"]
 [ext_resource type="Script" uid="uid://7bl2j2mf2bit" path="res://scripts/camera_3d.gd" id="3_xl61e"]
 [ext_resource type="Script" uid="uid://0mjrfh1pckd0" path="res://scripts/dot.gd" id="4_0o2or"]
 [ext_resource type="Script" uid="uid://xqvlyofn6oyr" path="res://scripts/screenbridge.gd" id="5_457mv"]
@@ -531,6 +533,21 @@ shadow_mesh = SubResource("ArrayMesh_ci4ge")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8bn17"]
 size = Vector3(0.22999999, 0.24547106, 0.23204494)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l58e3"]
+albedo_texture = ExtResource("2_0o2or")
+metallic_specular = 0.0
+roughness = 0.0
+uv1_scale = Vector3(3, 2, 3.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5i0pt"]
+size = Vector3(0.04, 0.04, 0.001)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvbcb"]
+albedo_texture = ExtResource("3_457mv")
+metallic_specular = 0.0
+roughness = 0.0
+uv1_scale = Vector3(3, 2, 3.08)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_v2iyo"]
 _surfaces = [{
@@ -1067,6 +1084,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012318999, 1.0102355, 1.75
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/comppart_001/StaticBody3D" unique_id=1676105030]
 shape = SubResource("BoxShape3D_8bn17")
+
+[node name="stickynote" type="MeshInstance3D" parent="3dWorld/room/comppart_001" unique_id=1277308751]
+transform = Transform3D(0.99972284, -0.023534663, 0.000595467, 0.023542194, 0.999403, -0.025286596, 0, 0.025293607, 0.9996801, 0.07035247, 0.9351058, 1.638422)
+material_override = SubResource("StandardMaterial3D_l58e3")
+mesh = SubResource("BoxMesh_5i0pt")
+
+[node name="stickynote2" type="MeshInstance3D" parent="3dWorld/room/comppart_001" unique_id=799917243]
+transform = Transform3D(0.9997549, 0.022129945, -0.0005599253, -0.022131274, 0.99975187, -0.0024927594, 0.0005046218, 0.0025045387, 0.9999967, 0.027716383, 0.93428725, 1.638422)
+material_override = SubResource("StandardMaterial3D_hvbcb")
+mesh = SubResource("BoxMesh_5i0pt")
 
 [node name="floor" type="MeshInstance3D" parent="3dWorld/room" unique_id=1800739162]
 mesh = SubResource("ArrayMesh_iw8sj")
