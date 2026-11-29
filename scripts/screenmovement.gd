@@ -10,6 +10,7 @@ extends Area3D
 @export var computer_screen: Control
 @export var interaction_label: Label
 @export var screen_input: ScreenInput
+@export var server: Server
 
 var player: CharacterBody3D = null
 var camera: Camera3D = null
@@ -62,6 +63,8 @@ func _on_body_exited(body: Node3D):
 func enter_computer():
 	is_using_computer = true
 	is_transitioning = true
+	get_tree().call_group("event_manager", "set_player_at_computer", true) #start event manager
+	
 
 	#tell player scritp to freeze
 	if "is_locked_in" in player:
@@ -99,12 +102,16 @@ func enter_computer():
 			screen_input.set_active(true)
 		is_transitioning = false
 	)
+	
+	if server.state == Server.State.OFF:
+		server.set_state(Server.State.STABLE) #turn on serverlights
 
 
 func exit_computer():
 	if not player or not camera:
 		return
-
+	
+	get_tree().call_group("event_manager", "set_player_at_computer", false) #i paused my game to be here
 	if screen_input:
 		screen_input.set_active(false)
 		

@@ -6,13 +6,12 @@ signal webcam_started
 signal webcam_ended #emitted on both success and fail
 signal succeeded
 signal failed
+signal appeared
 
 #!!! take proper look at what to select if we export as EXE
 enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 
 @export_group("Timing")
-@export var min_wait_time: float = 20.0
-@export var max_wait_time: float = 60.0
 @export var webcam_duration: float = 10.0
 @export var terminal_flash_time: float = 0.15
 #seconds at the start of the visible event where movement is ignored.
@@ -27,7 +26,6 @@ enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 
 @export_group("Controls")
 @export var terminal_control: Control
-@export var failed_control: Control
 @export var cameraborder_control: Control
 
 @export_group("Webcam View")
@@ -84,6 +82,7 @@ var _applied_mode: int = -1
 
 var _running: bool = false
 var _aborted: bool = false
+var _run_id: int = 0 #goes up on every start/stop, so old runs know to quit
 var _camera_on: bool = false #camera running (hidden or visible)
 var _good_frames: int = 0
 var _elapsed: float = 0.0
@@ -95,56 +94,59 @@ var _motion: float = 0.0
 func _ready() -> void:
 	_build_webcam_view()
 	terminal_control.hide()
-	failed_control.hide()
 	cameraborder_control.hide()
 	CameraServer.set("monitoring_feeds", true) #aks for camera permission and list feeds
+
+#called by the event manager, runs ONE webcam check
+func start() -> void:
+	if _running:
+		return
 	_running = true
 	_aborted = false
-	_run_loop()
+	_run_id += 1
+	_run_once(_run_id)
 
-func _run_loop() -> void:
-	while _running:
-		var wait_time := randf_range(minf(min_wait_time, max_wait_time), maxf(min_wait_time, max_wait_time))
-		var lead := minf(prewarm_lead_time, wait_time)
-		await get_tree().create_timer(wait_time - lead).timeout
-		if not _running:
+
+#cancels the check without success or fail
+func stop() -> void:
+	_running = false
+	_run_id += 1
+	_finish(false, true)
+	_close_camera()
+	terminal_control.hide()
+
+
+func _run_once(run_id: int) -> void:
+	var t0 := Time.get_ticks_msec()
+	await _prewarm_camera()
+	if run_id != _run_id: #keep checking as time passes
+		return
+
+	var remaining := prewarm_lead_time - (Time.get_ticks_msec() - t0) / 1000.0
+	if remaining > 0.0:
+		await get_tree().create_timer(remaining).timeout
+		if run_id != _run_id:
 			return
 
-		var t0 := Time.get_ticks_msec()
-		await _prewarm_camera()
-		if not _running: #keep checking as time passes
-			_close_camera()
-			return
+	#flash the terminal for split second (as a warning for the plaer to not move and visual style)
+	appeared.emit()
+	terminal_control.show()
+	await get_tree().create_timer(terminal_flash_time).timeout
+	if run_id != _run_id:
+		return
+	terminal_control.hide()
+	_show_webcam()
 
-		var remaining := lead - (Time.get_ticks_msec() - t0) / 1000.0
-		if remaining > 0.0:
-			await get_tree().create_timer(remaining).timeout
-			if not _running:
-				_close_camera()
-				return
+	var success: bool = await _event_finished
+	if run_id != _run_id:
+		return
+	_close_camera()
+	_running = false
 
-		#flash the terminal for split second (as a warning for the plaer to not move and visual style)
-		terminal_control.show()
-		await get_tree().create_timer(terminal_flash_time).timeout
-		terminal_control.hide()
-		
-		if not _running:
-			_close_camera()
-			return
-		_show_webcam()
-
-		var success: bool = await _event_finished
-		_close_camera()
-		if _aborted:
-			return
-
-		if success:
-			succeeded.emit()
-		else:
-			if failed_control:
-				failed_control.show()
-			failed.emit()
-			_running = false # stop after a fail
+	if success:
+		succeeded.emit()
+	else:
+		failed.emit()
 
 
 
@@ -177,13 +179,10 @@ func _activate_camera() -> void:
 	_analysis_timer = 0.0
 
 	if feeds.is_empty():
-		push_warning("WebcamEvent: no camera feed found. Running without video (motion stays 0).")
-		_feed = null
-		_cam_texture = null
-		_cbcr_texture = null
-		_texture_rect.texture = null
-		_camera_on = true
-		return
+		await get_tree().create_timer(0.5).timeout
+		if not _running: #cancelled while waiting, dont switch the camera on
+			return
+		feeds = CameraServer.feeds()
 
 	_feed = feeds[0]
 	_feed.feed_is_active = true

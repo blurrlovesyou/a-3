@@ -15,28 +15,33 @@
 [ext_resource type="Texture2D" uid="uid://b0twpep30l6ym" path="res://texture/physicaltexture/wall1.png" id="6_owwh3"]
 [ext_resource type="Script" uid="uid://di48w00xuy58c" path="res://scripts/screenmovement.gd" id="7_hvbcb"]
 [ext_resource type="Texture2D" uid="uid://d0pcqq365vkxh" path="res://texture/physicaltexture/wall3.png" id="7_owwh3"]
-[ext_resource type="Script" uid="uid://pfxk0huq5aph" path="res://scenes/webcamlight.gd" id="8_jifap"]
+[ext_resource type="Script" uid="uid://pfxk0huq5aph" path="res://scripts/webcamlight.gd" id="8_jifap"]
 [ext_resource type="Shader" uid="uid://n5ynkek08ftl" path="res://scripts/pixelate3d.gdshader" id="8_owwh3"]
 [ext_resource type="PackedScene" uid="uid://bww3kejbro361" path="res://scenes/2dGame.tscn" id="9_lj14v"]
 [ext_resource type="Texture2D" uid="uid://dhbuda0drlf5q" path="res://texture/physicaltexture/matras.png" id="10_rt53s"]
 [ext_resource type="Texture2D" uid="uid://stjntvae6y4x" path="res://texture/physicaltexture/pizza.png" id="11_w0i17"]
 [ext_resource type="Texture2D" uid="uid://b6al4msfbffmv" path="res://texture/physicaltexture/server.png" id="12_vh0bn"]
-[ext_resource type="Script" uid="uid://7dt157fttf2o" path="res://scenes/server.gd" id="14_4o78i"]
-[ext_resource type="Texture2D" uid="uid://cqetsnj6syjqr" path="res://texture/physicaltexture/serverlightsoff.png" id="14_6ravm"]
+[ext_resource type="Script" uid="uid://7dt157fttf2o" path="res://scripts/server.gd" id="14_4o78i"]
+[ext_resource type="Texture2D" uid="uid://c3nf6xgh2ii5f" path="res://texture/physicaltexture/serverlightsoff.png" id="14_6ravm"]
+[ext_resource type="Texture2D" uid="uid://ss5cs2eglrjw" path="res://texture/physicaltexture/serverlightsoff2.png" id="14_v27vk"]
 [ext_resource type="Texture2D" uid="uid://pgcunb6godbs" path="res://texture/physicaltexture/serverlightsred.png" id="15_hpv7r"]
+[ext_resource type="Texture2D" uid="uid://c0qtrjxnk3vk1" path="res://texture/physicaltexture/serverlightsoff3.png" id="16_3ocru"]
 [ext_resource type="Texture2D" uid="uid://uqvbopcnxkwf" path="res://texture/physicaltexture/serverlights2.png" id="16_q3hll"]
 [ext_resource type="Texture2D" uid="uid://di3tekp01ww1x" path="res://texture/physicaltexture/serverlights3.png" id="17_gejso"]
+[ext_resource type="Texture2D" uid="uid://mxg2acpjltas" path="res://texture/physicaltexture/serverlightsoff4.png" id="17_pklhh"]
 [ext_resource type="Texture2D" uid="uid://ckct5mmymab8v" path="res://texture/physicaltexture/serverlights4.png" id="18_3ou18"]
 [ext_resource type="Texture2D" uid="uid://d3pdw5ivpnf5j" path="res://texture/physicaltexture/serverlights5.png" id="19_1f2rr"]
 [ext_resource type="Texture2D" uid="uid://cmd1vqf66kfhu" path="res://texture/physicaltexture/serverlights6.png" id="20_fcesb"]
 [ext_resource type="Texture2D" uid="uid://bv8302uknrloe" path="res://texture/physicaltexture/serverlights7.png" id="21_1f2rr"]
 [ext_resource type="Texture2D" uid="uid://c3h27fifvawb" path="res://texture/physicaltexture/serverlights8.png" id="22_fcesb"]
 [ext_resource type="Texture2D" uid="uid://bppdbi2t8gum3" path="res://texture/physicaltexture/serverlights9.png" id="23_i3302"]
-[ext_resource type="Shader" uid="uid://dfaqtskjwis3t" path="res://scenes/datacenter.gdshader" id="31_1jyyk"]
+[ext_resource type="Shader" uid="uid://dfaqtskjwis3t" path="res://scripts/datacenter.gdshader" id="31_1jyyk"]
 [ext_resource type="Texture2D" uid="uid://cdf7o1syp4n4o" path="res://texture/skyboxxparalexlayer1.png" id="31_jtb7t"]
 [ext_resource type="Texture2D" uid="uid://n841mu6dlpqa" path="res://texture/skyboxxparalexlayer2.png" id="32_pj0ys"]
-[ext_resource type="Texture2D" uid="uid://b5op7gkvg7mgo" path="res://texture/skyboxxparalexlayer3.2.png" id="33_jtb7t"]
+[ext_resource type="Texture2D" uid="uid://c5isdia0r7wg2" path="res://texture/skyboxxparalexlayer3.2.png" id="33_jtb7t"]
 [ext_resource type="Texture2D" uid="uid://dx50yhbg5fkj2" path="res://texture/skyboxsinglepowerline.png" id="34_pj0ys"]
+[ext_resource type="Script" uid="uid://x0qijdm6b1qo" path="res://scripts/puslelight.gd" id="35_fq3y7"]
+[ext_resource type="VideoStream" uid="uid://ccwvnynjntnvj" path="res://texture/sscomp (1).ogv" id="38_rnjso"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -1160,6 +1165,9 @@ albedo_color = Color(0.3534, 0.41837996, 0.57, 1)
 albedo_texture = ExtResource("4_457mv")
 metallic_specular = 0.0
 uv1_scale = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fq3y7"]
+size = Vector3(0.339135, 0.028419018, 0.3682289)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_t5grx"]
 _surfaces = [{
@@ -2471,7 +2479,7 @@ render_priority = 0
 shader = ExtResource("31_1jyyk")
 shader_parameter/cloud_noise = SubResource("NoiseTexture2D_1jyyk")
 shader_parameter/dark_color = Color(0.06, 0.07, 0.09, 1)
-shader_parameter/mid_color = Color(1, 1, 1, 1)
+shader_parameter/mid_color = Color(1, 1, 0.9137255, 1)
 shader_parameter/scroll_speed = Vector2(0.003, 0.003)
 shader_parameter/noise_scale = 1.5
 shader_parameter/edge_softness = 2.2
@@ -2525,12 +2533,30 @@ height = 300.0
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
+albedo_color = Color(0.35343763, 0.35343757, 0.3534376, 1)
 albedo_texture = ExtResource("34_pj0ys")
 metallic = 1.0
 metallic_specular = 1.0
-roughness = 0.47
+roughness = 0.58
 uv1_scale = Vector3(-1.41, 0.9, -1.41)
 uv1_offset = Vector3(0.22, 0.089, 0)
+
+[sub_resource type="Gradient" id="Gradient_fq3y7"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.18816389, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w4djq"]
+gradient = SubResource("Gradient_fq3y7")
+fill_from = Vector2(0.6303419, 0.39529914)
+fill_to = Vector2(0.57051283, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wun55"]
+transparency = 1
+albedo_texture = SubResource("GradientTexture2D_w4djq")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rx28a"]
+size = Vector2(456.24, 126.58)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i0pt"]
 shader = ExtResource("8_owwh3")
@@ -2771,7 +2797,8 @@ material_override = SubResource("StandardMaterial3D_jtb7t")
 mesh = SubResource("ArrayMesh_0gm03")
 script = ExtResource("14_4o78i")
 material = SubResource("StandardMaterial3D_jtb7t")
-off_texture = ExtResource("14_6ravm")
+state = 0
+off_textures = Array[Texture2D]([ExtResource("14_v27vk"), ExtResource("14_6ravm"), ExtResource("16_3ocru"), ExtResource("17_pklhh")])
 red_texture = ExtResource("15_hpv7r")
 stable_textures = Array[Texture2D]([ExtResource("16_q3hll"), ExtResource("17_gejso"), ExtResource("18_3ou18"), ExtResource("19_1f2rr"), ExtResource("20_fcesb"), ExtResource("21_1f2rr"), ExtResource("22_fcesb"), ExtResource("23_i3302")])
 stable_interval = 0.08
@@ -2803,6 +2830,12 @@ shape = SubResource("BoxShape3D_x1mr1")
 [node name="chairpart" type="MeshInstance3D" parent="3dWorld/room/a-3chair+cables" unique_id=1394265159]
 mesh = SubResource("ArrayMesh_yju0w")
 surface_material_override/0 = SubResource("StandardMaterial3D_3ocru")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="3dWorld/room/a-3chair+cables/chairpart" unique_id=2061627034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022897512, 0.5550795, 1.2909075)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/a-3chair+cables/chairpart/StaticBody3D" unique_id=117996478]
+shape = SubResource("BoxShape3D_fq3y7")
 
 [node name="chairpart_001" type="MeshInstance3D" parent="3dWorld/room/a-3chair+cables" unique_id=1674942930]
 mesh = SubResource("ArrayMesh_a0sig")
@@ -2971,7 +3004,7 @@ fov = 73.4
 script = ExtResource("3_xl61e")
 pixel_effect = NodePath("../../../PostProcessing/ColorRect")
 zoom_fov = 40.0
-computer_zoom_strength = 0.4
+computer_zoom_strength = 0.6
 
 [node name="UI" type="Control" parent="3dWorld/Player/Camera3D" unique_id=267646034]
 layout_mode = 3
@@ -3014,22 +3047,23 @@ transform = Transform3D(1, 8.881784e-16, -5.684342e-14, 0, -4.4703484e-08, 1, -8
 
 [node name="screenlight" type="OmniLight3D" parent="3dWorld/SCREEn" unique_id=348561304 node_paths=PackedStringArray("sub_viewport")]
 transform = Transform3D(-1, 5.4954232e-09, 8.7249894e-08, -8.6094644e-08, 0.11139926, -0.9937756, -1.5180794e-08, -0.9937756, -0.11139926, -0.013079579, 0.04282403, -0.01044476)
-light_energy = 0.5
+light_energy = 0.6
 light_cull_mask = 4294950911
 shadow_enabled = true
 shadow_opacity = 0.8
-omni_range = 6.44
+omni_range = 7.0
 script = ExtResource("6_l58e3")
 sub_viewport = NodePath("../../../ComputerScreen")
 color_blend_speed = 20.0
 
-[node name="interact sphere" type="Area3D" parent="3dWorld/SCREEn" unique_id=1135750166 node_paths=PackedStringArray("camera_target", "computer_screen", "interaction_label", "screen_input")]
+[node name="interact sphere" type="Area3D" parent="3dWorld/SCREEn" unique_id=1135750166 node_paths=PackedStringArray("camera_target", "computer_screen", "interaction_label", "screen_input", "server")]
 script = ExtResource("7_hvbcb")
 camera_target = NodePath("../Marker3D")
 camera_follow_amount = 0.3
 computer_screen = NodePath("../../../ComputerScreen/Desktop")
 interaction_label = NodePath("../../Player/Camera3D/UI/Label")
 screen_input = NodePath("..")
+server = NodePath("../../room/server")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/SCREEn/interact sphere" unique_id=1482996563]
 transform = Transform3D(1, -3.5527137e-14, -2.6645353e-15, 0, 1, 0, -8.881784e-16, 0, 1, -2.3283064e-08, 0.3052193, 0.08404577)
@@ -3063,7 +3097,7 @@ material_override = SubResource("StandardMaterial3D_pn25v")
 mesh = SubResource("ArrayMesh_iw8sj")
 
 [node name="floor2" type="MeshInstance3D" parent="3dWorld/outside" unique_id=747127197]
-transform = Transform3D(500, 0, 0, 0, 1, 0, 0, 0, 500, 0.001, -78.530624, 0)
+transform = Transform3D(500, 0, 0, 0, 1, 0, 0, 0, 500, -1.3383077, 39.596024, 5.008198)
 material_override = SubResource("ShaderMaterial_1jyyk")
 mesh = SubResource("ArrayMesh_iw8sj")
 
@@ -3082,49 +3116,81 @@ transform = Transform3D(-0.92783624, 0, -0.37298778, 0, 1, 0, 0.37298778, 0, -0.
 mesh = SubResource("SphereMesh_8145v")
 surface_material_override/0 = SubResource("StandardMaterial3D_8st1d")
 
-[node name="buildingslayer4" type="MeshInstance3D" parent="3dWorld/outside" unique_id=1359542276]
-transform = Transform3D(-0.9731788, 0, 0.23004964, 0, 1, 0, -0.23004964, 0, -0.9731788, 0, 0, 0)
+[node name="powerlines" type="Node3D" parent="3dWorld/outside" unique_id=891319972]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -24.91494, -27.719852, 29.83997)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=896904135]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -172.99153, -30.517185, 59.03004)
+light_color = Color(0.75416785, 0.7650772, 0.85016876, 1)
+light_energy = 1.121
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.2
+script = ExtResource("35_fq3y7")
+min_energy = 0.2
+pulse_speed = 1.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=56538194]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -79.51161, -23.511993, 123.8517)
+light_energy = 1.121
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.3
+script = ExtResource("35_fq3y7")
+pulse_speed = 0.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=2017555679]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -111.826935, -46.72015, 138.47375)
+light_color = Color(0.6977974, 0.8007555, 1, 1)
+light_energy = 1.121
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.2
+script = ExtResource("35_fq3y7")
+min_energy = 0.0
+pulse_speed = 0.7
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=829111038]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -105.72272, -27.99614, 63.369587)
+light_color = Color(0.9999986, 0.9943399, 0.74050474, 1)
+light_energy = 1.121
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.25
+script = ExtResource("35_fq3y7")
+min_energy = 1.0
+max_energy = 3.0
+pulse_speed = 0.4
+
+[node name="buildingslayer4" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=1359542276]
+transform = Transform3D(-0.9731788, 0, 0.23004964, 0, 1, 0, -0.23004964, 0, -0.9731788, -4.3041, -8.586899, -2.9762497)
 mesh = SubResource("SphereMesh_1jyyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="3dWorld/outside" unique_id=896904135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.31497, -41.819664, 79.54428)
-visible = false
-light_energy = 1.121
-light_cull_mask = 4294950911
-omni_range = 100.0
-omni_attenuation = 0.416
-
-[node name="OmniLight3D" type="OmniLight3D" parent="3dWorld/outside/OmniLight3D" unique_id=56538194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.783936, -7.757904, 38.709152)
-light_energy = 1.121
-light_cull_mask = 4294950911
-omni_range = 100.0
-omni_attenuation = 0.416
-
-[node name="buildingslayer5" type="MeshInstance3D" parent="3dWorld/outside" unique_id=1815632919]
+[node name="buildingslayer5" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=1815632919]
 transform = Transform3D(-0.96360284, 0.2665859, -0.020025898, 0.2665283, 0.96381116, 0.005539059, 0.02077782, -1.5832484e-08, -0.9997839, -56.012337, -20.70708, 0)
-visible = false
 mesh = SubResource("SphereMesh_1jyyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
 
-[node name="buildingslayer8" type="MeshInstance3D" parent="3dWorld/outside" unique_id=288212203]
+[node name="buildingslayer8" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=288212203]
 transform = Transform3D(-0.83376986, 0.2334428, -0.5003316, 0.2665283, 0.96381116, 0.0055390433, 0.48351824, -0.12873434, -0.8658158, -64.62387, -43.01553, 14.136925)
-visible = false
 mesh = SubResource("SphereMesh_1jyyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
 
-[node name="buildingslayer7" type="MeshInstance3D" parent="3dWorld/outside" unique_id=1043254150]
+[node name="buildingslayer7" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=1043254150]
 transform = Transform3D(-0.9992489, -0.03270966, -0.020766577, -0.032702576, 0.9994652, -0.0006796345, 0.020777697, -3.4342533e-09, -0.99978393, -25.448696, -20.70708, 13.66098)
-visible = false
 mesh = SubResource("SphereMesh_1jyyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
 
-[node name="buildingslayer6" type="MeshInstance3D" parent="3dWorld/outside" unique_id=857020339]
+[node name="buildingslayer6" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=857020339]
 transform = Transform3D(-0.99865305, 0.04754544, -0.020754175, 0.047535166, 0.998869, 0.0009878873, 0.02077767, 3.4924594e-09, -0.9997838, -82.491486, 1.0952873, -41.92244)
-visible = false
 mesh = SubResource("SphereMesh_1jyyk")
 surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
+
+[node name="gradient" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=868440866]
+transform = Transform3D(0.6621254, 0.65774614, -0.35911006, 0, 0.47920114, 0.87770516, 0.74939305, -0.5811508, 0.3172913, -85.60866, -64.26666, 55.59622)
+material_override = SubResource("StandardMaterial3D_wun55")
+mesh = SubResource("PlaneMesh_rx28a")
 
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1599240723]
 
@@ -3140,11 +3206,25 @@ mouse_filter = 2
 size = Vector2i(1024, 768)
 render_target_update_mode = 4
 
-[node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
+[node name="screensaver" type="VideoStreamPlayer" parent="ComputerScreen" unique_id=665534480]
+offset_left = -150.0
+offset_right = 704.0
+offset_bottom = 480.0
+scale = Vector2(1.6, 1.6)
+mouse_filter = 2
+stream = ExtResource("38_rnjso")
+autoplay = true
+loop = true
 
-[connection signal="webcam_ended" from="ComputerScreen/Desktop/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
-[connection signal="webcam_started" from="ComputerScreen/Desktop/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
+[node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
+script = null
+
+[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="5" unique_id=2122000975 node_paths=PackedStringArray("server")]
+server = NodePath("../../../3dWorld/room/server")
+
+[connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
+[connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
 
 [editable path="ComputerScreen/Desktop"]
 [editable path="ComputerScreen/Desktop/testwindow"]
-[editable path="ComputerScreen/Desktop/wiregame"]
+[editable path="ComputerScreen/Desktop/EVENTMANAGER/games/wiregameholder"]

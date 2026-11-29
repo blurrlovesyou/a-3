@@ -1,3 +1,4 @@
+class_name Server
 extends Node3D
 
 enum State {OFF, STABLE, ERROR}
@@ -8,7 +9,7 @@ enum State {OFF, STABLE, ERROR}
 		state = value
 		_on_state_changed()
 
-@export var off_texture: Texture2D
+@export var off_textures: Array[Texture2D] = []
 @export var red_texture: Texture2D
 @export var stable_textures: Array[Texture2D] = []
 
@@ -27,10 +28,11 @@ func _process(delta: float) -> void:
 
 	match state:
 		State.OFF:
-			material.emission_texture = off_texture
+			_timer += delta
+			if _timer >= error_blink_interval:
+				_timer = 0.0
+				material.emission_texture = off_textures.pick_random()
 		State.STABLE:
-			if stable_textures.is_empty():
-				return
 			_timer += delta
 			if _timer >= stable_interval:
 				_timer = 0.0
@@ -40,7 +42,7 @@ func _process(delta: float) -> void:
 			if _timer >= error_blink_interval:
 				_timer = 0.0
 				_error_red_on = !_error_red_on
-				material.emission_texture = red_texture if _error_red_on else off_texture
+				material.emission_texture = red_texture if _error_red_on else off_textures[0]
 
 func _on_state_changed() -> void:
 	_timer = 0.0
@@ -49,7 +51,8 @@ func _on_state_changed() -> void:
 
 	match state:
 		State.OFF:
-			material.emission_texture = off_texture
+			if not off_textures.is_empty():
+				material.emission_texture = off_textures.pick_random()
 		State.STABLE:
 			if not stable_textures.is_empty():
 				material.emission_texture = stable_textures.pick_random()
