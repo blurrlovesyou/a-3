@@ -11,6 +11,7 @@ extends Area3D
 @export var interaction_label: Label
 @export var screen_input: ScreenInput
 @export var server: Server
+@export var keysmousesfx: Node3D
 
 var player: CharacterBody3D = null
 var camera: Camera3D = null
@@ -64,7 +65,7 @@ func enter_computer():
 	is_using_computer = true
 	is_transitioning = true
 	get_tree().call_group("event_manager", "set_player_at_computer", true) #start event manager
-	
+	keysmousesfx.set_player_at_computer(true)
 
 	#tell player scritp to freeze
 	if "is_locked_in" in player:
@@ -111,6 +112,7 @@ func exit_computer():
 	if not player or not camera:
 		return
 	
+	keysmousesfx.set_player_at_computer(false)
 	get_tree().call_group("event_manager", "set_player_at_computer", false) #i paused my game to be here
 	if screen_input:
 		screen_input.set_active(false)

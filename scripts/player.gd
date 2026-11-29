@@ -3,6 +3,7 @@ extends CharacterBody3D
 const SPEED = 2.0
 const SPRINT_SPEED = 3.0
 const JUMP_VELOCITY = 3.0
+const FOOTSTEPS_BUS = "footsteps"
 
 var gravity = 8.0
 
@@ -61,7 +62,7 @@ func _physics_process(delta):
 	input_dir = input_dir.normalized()
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	var current_speed = SPEED
-	walk_step_interval = 0.25
+	walk_step_interval = 0.5
 
 	if is_on_floor() and Input.is_key_pressed(KEY_SHIFT):
 		is_sprinting = true
@@ -70,7 +71,7 @@ func _physics_process(delta):
 
 	if is_sprinting:
 		current_speed = SPRINT_SPEED
-		walk_step_interval = 0.15
+		walk_step_interval = 0.3
 
 	if direction:
 		velocity.x = direction.x * current_speed
@@ -104,6 +105,7 @@ func play_random_sound(sounds: Array[AudioStream]):
 	var player = AudioStreamPlayer3D.new()
 	add_child(player)
 	player.stream = sound
-	player.volume_db = -35.0
+	player.volume_db = -20.0
+	player.bus = FOOTSTEPS_BUS
 	player.finished.connect(player.queue_free)
 	player.play()
