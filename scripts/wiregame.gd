@@ -13,7 +13,6 @@ signal game_over
 @export var pan_margin := 80.0
 @export var drag_radius := 22.0
 @export var debug_draw := false
-@export var test_start_key := KEY_CAPSLOCK   # TEMPORARY: starts/restarts the minigame while testing (KEY_NONE turns it off)
 
 @export_group("firewall")
 @export var firewall_speed := 30.0
@@ -169,13 +168,6 @@ func _reset() -> void:
 	_update_camera()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if test_start_key == KEY_NONE:
-		return
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == test_start_key:
-		start()
-
-
 # ---------- glow, hearts and overlays (built in code) ----------
 
 func _build_overlays() -> void:
@@ -300,6 +292,11 @@ func _update_hearts(animate := false) -> void:
 			tween.tween_property(rect, "modulate:a", 0.1, 0.07)
 			tween.tween_property(rect, "modulate:a", 1.0, 0.07)
 
+
+#the event manager can freeze the game, so drop a half-dragged wire
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED and _state == State.DRAGGING:
+		_cancel_drag()
 
 # ---------- tilemap reading ----------
 
