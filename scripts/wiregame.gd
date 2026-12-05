@@ -6,6 +6,7 @@ signal finished
 signal lives_changed(remaining: int)
 signal firewall_caught
 signal game_over
+signal close_requested
 
 @export var virus_speed := 180.0
 @export var fizzle_time := 0.5
@@ -14,6 +15,7 @@ signal game_over
 @export var drag_radius := 22.0
 @export var debug_draw := false
 @export var test_start_key := KEY_CAPSLOCK   # TEMPORARY: starts/restarts the minigame while testing (KEY_NONE turns it off)
+@export var window_to_close: Node
 
 @export_group("firewall")
 @export var firewall_speed := 30.0
@@ -38,6 +40,7 @@ signal game_over
 @export var over_title := "GAME OVER: INFILTRATION DETECTED"
 @export var over_subtitle := "Start again and avoid the firewall!"
 @export var restart_on_click := true         # click the game over screen to try again
+@export var win_button_text := "Close"
 
 @export_group("hearts")
 @export var heart_full: Texture2D            # drag your heart drawings in here
@@ -219,12 +222,22 @@ func _build_overlays() -> void:
 		_hearts.append(rect)
 
 	# win and game over screens
-	_win_overlay = _make_overlay(win_title, win_subtitle, Color(0.3, 1.0, 0.4))
+	_win_overlay = _make_overlay(win_title, win_subtitle, Color(0.3, 1.0, 0.4), win_button_text)
 	_over_overlay = _make_overlay(over_title, over_subtitle, Color(1.0, 0.25, 0.2))
 	_over_overlay.gui_input.connect(_on_over_gui_input)
+	
+func _on_close_button_pressed() -> void:
+	close_requested.emit()
+	if window_to_close:
+		if window_to_close.has_method("close"):
+			window_to_close.close()
+		else:
+			window_to_close.queue_free()
+	else:
+		hide()
 
 
-func _make_overlay(title: String, subtitle: String, color: Color) -> ColorRect:
+func _make_overlay(title: String, subtitle: String, color: Color, button_text := "") -> ColorRect:
 	var overlay := ColorRect.new()
 	overlay.color = Color(0, 0, 0, 0.8)
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -247,6 +260,15 @@ func _make_overlay(title: String, subtitle: String, color: Color) -> ColorRect:
 
 	box.add_child(_make_label(title, title_size, color))
 	box.add_child(_make_label(subtitle, subtitle_size, Color(0.85, 0.85, 0.85)))
+
+	if button_text != "":
+		var button := Button.new()
+		button.text = button_text
+		button.custom_minimum_size = Vector2(160, 32)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		button.pressed.connect(_on_close_button_pressed)
+		box.add_child(button)
+
 	return overlay
 
 
