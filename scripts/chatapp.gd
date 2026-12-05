@@ -2,7 +2,6 @@ extends Control
 
 signal finished
 signal attachment_received(file_name: String)   # trojan.zip: put it on the desktop when this fires
-signal player_spoke(text: String)               # the player's spoken lines at the end (subtitles / voice)
 
 @export var contact_name := "KnightOTheDark"
 @export var player_tag := "you"
@@ -15,7 +14,6 @@ signal player_spoke(text: String)               # the player's spoken lines at t
 @export var message_gap := 0.9                  # pause before each new line
 @export var player_pause := 0.9                 # pause before the reply starts typing itself
 @export var player_char_delay := 0.08
-@export var spoken_time_per_char := 0.08
 @export var glow_every_send := false            # false means only the first send button glows
 
 @export_group("look")                           # change these colours if u want lol
@@ -35,7 +33,6 @@ signal player_spoke(text: String)               # the player's spoken lines at t
 # ["offline"]                         contact goes offline, avatar turns grey
 # ["deliver"]                         the slow message finally finishes sending
 # ["pause", seconds]
-# ["say", "text"]                     player speaks out loud (fires player_spoke)
 # ["notify"]                          notification sound
 const STORY := [
 	["notify"],
@@ -157,10 +154,6 @@ func start() -> void:
 				_deliver_pending()
 			"pause":
 				await get_tree().create_timer(step[1]).timeout
-			"say":
-				player_spoke.emit(step[1])
-				print(player_tag, " says: ", step[1])
-				await get_tree().create_timer(maxf(1.2, step[1].length() * spoken_time_per_char)).timeout
 
 	_running = false
 	print("done")
