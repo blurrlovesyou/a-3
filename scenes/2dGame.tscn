@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://cpr1kj2m2l1jt" path="res://texture/ui bullshit/button normal.png" id="13_iba6k"]
 [ext_resource type="Texture2D" uid="uid://bta8nvqogs0ox" path="res://texture/ui bullshit/button pressed.png" id="14_8g008"]
 [ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="15_su83n"]
+[ext_resource type="PackedScene" uid="uid://dkieck23b477m" path="res://scenes/chatapp.tscn" id="13_scxgi"]
+[ext_resource type="PackedScene" uid="uid://bhnyj88gwtwst" path="res://scenes/notifypopup.tscn" id="14_wrhhu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -31,8 +33,6 @@ font = ExtResource("12_8g008")
 [sub_resource type="LabelSettings" id="LabelSettings_sh43c"]
 font_size = 18
 font_color = Color(0, 0, 0, 1)
-[ext_resource type="PackedScene" uid="uid://dkieck23b477m" path="res://scenes/chatapp.tscn" id="13_scxgi"]
-[ext_resource type="PackedScene" uid="uid://bhnyj88gwtwst" path="res://scenes/notifypopup.tscn" id="14_wrhhu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2owd1"]
 
@@ -634,26 +634,6 @@ mouse_filter = 2
 
 [node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border/TitleBar" unique_id=257270866]
 layout_mode = 2
-
-[node name="failscreen" parent="." unique_id=1916933331 instance=ExtResource("11_7nuev")]
-visible = false
-layout_mode = 1
-
-[node name="wiregame" parent="." unique_id=306174816 instance=ExtResource("4_ssskx")]
-visible = false
-layout_mode = 0
-offset_left = 187.0
-offset_top = 182.0
-offset_right = 924.0
-offset_bottom = 796.0
-closable = false
-
-[node name="Frame" parent="wiregame" index="0" unique_id=15562598]
-offset_right = -80.0
-offset_bottom = -191.0
-
-[node name="wiregame" parent="wiregame/Frame/Margin/Content" parent_id_path=PackedInt32Array(306174816, 29662430) index="0" unique_id=1350637745 instance=ExtResource("12_o77it")]
-layout_mode = 0
 
 [node name="chatapp" parent="." unique_id=1023930448 instance=ExtResource("4_ssskx")]
 layout_mode = 0
