@@ -7,7 +7,6 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var player_tag := "you"
 @export var player_name := "buddy"             # replaces [NAME] in the messages // we can change this name later, or let the player set their own name? it was [NAME] in sami's script so yeah
 @export var notification_sound: AudioStream
-@export var test_start_key := KEY_Z            # TEMPORARY: starts the chat while testing (KEY_NONE turns it off)
 
 @export_group("timing")
 @export var char_delay := 0.05                  # contact typing speed
@@ -91,13 +90,17 @@ const STORY := [
 
 const SPIN := "|/-\\"
 
-signal _send_clicked
-signal _option_chosen(index: int)
+signal _chat_tick(delta: float)
 
 var _running := false
 var _skip := false
 var _sends_done := 0
 var _pending_text := ""
+
+var _run_id := 0
+var _send_requested := false
+var _chosen_option := -1
+var _waiting_for_choice := false
 
 var _log: RichTextLabel
 var _options: VBoxContainer
@@ -122,66 +125,183 @@ func _ready() -> void:
 func start() -> void:
 	if _running:
 		return
+
+	_run_id += 1
+	var run_id := _run_id
+
 	_running = true
 	_reset_ui()
 
+	await _play_story(run_id)
+
+	if not _is_run_active(run_id):
+		return
+
+	_running = false
+	_send.disabled = true
+	_stop_glow()
+	finished.emit()
+
+
+func stop() -> void:
+	_running = false
+	_run_id += 1
+
+	_send_requested = false
+	_chosen_option = -1
+	_waiting_for_choice = false
+	_skip = false
+
+	_audio.stop()
+	_stop_glow()
+	_send.disabled = true
+	_field.text = ""
+	_pending.hide()
+	_clear_options()
+
+	_chat_tick.emit(0.0)
+
+
+func _is_run_active(run_id: int) -> bool:
+	return _running and run_id == _run_id
+
+
+func _wait_tick(run_id: int) -> float:
+	if not _is_run_active(run_id):
+		return -1.0
+
+	var delta: float = await _chat_tick
+
+	if not _is_run_active(run_id):
+		return -1.0
+
+	return delta
+
+
+func _wait_seconds(seconds: float, run_id: int) -> bool:
+	var remaining := maxf(seconds, 0.0)
+
+	while true:
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			return false
+
+		remaining -= delta
+		if remaining <= 0.0:
+			return true
+
+	return false
+
+
+func _play_story(run_id: int) -> void:
+	if not await _wait_seconds(0.0, run_id):
+		return
+
 	for step in STORY:
+		if not _is_run_active(run_id):
+			return
+
 		match step[0]:
 			"notify":
 				if notification_sound:
 					_audio.stream = notification_sound
 					_audio.play()
-				await get_tree().create_timer(1.0).timeout
+				if not await _wait_seconds(1.0, run_id):
+					return
+
 			"system":
-				await _system_line(step[1])
+				await _system_line(step[1], run_id)
+
 			"c":
-				await _contact_says(step[1])
+				await _contact_says(step[1], run_id)
+
 			"p":
-				await _player_turn(step[1], step.size() > 2 and step[2])
+				await _player_turn(
+					step[1],
+					run_id,
+					step.size() > 2 and step[2]
+				)
+
 			"choice":
 				var options: Array = step[1]
-				var idx: int = await _choose(options)
-				await _player_turn(options[idx][0])
+				var idx: int = await _choose(options, run_id)
+				if not _is_run_active(run_id) or idx < 0:
+					return
+
+				await _player_turn(options[idx][0], run_id)
+				if not _is_run_active(run_id):
+					return
+
 				for reply in options[idx][1]:
-					await _contact_says(reply)
+					await _contact_says(reply, run_id)
+					if not _is_run_active(run_id):
+						return
+
 			"file":
-				await _system_line("attachment received: " + step[1])
+				await _system_line(
+					"attachment received: " + step[1],
+					run_id
+				)
+				if not _is_run_active(run_id):
+					return
 				attachment_received.emit(step[1])
+
 			"offline":
 				_set_online(false)
-				await _system_line("%s is now offline." % contact_name)
+				await _system_line(
+					"%s is now offline." % contact_name,
+					run_id
+				)
+
 			"deliver":
 				_deliver_pending()
+
 			"pause":
-				await get_tree().create_timer(step[1]).timeout
+				if not await _wait_seconds(float(step[1]), run_id):
+					return
 
-	_running = false
-	print("done")
-	finished.emit()
+		if not _is_run_active(run_id):
+			return
 
 
-func _contact_says(text: String) -> void:
+func _contact_says(text: String, run_id: int) -> void:
 	text = text.replace("[NAME]", player_name)
-	await get_tree().create_timer(message_gap).timeout
+
+	if not await _wait_seconds(message_gap, run_id):
+		return
+
 	_log.push_color(contact_color)
 	_log.add_text("<%s> : " % contact_name)
 	_log.pop()
-	await _type_to_log(text)
+
+	await _type_to_log(text, run_id)
+	if not _is_run_active(run_id):
+		return
+
 	_log.newline()
 
 
-func _type_to_log(text: String) -> void:
+func _type_to_log(text: String, run_id: int) -> void:
 	_skip = false
+
 	for i in text.length():
+		if not _is_run_active(run_id):
+			return
+
 		_log.add_text(text[i])
+
 		if _skip:
 			_log.add_text(text.substr(i + 1))
 			return
-		await get_tree().create_timer(char_delay).timeout
+
+		if not await _wait_seconds(char_delay, run_id):
+			return
 
 
-func _system_line(text: String) -> void:
-	await get_tree().create_timer(message_gap).timeout
+func _system_line(text: String, run_id: int) -> void:
+	if not await _wait_seconds(message_gap, run_id):
+		return
+
 	_log.push_color(system_color)
 	_log.add_text("*** %s ***" % text)
 	_log.pop()
@@ -197,31 +317,61 @@ func _log_player_line(text: String) -> void:
 
 
 # the reply types itself into the bar, then waits for the player to press send
-func _player_turn(text: String, slow := false) -> void:
-	await get_tree().create_timer(player_pause).timeout
+func _player_turn(
+	text: String,
+	run_id: int,
+	slow: bool = false
+) -> void:
+	if not await _wait_seconds(player_pause, run_id):
+		return
+
 	_skip = false
 	_field.text = ""
+
 	for i in text.length():
+		if not _is_run_active(run_id):
+			return
+
 		_field.text = text.substr(0, i + 1)
+
 		if _skip:
 			_field.text = text
 			break
-		await get_tree().create_timer(player_char_delay).timeout
 
+		if not await _wait_seconds(player_char_delay, run_id):
+			return
+
+	_send_requested = false
 	_send.disabled = false
+
 	if glow_every_send or _sends_done == 0:
 		_start_glow()
-	await _send_clicked
+
+	while not _send_requested:
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			return
+
 	_stop_glow()
 	_send.disabled = true
+	_send_requested = false
 
 	_field.text = ""
 	_sends_done += 1
+
 	if slow:
 		_pending_text = text
 		_pending.show()
 	else:
 		_log_player_line(text)
+
+
+func _request_send() -> void:
+	if not _running or not can_process() or _send.disabled:
+		return
+
+	_send_requested = true
+	_send.disabled = true
 
 
 func _deliver_pending() -> void:
@@ -231,8 +381,14 @@ func _deliver_pending() -> void:
 
 
 # several options: the player clicks one, and then it types itself into the bar
-func _choose(options: Array) -> int:
-	await get_tree().create_timer(message_gap).timeout
+func _choose(options: Array, run_id: int) -> int:
+	if not await _wait_seconds(message_gap, run_id):
+		return -1
+
+	_clear_options()
+	_chosen_option = -1
+	_waiting_for_choice = true
+
 	for i in options.size():
 		var button := Button.new()
 		button.text = "[%d] %s" % [i + 1, options[i][0]]
@@ -240,12 +396,33 @@ func _choose(options: Array) -> int:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.clip_text = true
 		button.focus_mode = Control.FOCUS_NONE
-		button.pressed.connect(func() -> void: _option_chosen.emit(i))
+		button.pressed.connect(_select_option.bind(i, run_id))
 		_options.add_child(button)
-	var idx: int = await _option_chosen
-	for child in _options.get_children():
-		child.queue_free()
+
+	while _chosen_option < 0:
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			return -1
+
+	var idx := _chosen_option
+	_waiting_for_choice = false
+	_clear_options()
 	return idx
+
+
+func _select_option(index: int, run_id: int) -> void:
+	if not _is_run_active(run_id) or not can_process():
+		return
+	if not _waiting_for_choice or _chosen_option >= 0:
+		return
+
+	_chosen_option = index
+
+
+func _clear_options() -> void:
+	for child in _options.get_children():
+		_options.remove_child(child)
+		child.queue_free()
 
 
 func _set_online(online: bool) -> void:
@@ -266,25 +443,32 @@ func _start_glow() -> void:
 func _stop_glow() -> void:
 	if _glow_tween:
 		_glow_tween.kill()
+		_glow_tween = null
 	_send.modulate = Color.WHITE
 
 
 # ---------- input ----------
 
 func _input(event: InputEvent) -> void:
+	if not _running or not can_process():
+		return
+
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_skip = true   # a click finishes the line that is currently typing
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_SPACE:
 			_skip = true
-		elif (event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER) and not _send.disabled:
-			_send_clicked.emit()
-		elif test_start_key != KEY_NONE and event.keycode == test_start_key and not _running:
-			start()
+		elif event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			_request_send()
 
 
-func _process(_delta: float) -> void:
-	if _pending.visible:
+func _process(delta: float) -> void:
+	if not _running:
+		return
+
+	_chat_tick.emit(delta)
+
+	if _running and _pending.visible:
 		var spin := SPIN[int(Time.get_ticks_msec() / 120.0) % 4]
 		_pending.text = "<%s> : %s   %s sending..." % [player_tag, _pending_text, spin]
 
@@ -298,9 +482,13 @@ func _reset_ui() -> void:
 	_send.disabled = true
 	_stop_glow()
 	_sends_done = 0
+	_skip = false
+	_pending_text = ""
+	_send_requested = false
+	_chosen_option = -1
+	_waiting_for_choice = false
 	_set_online(true)
-	for child in _options.get_children():
-		child.queue_free()
+	_clear_options()
 
 
 func _make_label(text: String) -> Label:
@@ -388,5 +576,5 @@ func _build_ui() -> void:
 	_send.text = "send"
 	_send.focus_mode = Control.FOCUS_NONE
 	_send.disabled = true
-	_send.pressed.connect(func() -> void: _send_clicked.emit())
+	_send.pressed.connect(_request_send)
 	row.add_child(_send)

@@ -1,6 +1,6 @@
 extends Control
 
-signal opened   # the player clicked "open"
+signal finished
 
 @export var title_text := "new message"
 @export var body_text := "incoming message - KnightOTheDark"
@@ -10,7 +10,10 @@ signal opened   # the player clicked "open"
 @export var border_color := Color(0.4, 1.0, 0.5)
 @export var text_color := Color(0.8, 0.85, 0.8)
 
+var running := false
 var _audio: AudioStreamPlayer
+var _button: Button
+var _fade_tween: Tween
 
 
 func _ready() -> void:
@@ -18,25 +21,50 @@ func _ready() -> void:
 	_audio = AudioStreamPlayer.new()
 	add_child(_audio)
 	_build_ui()
+	_button.disabled = true
 	hide()
 
+
 # shows the popup (and plays the notification sound)
-func popup() -> void:
+func start() -> void:
+	if running:
+		return
+
+	running = true
+	_button.disabled = false
+
+	if _fade_tween:
+		_fade_tween.kill()
+
 	modulate.a = 0.0
 	show()
-	create_tween().tween_property(self, "modulate:a", 1.0, 0.2)
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(self, "modulate:a", 1.0, 0.2)
+
 	if sound:
 		_audio.stream = sound
 		_audio.play()
 
 
-func dismiss() -> void:
-	hide()
+func stop() -> void:
+	running = false
+	_button.disabled = true
+	_audio.stop()
+
+	if _fade_tween:
+		_fade_tween.kill()
+		_fade_tween = null
+
+	modulate.a = 1.0
 
 
 func _on_open_pressed() -> void:
-	hide()
-	opened.emit()
+	if not running or not can_process():
+		return
+
+	running = false
+	_button.disabled = true
+	finished.emit()
 
 
 func _build_ui() -> void:
@@ -66,15 +94,10 @@ func _build_ui() -> void:
 	body.add_theme_color_override("font_color", text_color)
 	box.add_child(body)
 
-	var button := Button.new()
-	button.text = button_text
-	button.focus_mode = Control.FOCUS_NONE
-	button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	button.custom_minimum_size = Vector2(90, 0)
-	button.pressed.connect(_on_open_pressed)
-	box.add_child(button)
-
-# TEMPORARY: press [ to show the popup
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BRACKETLEFT:
-		popup()
+	_button = Button.new()
+	_button.text = button_text
+	_button.focus_mode = Control.FOCUS_NONE
+	_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_button.custom_minimum_size = Vector2(90, 0)
+	_button.pressed.connect(_on_open_pressed)
+	box.add_child(_button)

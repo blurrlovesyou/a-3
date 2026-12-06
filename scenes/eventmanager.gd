@@ -16,9 +16,11 @@ signal run_failed(challenge: CanvasItem)
 @export var minigames: Array[CanvasItem] = []
 @export var autostart := true
 @export var next_minigame_delay := 3.0 #time to look at the win screen of a minigame
+@export var minigame_delays: Array[float] = []
 
 @export_group("Challenges (picked at random)")
 @export var challenges: Array[CanvasItem] = []
+@export_range(0, 1000, 1, "or_greater") var challenge_free_minigames: int = 2
 @export var min_challenge_interval := 20.0
 @export var max_challenge_interval := 60.0
 @export_range(0.0, 1.0, 0.05) var challenge_chance := 1.0
@@ -137,7 +139,12 @@ func _process(delta: float) -> void:
 				_start_next_minigame()
 		return #no new challenges while switching
 
-	# the challenge clock only ticks while the player is at the computer
+	# No challenges during the first X minigames.
+	# _game_index is zero-based: 0 and 1 are the first two games.
+	if _game == null or _game_index < maxi(0, challenge_free_minigames):
+		return
+
+	# The challenge clock only ticks while the player is at the computer.
 	if _challenge == null and _at_computer and not challenges.is_empty():
 		_challenge_timer -= delta
 		if _challenge_timer <= 0.0:
@@ -167,8 +174,14 @@ func _start_next_minigame() -> void:
 func _on_minigame_finished(game: CanvasItem) -> void: #selfexplanatory lol
 	if not _running or game != _game or _next_game_timer >= 0.0:
 		return
+
 	minigame_completed.emit(_game_index, game)
-	_next_game_timer = next_minigame_delay
+
+	var delay := next_minigame_delay
+	if _game_index < minigame_delays.size():
+		delay = minigame_delays[_game_index]
+
+	_next_game_timer = maxf(0.0, delay)
 
 func _complete_run() -> void:
 	stop_run() #the last win screen stays visible, e.g. ending screen
