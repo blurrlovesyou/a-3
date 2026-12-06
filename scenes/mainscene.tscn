@@ -70,6 +70,7 @@
 [ext_resource type="AudioStream" uid="uid://bnx2ri14eg6i1" path="res://audio/sfx/mouse+keys/mous3.mp3" id="65_xwuoi"]
 [ext_resource type="AudioStream" uid="uid://cili25p1s6dy3" path="res://audio/sfx/mouse+keys/mous4.mp3" id="66_y4vpp"]
 [ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="67_bfe7r"]
+[ext_resource type="PackedScene" uid="uid://bq6xsmjekdwf" path="res://scenes/dialogue.tscn" id="10_jifap"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -3368,3 +3369,6 @@ server = NodePath("../../../3dWorld/room/server")
 [editable path="ComputerScreen/Desktop"]
 [editable path="ComputerScreen/Desktop/testwindow"]
 [editable path="ComputerScreen/Desktop/EVENTMANAGER/games/wiregameholder"]
+
+[node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
+autoplay_id = "awakening_noise"

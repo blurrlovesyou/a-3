@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dkieck23b477m"]
+
+[ext_resource type="Script" uid="uid://m4hdx3heqkh6" path="res://scripts/chatapp.gd" id="1_k3jue"]
+
+[node name="chatapp" type="Control" unique_id=1650252862]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 360.0
+script = ExtResource("1_k3jue")
+char_delay = 0.035
+player_char_delay = 0.07
+glow_every_send = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=945523772]
+visible = false
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 360.0
