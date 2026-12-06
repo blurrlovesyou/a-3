@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bd5kkx7g6kugx" path="res://scenes/logingame.gd" id="10_52wp1"]
 [ext_resource type="Script" uid="uid://c6wbx6kmqasfy" path="res://scripts/closebutton.gd" id="10_sh43c"]
 [ext_resource type="PackedScene" uid="uid://dg1468gi0whfa" path="res://scenes/failscreen.tscn" id="11_7nuev"]
+[ext_resource type="Texture2D" uid="uid://dtgg25wyejf3b" path="res://texture/ui bullshit/wallpaper option 1 blurr.png" id="11_iba6k"]
+[ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="12_8g008"]
 [ext_resource type="Script" uid="uid://vk2ao47pgxww" path="res://scenes/templateminigame.gd" id="12_52wp1"]
 [ext_resource type="PackedScene" uid="uid://bgcyevuq7fvmn" path="res://scenes/wiregame.tscn" id="12_o77it"]
 [ext_resource type="Texture2D" uid="uid://cpr1kj2m2l1jt" path="res://texture/ui bullshit/button normal.png" id="13_iba6k"]
@@ -20,7 +22,11 @@
 [ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="15_su83n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
+font = ExtResource("7_eyx7u")
 font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_8g008"]
+font = ExtResource("12_8g008")
 
 [sub_resource type="LabelSettings" id="LabelSettings_sh43c"]
 font_size = 18
@@ -114,6 +120,8 @@ offset_bottom = 40.0
 script = ExtResource("9_o77it")
 minigames = [NodePath("games/logingame"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2")]
 challenges = [NodePath("challanges/WEBCAMEVENT")]
+min_challenge_interval = 10.0
+max_challenge_interval = 11.0
 fail_screen = NodePath("../failscreen")
 pause_games_when_away = false
 pause_games_during_challenge = false
@@ -124,32 +132,19 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="logingame" type="Control" parent="EVENTMANAGER/games" unique_id=1471495421 node_paths=PackedStringArray("input", "status_label")]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("10_52wp1")
 input = NodePath("input")
-status_label = NodePath("label")
+status_label = NodePath("enterpw")
 
-[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/games/logingame" unique_id=426082591]
+[node name="Wallpaper" type="TextureRect" parent="EVENTMANAGER/games/logingame" unique_id=1367507323]
 layout_mode = 0
 offset_right = 1024.0
 offset_bottom = 768.0
-color = Color(0, 0, 0.36317006, 1)
-
-[node name="label" type="Label" parent="EVENTMANAGER/games/logingame" unique_id=445730372]
-layout_mode = 0
-offset_left = 54.0
-offset_top = 199.0
-offset_right = 809.0
-offset_bottom = 288.0
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "this is a little template minigame, 
-make sure to delete this later lol"
-label_settings = SubResource("LabelSettings_52wp1")
-vertical_alignment = 1
+mouse_filter = 0
+texture = ExtResource("11_iba6k")
 
 [node name="input" type="LineEdit" parent="EVENTMANAGER/games/logingame" unique_id=856606367]
 layout_mode = 0
@@ -159,6 +154,31 @@ offset_right = 379.0
 offset_bottom = 417.0
 placeholder_text = "ENTER PASSWORD HERE"
 max_length = 7
+
+[node name="label2" type="Label" parent="EVENTMANAGER/games/logingame" unique_id=894546740]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 244.0
+offset_right = 809.0
+offset_bottom = 333.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Goodmorning 'admin'"
+label_settings = SubResource("LabelSettings_52wp1")
+vertical_alignment = 1
+
+[node name="enterpw" type="Label" parent="EVENTMANAGER/games/logingame" unique_id=590911518]
+layout_mode = 0
+offset_left = 53.000004
+offset_top = 323.00003
+offset_right = 818.83295
+offset_bottom = 366.00003
+scale = Vector2(1.2000006, 1.2000006)
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Password status
+"
+label_settings = SubResource("LabelSettings_8g008")
 
 [node name="templateminigameholder" type="Control" parent="EVENTMANAGER/games" unique_id=1449149941]
 visible = false
@@ -446,9 +466,11 @@ offset_bottom = 40.0
 
 [node name="WEBCAMEVENT" type="Node2D" parent="EVENTMANAGER/challanges" unique_id=1524478349 node_paths=PackedStringArray("terminal_control", "cameraborder_control")]
 script = ExtResource("8_2owd1")
+webcam_duration = 7.0
 terminal_flash_time = 0.5
 movement_threshold = 0.85
 sensitivity = 400.0
+mouse_threshold = 500.0
 terminal_control = NodePath("scary terminal")
 cameraborder_control = NodePath("camera border")
 webcam_position = Vector2(140, 280)

@@ -14,9 +14,7 @@ func start() -> void:
 	running = true
 	input.clear()
 	input.edit()
-	status_label.text = "Enter password. 
-	I will make this pretty later 
-	sorry lol - daniel"
+	status_label.text = "Enter password."
 
 func stop() -> void:
 	running = false
@@ -26,8 +24,8 @@ func _on_submitted(text: String) -> void:
 		return
 	if text == "8008135":
 		running = false
-		status_label.text = "Access granted nerd. give it 3 sec"
+		status_label.text = "Correct, loading enviroment..."
 		finished.emit()
 	else:
-		status_label.text = "Wrong password loser"
+		status_label.text = "Wrong password. Try again."
 		input.clear()
