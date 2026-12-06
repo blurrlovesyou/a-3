@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dc6r8cdw1xouq"]
+
+[ext_resource type="Script" uid="uid://bty480uub7irb" path="res://scenes/dino_game_playable.gd" id="1_oajs2"]
+[ext_resource type="PackedScene" uid="uid://blbl4ay4q7w2v" path="res://texture/dinoplaceholder/bgrnd/DinoGame.tscn" id="1_vi4g0"]
+[ext_resource type="PackedScene" uid="uid://d14ugwnrymdyw" path="res://texture/dinoplaceholder/bgrnd/floor.tscn" id="2_oajs2"]
+[ext_resource type="PackedScene" uid="uid://deeipkcicnigq" path="res://texture/dinoplaceholder/robot guy/DinoGame.tscn" id="3_ioabc"]
+[ext_resource type="PackedScene" uid="uid://btx86go07bp6t" path="res://scenes/Dino_Start.tscn" id="5_ioabc"]
+[ext_resource type="PackedScene" uid="uid://dacslkgj0mgqf" path="res://texture/dinoplaceholder/obstcls/comp.tscn" id="6_nit0p"]
+
+[node name="main" type="Node" unique_id=1155398285]
+script = ExtResource("1_oajs2")
+
+[node name="Bgrnd" parent="." unique_id=368700755 instance=ExtResource("1_vi4g0")]
+scale = Vector2(1.12, 1.12)
+transform = Transform2D(1.12, 0, 0, 1.12, 0, 0)
+
+[node name="robot" parent="." unique_id=75784686 instance=ExtResource("3_ioabc")]
+position = Vector2(78, 660)
+scale = Vector2(5, 5)
+
+[node name="floor_node" parent="." unique_id=1591494414 instance=ExtResource("2_oajs2")]
+position = Vector2(-16, -208)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=538816806]
+position = Vector2(920, 540)
+
+[node name="Dino_Start" parent="." unique_id=621878471 instance=ExtResource("5_ioabc")]
+
+[node name="comp" parent="." unique_id=1928618357 instance=ExtResource("6_nit0p")]
+position = Vector2(-10, 10)
