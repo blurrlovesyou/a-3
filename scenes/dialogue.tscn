@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bq6xsmjekdwf"]
+
+[ext_resource type="Script" uid="uid://jmgq3h7modc6" path="res://scripts/dialogue.gd" id="1_3n4vj"]
+[ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="2_bfpow"]
+
+[node name="dialogue" type="CanvasLayer" unique_id=275615785]
+script = ExtResource("1_3n4vj")
+ui_theme = ExtResource("2_bfpow")

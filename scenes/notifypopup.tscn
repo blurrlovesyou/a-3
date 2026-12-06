@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bhnyj88gwtwst"]
+
+[ext_resource type="Script" uid="uid://dndmqd6qa8dy5" path="res://scripts/notifypopup.gd" id="1_ecfa1"]
+[ext_resource type="AudioStream" uid="uid://5a75wwo0roqx" path="res://texture/ui bullshit/sound effects/universfield-new-notification-07-210334.mp3" id="2_8ua5o"]
+[ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="3_uiewt"]
+
+[node name="notifypopup" type="Control" unique_id=1655707665]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 110.0
+theme = ExtResource("3_uiewt")
+script = ExtResource("1_ecfa1")
+sound = ExtResource("2_8ua5o")

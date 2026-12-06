@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://ujcgmwygrym0" path="res://texture/ui bullshit/windows frame.png" id="9_vfc0v"]
 [ext_resource type="PackedScene" uid="uid://dg1468gi0whfa" path="res://scenes/failscreen.tscn" id="11_7nuev"]
 [ext_resource type="PackedScene" uid="uid://bgcyevuq7fvmn" path="res://scenes/wiregame.tscn" id="12_o77it"]
+[ext_resource type="PackedScene" uid="uid://dkieck23b477m" path="res://scenes/chatapp.tscn" id="13_scxgi"]
+[ext_resource type="PackedScene" uid="uid://bhnyj88gwtwst" path="res://scenes/notifypopup.tscn" id="14_wrhhu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2owd1"]
 
@@ -315,6 +317,7 @@ visible = false
 layout_mode = 1
 
 [node name="wiregame" parent="." unique_id=306174816 instance=ExtResource("4_ssskx")]
+visible = false
 layout_mode = 0
 offset_left = 187.0
 offset_top = 182.0
@@ -329,5 +332,26 @@ offset_bottom = -191.0
 [node name="wiregame" parent="wiregame/Frame/Margin/Content" parent_id_path=PackedInt32Array(306174816, 29662430) index="0" unique_id=1350637745 instance=ExtResource("12_o77it")]
 layout_mode = 0
 
+[node name="chatapp" parent="." unique_id=1023930448 instance=ExtResource("4_ssskx")]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 76.0
+offset_right = 628.0
+offset_bottom = 524.0
+
+[node name="chatapp" parent="chatapp/Frame/Margin/Content" parent_id_path=PackedInt32Array(1023930448, 29662430) index="0" unique_id=1650252862 instance=ExtResource("13_scxgi")]
+layout_mode = 0
+
+[node name="Title" parent="chatapp/Frame/TitleBar" parent_id_path=PackedInt32Array(1023930448, 1727394979) index="1" unique_id=1102106199]
+text = "Messages"
+
+[node name="notifypopup" parent="." unique_id=1655707665 instance=ExtResource("14_wrhhu")]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 37.0
+offset_right = 337.0
+offset_bottom = 147.0
+
 [editable path="testwindow"]
 [editable path="wiregame"]
+[editable path="chatapp"]
