@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d14ugwnrymdyw"]
+
+[ext_resource type="Texture2D" uid="uid://clhkkw8j3hpxf" path="res://texture/dinoplaceholder/bgrnd/floor.png" id="1_xxgfh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syt08"]
+size = Vector2(213.27777, 92)
+
+[node name="floor_node" type="StaticBody2D" unique_id=1591494414]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=327297386]
+texture_filter = 1
+position = Vector2(0, -4)
+scale = Vector2(5.996875, 5.7)
+texture = ExtResource("1_xxgfh")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=299794216]
+position = Vector2(959.2501, 1039)
+scale = Vector2(9, 1)
+shape = SubResource("RectangleShape2D_syt08")

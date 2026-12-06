@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmflv75uyt7wc"]
+
+[ext_resource type="Texture2D" uid="uid://qeu583av2gc1" path="res://texture/dinoplaceholder/obstcls/2VERTobstacle.png" id="1_ug3va"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syt08"]
+size = Vector2(48, 90)
+
+[node name="Area2D" type="Area2D" unique_id=277487180]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1280755376]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_ug3va")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1304162839]
+position = Vector2(0, 27)
+shape = SubResource("RectangleShape2D_syt08")

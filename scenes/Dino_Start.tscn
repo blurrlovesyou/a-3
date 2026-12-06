@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://btx86go07bp6t"]
+
+[ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="1_6r4sw"]
+
+[node name="Dino_Start" type="CanvasLayer" unique_id=621878471]
+
+[node name="StartLabel" type="Label" parent="." unique_id=542247321]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -569.0
+offset_top = -33.0
+offset_right = -191.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_6r4sw")
+text = "PRESS SPACE TO START
+Get Your Work to The Next Computer"
+horizontal_alignment = 1
+vertical_alignment = 1
