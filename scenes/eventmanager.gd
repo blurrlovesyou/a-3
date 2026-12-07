@@ -1,0 +1,324 @@
+extends Control
+#this script will be managing all of our minigames and challanges!!!
+#A MINIGAME NEEDS: start(), stop(), signal finished
+#A CHALLENGE needs: start(), stop(), signal succeeded, signal failed
+#optional: signal appeared (if a minigame or challange that start() before it is visible 
+# (like the webcamevent because it has to load the camera first), emit signal appeard to not pusish the player for getting up before they see the challange happen).
+
+signal minigame_started(index: int, game: CanvasItem)
+signal minigame_completed(index: int, game: CanvasItem)
+signal all_minigames_completed
+signal challenge_started(challenge: CanvasItem)
+signal challenge_ended(challenge: CanvasItem, success: bool)
+signal run_failed(challenge: CanvasItem)
+
+@export_group("Minigames (played in this order)")
+@export var minigames: Array[CanvasItem] = []
+@export var autostart := true
+@export var next_minigame_delay := 3.0 #time to look at the win screen of a minigame
+@export var minigame_delays: Array[float] = []
+
+@export_group("Challenges (picked at random)")
+@export var challenges: Array[CanvasItem] = []
+@export_range(0, 1000, 1, "or_greater") var challenge_free_minigames: int = 2
+@export var min_challenge_interval := 20.0
+@export var max_challenge_interval := 60.0
+@export_range(0.0, 1.0, 0.05) var challenge_chance := 1.0
+
+@export_group("Fail screen (shared by all challenges)")
+@export var fail_screen: CanvasItem
+@export var stop_run_on_challenge_fail := true
+@export var fail_screen_time := 3.0 #only used if the run does NOT stop on a fail
+
+@export_group("Player")
+@export var pause_games_when_away := true
+@export var pause_games_during_challenge := true
+@export var cancel_challenge_when_leaving := true
+@export var server: Server
+
+var _at_computer := false
+var _running := false
+var _failed := false
+
+var _game_index := -1
+var _game: CanvasItem = null
+var _next_game_timer := -1.0  #-1 = not switching
+
+var _challenge: CanvasItem = null  #only ever one at a time, do we want to change that later??
+var _challenge_visible := false
+var _challenge_timer := 0.0
+var _fail_timer := -1.0
+
+
+func _ready() -> void:
+	add_to_group("event_manager")
+
+	minigames = _check_events(minigames, ["finished"])
+	challenges = _check_events(challenges, ["succeeded", "failed"])
+
+	for game in minigames:
+		game.connect("finished", _on_minigame_finished.bind(game))
+		_switch_off(game)
+
+	for challenge in challenges:
+		challenge.connect("succeeded", _on_challenge_done.bind(challenge, true))
+		challenge.connect("failed", _on_challenge_done.bind(challenge, false))
+		if challenge.has_signal("appeared"):
+			challenge.connect("appeared", _on_challenge_appeared.bind(challenge))
+		_switch_off(challenge)
+
+	if fail_screen:
+		fail_screen.hide()
+	else:
+		push_warning("EventManager: no fail screen assigned.")
+
+	if autostart:
+		start_run.call_deferred()
+
+
+#------------------PUBLIC FUNCCTIONSSS--------------------
+#starts everything from the first minigame (or restarts if needed? but i doubt)
+func start_run() -> void:
+	stop_run()
+	for game in minigames:
+		_switch_off(game)
+	for challenge in challenges:
+		challenge.call("stop")
+		_switch_off(challenge)
+
+	_failed = false
+	_running = true
+	_game_index = -1
+	_schedule_challenge()
+	_start_next_minigame()
+
+
+func stop_run() -> void:
+	_running = false
+	_next_game_timer = -1.0
+	_fail_timer = -1.0
+	_hide_fail_screen()
+	_cancel_challenge()
+	if _game:
+		_game.call("stop")
+
+
+#this is called for when the player sits down or gets up form pc
+func set_player_at_computer(at_computer: bool) -> void:
+	if at_computer == _at_computer:
+		return
+	_at_computer = at_computer
+
+	if not at_computer and _challenge:
+		if _challenge.is_in_group("non_blocking_challenge"):
+			_on_challenge_done(_challenge, true)
+		elif _challenge_visible:
+			_on_challenge_done(_challenge, false) #got up during during challange = fail
+		else:
+			_cancel_challenge() #they never saw it, so no penalty
+			_schedule_challenge()
+	_update_pause()
+
+
+#--------------NOT PUBLIC FUNCTIONSSSSS___-------------------------
+func _process(delta: float) -> void:
+	if not _running:
+		return
+
+	if _fail_timer >= 0.0:
+		_fail_timer -= delta
+		if _fail_timer < 0.0:
+			_hide_fail_screen()
+			_schedule_challenge()
+			_update_pause()
+		return
+
+	#short wait between two minigames
+	if _next_game_timer >= 0.0:
+		if not _is_game_paused():
+			_next_game_timer -= delta
+			if _next_game_timer < 0.0:
+				_start_next_minigame()
+		return #no new challenges while switching
+
+	# No challenges during the first X minigames.
+	# _game_index is zero-based: 0 and 1 are the first two games.
+	if _game == null or _game_index < maxi(0, challenge_free_minigames):
+		return
+
+	# The challenge clock only ticks while the player is at the computer.
+	if _challenge == null and _at_computer and not challenges.is_empty():
+		_challenge_timer -= delta
+		if _challenge_timer <= 0.0:
+			if randf() <= challenge_chance:
+				_start_challenge(challenges.pick_random())
+			else:
+				_schedule_challenge()
+
+
+#------------MINIGAMEEESSSSSSSSSS-------
+func _start_next_minigame() -> void:
+	_next_game_timer = -1.0
+	if _game_index + 1 >= minigames.size():
+		_complete_run()
+		return
+	if _game:
+		_game.call("stop")
+		_switch_off(_game)
+
+	_game_index += 1
+	_game = minigames[_game_index]
+	_switch_on(_game)
+	_game.call("start")
+	_update_pause()
+	minigame_started.emit(_game_index, _game)
+
+func _on_minigame_finished(game: CanvasItem) -> void: #selfexplanatory lol
+	if not _running or game != _game or _next_game_timer >= 0.0:
+		return
+
+	minigame_completed.emit(_game_index, game)
+
+	var delay := next_minigame_delay
+	if _game_index < minigame_delays.size():
+		delay = minigame_delays[_game_index]
+
+	_next_game_timer = maxf(0.0, delay)
+
+func _complete_run() -> void:
+	stop_run() #the last win screen stays visible, e.g. ending screen
+	if not minigames.is_empty():
+		all_minigames_completed.emit()
+
+
+#---------cinnamonchallange----------------------------
+func _schedule_challenge() -> void:
+	_challenge_timer = randf_range(
+		minf(min_challenge_interval, max_challenge_interval),
+		maxf(min_challenge_interval, max_challenge_interval)
+	)
+
+func _start_challenge(challenge: CanvasItem) -> void:
+	_challenge = challenge
+	_challenge_visible = false
+	_switch_on(challenge)
+	challenge.call("start")
+
+	#challenges without an "appeared" signal count as visible immediatly
+	if not challenge.has_signal("appeared"):
+		_on_challenge_appeared(challenge)
+
+func _on_challenge_appeared(challenge: CanvasItem) -> void:
+	if challenge != _challenge or _challenge_visible:
+		return
+	_challenge_visible = true
+	_update_pause()
+	challenge_started.emit(challenge)
+
+func _cancel_challenge() -> void:
+	if _challenge == null:
+		return
+	var challenge := _challenge
+	_challenge = null
+	_challenge_visible = false
+	challenge.call("stop")
+	_switch_off(challenge)
+
+func _on_challenge_done(challenge: CanvasItem, success: bool) -> void:
+	if challenge != _challenge:
+		return
+		
+	challenge_ended.emit(challenge, success)
+	_cancel_challenge()
+	if success:
+		_schedule_challenge()
+		_update_pause()
+	else:
+		_fail(challenge)
+
+
+#-------FAILINHG__________---------------
+
+#every challenge ends up here when it's failed
+func _fail(challenge: CanvasItem) -> void:
+	if stop_run_on_challenge_fail:
+		_failed = true
+		_running = false
+		_next_game_timer = -1.0
+		if _game:
+			_game.call("stop")
+			_switch_off(_game)
+	else:
+		_fail_timer = fail_screen_time
+		_update_pause()
+
+	if fail_screen:
+		fail_screen.show()
+		fail_screen.move_to_front() #draw on top of everything
+	server.set_state(Server.State.ERROR)
+	run_failed.emit(challenge)
+
+func _hide_fail_screen() -> void:
+	if fail_screen:
+		fail_screen.hide()
+
+
+#----------visibiily and script control helper methods and stuff alike---------------------
+
+#hiding a node does not stop its script only disabling its process_mode does
+func _switch_on(node: CanvasItem) -> void:
+	var window := _window_of(node)
+	window.process_mode = Node.PROCESS_MODE_INHERIT
+	window.show()
+	node.process_mode = Node.PROCESS_MODE_INHERIT
+	node.show()
+
+func _switch_off(node: CanvasItem) -> void:
+	var window := _window_of(node)
+	window.hide()
+	window.process_mode = Node.PROCESS_MODE_DISABLED
+
+#for example the wiregame is inside a wiregameholder, 
+#so to hide that aswell we check its grandparent node which is a direct child under "games"
+func _window_of(node: CanvasItem) -> CanvasItem:
+	var current: Node = node
+	while current.get_parent():
+		if current.get_parent().name == "games":
+			return current as CanvasItem
+		current = current.get_parent()
+	return node
+
+func _is_game_paused() -> bool:
+	var challenge_blocks_game := _challenge_visible
+
+	if _challenge != null and _challenge.is_in_group("non_blocking_challenge"):
+		challenge_blocks_game = false
+
+	return (pause_games_when_away and not _at_computer) \
+		or (pause_games_during_challenge and challenge_blocks_game) \
+		or _fail_timer >= 0.0
+		
+func _update_pause() -> void:
+	if _game == null or _failed:
+		return
+	_game.process_mode = Node.PROCESS_MODE_DISABLED if _is_game_paused() \
+		else Node.PROCESS_MODE_INHERIT
+
+#alll minigmaes and challanges need their specific functions, i could hae maybe used class inhertince on scripts but
+#this should be easier for yall
+func _check_events(list: Array[CanvasItem], needed_signals: Array) -> Array[CanvasItem]:
+	var out: Array[CanvasItem] = []
+	for node in list:
+		if node == null:
+			push_warning("EventManager: empty slot in the list.")
+			continue
+			
+		var ok := node.has_method("start") and node.has_method("stop")
+		for signal_name in needed_signals:
+			ok = ok and node.has_signal(signal_name)
+		if ok:
+			out.append(node)
+			
+		else:
+			push_error("EventManager: '%s' needs start(), stop() and signals %s." % [node.name, needed_signals])
+	return out

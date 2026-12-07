@@ -1,5 +1,10 @@
 extends Node
 
+signal finished
+
+var _active := false
+var _fade_tween: Tween
+
 # Preload obstacles
 const OBSTACLE_SCENES : Array[PackedScene] = [
 	preload("res://texture/dinoplaceholder/obstcls/OneObstcl.tscn"),
@@ -62,7 +67,24 @@ func _ready() -> void:
 	build_floor()
 	build_fade_overlay()
 	setup_comp()
+
+
+func start() -> void:
+	if _active:
+		return
+
+	_active = true
 	new_game()
+
+
+func stop() -> void:
+	_active = false
+	game_running = false
+	robot.set_physics_process(false)
+
+	if _fade_tween:
+		_fade_tween.kill()
+		_fade_tween = null
 
 
 func build_floor() -> void:
@@ -104,50 +126,96 @@ func connect_comp(node: Node) -> void:
 
 
 func _on_obstacle_hit(body: Node2D) -> void:
-	if body == robot and not game_won:
+	if _active and game_running and body == robot and not game_won:
 		game_over()
 
 
 func _on_comp_hit(body: Node2D) -> void:
-	if body == robot:
+	if _active and game_running and body == robot:
 		win_game()
 
 
 func game_over() -> void:
-	# Reloading the scene resets everything, including the start label
-	get_tree().reload_current_scene()
+	if not _active or not game_running or game_won:
+		return
+
+	game_running = false
+	robot.set_physics_process(false)
+	_restart_after_loss.call_deferred()
+
+
+func _restart_after_loss() -> void:
+	if _active:
+		new_game()
 
 
 func win_game() -> void:
-	# Guard so it only runs once, even if both the signal and the backup check fire
-	if game_won or not comp_spawned:
+	if not _active or game_won or not comp_spawned:
 		return
+
 	game_won = true
-	game_running = false   # stops scrolling and blocks jumping
-	var tween := create_tween()
-	tween.tween_property(fade_rect, "color:a", 1.0, FADE_TIME)
-	# After the fade, you could switch scenes here, e.g.:
-	# tween.tween_callback(func(): get_tree().change_scene_to_file("res://your_scene.tscn"))
+	game_running = false
+	robot.set_physics_process(false)
+
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(fade_rect, "color:a", 1.0, FADE_TIME)
+	_fade_tween.tween_callback(_finish_game)
+
+
+func _finish_game() -> void:
+	if not _active or not game_won:
+		return
+
+	_active = false
+	finished.emit()
 
 
 func new_game() -> void:
+	if _fade_tween:
+		_fade_tween.kill()
+		_fade_tween = null
+
+	for obs in obstacles:
+		if is_instance_valid(obs):
+			remove_child(obs)
+			obs.queue_free()
+
+	obstacles.clear()
+	last_obs = null
+	next_gap = MIN_GAP
+
+	comp_spawned = false
+	if is_instance_valid(comp_node):
+		comp_node.hide()
+		comp_node.position = Vector2(-100000, -100000)
+
+	fade_rect.color = Color(1, 1, 1, 0)
+
 	game_running = false
 	game_won = false
 	game_time = 0.0
 	speed = START_SPEED
+
 	robot.position = ROBOT_START_POS
 	robot.velocity = Vector2.ZERO
+	robot.set_physics_process(false)
+
 	camera.position = CAM_START_POS
+
 	for i in floors.size():
 		floors[i].position = Vector2(FLOOR_START_X + i * FLOOR_WIDTH, 0)
+
 	start_label.show()
 
-
 func _process(delta: float) -> void:
+	if not _active:
+		return
+
 	# Waiting to start: do nothing until space is pressed
 	if not game_running:
 		if Input.is_action_just_pressed("ui_accept") and not game_won:
 			game_running = true
+			robot.set_physics_process(true)
 			start_label.hide()
 		return
 

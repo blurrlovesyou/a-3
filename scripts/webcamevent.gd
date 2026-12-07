@@ -6,13 +6,12 @@ signal webcam_started
 signal webcam_ended #emitted on both success and fail
 signal succeeded
 signal failed
+signal appeared
 
 #!!! take proper look at what to select if we export as EXE
 enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 
 @export_group("Timing")
-@export var min_wait_time: float = 20.0
-@export var max_wait_time: float = 60.0
 @export var webcam_duration: float = 10.0
 @export var terminal_flash_time: float = 0.15
 #seconds at the start of the visible event where movement is ignored.
@@ -24,10 +23,11 @@ enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 @export_range(0.0, 1.0, 0.01) var movement_threshold: float = 0.4
 @export var sensitivity: float = 300.0 #mulitplier (also check this on multiple devices if it holds up)
 @export_range(0.01, 1.0, 0.01) var meter_smoothing: float = 0.4
+#total mouse travel (in screen pixels) allowed during one check, more than this is a fail
+@export_range(1.0, 2000.0, 1.0) var mouse_threshold: float = 60.0
 
 @export_group("Controls")
 @export var terminal_control: Control
-@export var failed_control: Control
 @export var cameraborder_control: Control
 
 @export_group("Webcam View")
@@ -84,67 +84,76 @@ var _applied_mode: int = -1
 
 var _running: bool = false
 var _aborted: bool = false
+var _run_id: int = 0 #goes up on every start/stop, so old runs know to quit
 var _camera_on: bool = false #camera running (hidden or visible)
 var _good_frames: int = 0
 var _elapsed: float = 0.0
 var _analysis_timer: float = 0.0
 var _prev_frame: PackedByteArray = PackedByteArray()
 var _motion: float = 0.0
+var _mouse_distance: float = 0.0
+var _camera_extension: RefCounted #windows plugin, has to stay referenced to keep working
 
 
 func _ready() -> void:
 	_build_webcam_view()
 	terminal_control.hide()
-	failed_control.hide()
 	cameraborder_control.hide()
 	CameraServer.set("monitoring_feeds", true) #aks for camera permission and list feeds
+	#godot has no built-in webcam support on windows, the CameraServerExtension plugin adds it (if installed)
+	if OS.get_name() == "Windows" and ClassDB.class_exists(&"CameraServerExtension"):
+		_camera_extension = ClassDB.instantiate(&"CameraServerExtension")
+
+#called by the event manager, runs ONE webcam check
+func start() -> void:
+	if _running:
+		return
 	_running = true
 	_aborted = false
-	_run_loop()
+	_run_id += 1
+	_run_once(_run_id)
 
-func _run_loop() -> void:
-	while _running:
-		var wait_time := randf_range(minf(min_wait_time, max_wait_time), maxf(min_wait_time, max_wait_time))
-		var lead := minf(prewarm_lead_time, wait_time)
-		await get_tree().create_timer(wait_time - lead).timeout
-		if not _running:
+
+#cancels the check without success or fail
+func stop() -> void:
+	_running = false
+	_run_id += 1
+	_finish(false, true)
+	_close_camera()
+	terminal_control.hide()
+
+
+func _run_once(run_id: int) -> void:
+	var t0 := Time.get_ticks_msec()
+	await _prewarm_camera()
+	if run_id != _run_id: #keep checking as time passes
+		return
+
+	var remaining := prewarm_lead_time - (Time.get_ticks_msec() - t0) / 1000.0
+	if remaining > 0.0:
+		await get_tree().create_timer(remaining).timeout
+		if run_id != _run_id:
 			return
 
-		var t0 := Time.get_ticks_msec()
-		await _prewarm_camera()
-		if not _running: #keep checking as time passes
-			_close_camera()
-			return
+	#flash the terminal for split second (as a warning for the plaer to not move and visual style)
+	appeared.emit()
+	terminal_control.show()
+	await get_tree().create_timer(terminal_flash_time).timeout
+	if run_id != _run_id:
+		return
+	terminal_control.hide()
+	_show_webcam()
 
-		var remaining := lead - (Time.get_ticks_msec() - t0) / 1000.0
-		if remaining > 0.0:
-			await get_tree().create_timer(remaining).timeout
-			if not _running:
-				_close_camera()
-				return
+	var success: bool = await _event_finished
+	if run_id != _run_id:
+		return
+	_close_camera()
+	_running = false
 
-		#flash the terminal for split second (as a warning for the plaer to not move and visual style)
-		terminal_control.show()
-		await get_tree().create_timer(terminal_flash_time).timeout
-		terminal_control.hide()
-		
-		if not _running:
-			_close_camera()
-			return
-		_show_webcam()
-
-		var success: bool = await _event_finished
-		_close_camera()
-		if _aborted:
-			return
-
-		if success:
-			succeeded.emit()
-		else:
-			if failed_control:
-				failed_control.show()
-			failed.emit()
-			_running = false # stop after a fail
+	if success:
+		succeeded.emit()
+	else:
+		failed.emit()
 
 
 
@@ -175,14 +184,19 @@ func _activate_camera() -> void:
 	_applied_mode = -1
 	_motion = 0.0
 	_analysis_timer = 0.0
+	_feed = null
+	_cam_texture = null
+	_cbcr_texture = null
+	_texture_rect.texture = null
 
 	if feeds.is_empty():
-		push_warning("WebcamEvent: no camera feed found. Running without video (motion stays 0).")
-		_feed = null
-		_cam_texture = null
-		_cbcr_texture = null
-		_texture_rect.texture = null
-		_camera_on = true
+		await get_tree().create_timer(0.5).timeout
+		if not _running: #cancelled while waiting, dont switch the camera on
+			return
+		feeds = CameraServer.feeds()
+
+	#no webcam at all: the check still runs, judged on the mouse only
+	if feeds.is_empty():
 		return
 
 	_feed = feeds[0]
@@ -195,6 +209,9 @@ func _configure_textures() -> void:
 	if _feed == null:
 		return
 	var mode := color_mode
+	#the windows plugin delivers one RGB image instead of Y/CbCr planes
+	#if _feed.get_datatype() == CameraFeed.FEED_RGB:
+	#	mode = ColorMode.RAW_RGB
 	if mode == _applied_mode:
 		return
 	_applied_mode = mode
@@ -225,6 +242,7 @@ func _configure_textures() -> void:
 func _show_webcam() -> void:
 	_elapsed = 0.0
 	_motion = 0.0
+	_mouse_distance = 0.0
 	_meter.value = 0.0
 	_update_threshold_line()
 	_view.show()
@@ -256,7 +274,7 @@ func _finish(success: bool, aborted: bool = false) -> void:
 
 
 func _process(delta: float) -> void:
-	if not _camera_on:
+	if not _camera_on and not webcam_active: #without a webcam the timer and mouse check still have to run
 		return
 
 	_analysis_timer += delta
@@ -276,10 +294,19 @@ func _process(delta: float) -> void:
 			_meter.value = _motion
 
 	if webcam_active:
-		if _elapsed >= grace_time and _motion > movement_threshold:
+		#meter shows whichever is closer to failing: camera or mouse
+		var mouse_level := _mouse_distance / mouse_threshold * movement_threshold
+		_meter.value = maxf(_motion, mouse_level)
+		if _elapsed >= grace_time and (_motion > movement_threshold or _mouse_distance > mouse_threshold):
 			_finish(false) #succes
 		elif _elapsed >= webcam_duration:
 			_finish(true) #fail
+
+
+#adds up how far the mouse travels during the visible check (after the grace time)
+func _input(event: InputEvent) -> void:
+	if webcam_active and _elapsed >= grace_time and event is InputEventMouseMotion:
+		_mouse_distance += event.screen_relative.length()
 
 
 #average per-pixel brightness change vs. the previous frame (0..1).

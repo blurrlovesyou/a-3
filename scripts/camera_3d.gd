@@ -4,16 +4,26 @@ extends Camera3D
 @export var rotation_max_speed: float = 3.0
 @export var rotation_smoothing: float = 8.0
 @export var fade_time: float = 1.5
+@export var zoom_fov: float = 35.0
+@export var zoom_smoothing: float = 10.0
+@export var computer_zoom_strength: float = 0.35
+var zoom_strength: float = 1.0
+var default_fov: float
 var previous_rotation: Quaternion
 var rotation_amount: float = 0.0
 var shader_material: ShaderMaterial
 
 func _ready() -> void:
 	previous_rotation = global_transform.basis.get_rotation_quaternion()
+	default_fov = fov
 
 func _process(delta: float) -> void:
 	if not current:
 		return
+		
+	var zoom_active := Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+	var target_fov: float = lerp(default_fov, zoom_fov, zoom_strength) if zoom_active else default_fov
+	fov = lerp(fov, target_fov, 1.0 - exp(-zoom_smoothing * delta))
 		
 	shader_material = pixel_effect.material as ShaderMaterial
 	var current_rotation: Quaternion = global_transform.basis.get_rotation_quaternion()
