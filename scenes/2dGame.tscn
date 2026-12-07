@@ -599,10 +599,9 @@ offset_bottom = 40.0
 
 [node name="WEBCAMEVENT" type="Node2D" parent="EVENTMANAGER/challanges" unique_id=1524478349 node_paths=PackedStringArray("terminal_control", "cameraborder_control")]
 script = ExtResource("8_2owd1")
-webcam_duration = 7.0
 terminal_flash_time = 0.5
 movement_threshold = 0.85
-sensitivity = 400.0
+sensitivity = 200.0
 mouse_threshold = 500.0
 terminal_control = NodePath("scary terminal")
 cameraborder_control = NodePath("camera border")

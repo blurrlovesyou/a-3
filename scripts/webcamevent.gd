@@ -12,19 +12,19 @@ signal appeared
 enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 
 @export_group("Timing")
-@export var webcam_duration: float = 7.0
+@export var webcam_duration: float = 5.0
 @export var terminal_flash_time: float = 0.15
 #seconds at the start of the visible event where movement is ignored.
-@export var grace_time: float = 1
+@export var grace_time: float = 1.5
 @export var prewarm_lead_time: float = 2.0 #time for the camera to send frames
 @export var prewarm_timeout: float = 8.0 #if no frames after 8 sec, send error
 
 @export_group("Movement")
 @export_range(0.0, 1.0, 0.01) var movement_threshold: float = 0.4
-@export var sensitivity: float = 200.0 #mulitplier (also check this on multiple devices if it holds up)
+@export var sensitivity: float = 100.0 #mulitplier (also check this on multiple devices if it holds up)
 @export_range(0.01, 1.0, 0.01) var meter_smoothing: float = 0.4
 #total mouse travel (in screen pixels) allowed during one check, more than this is a fail
-@export_range(1.0, 2000.0, 1.0) var mouse_threshold: float = 60.0
+@export_range(1.0, 2000.0, 1.0) var mouse_threshold: float = 90.0
 
 @export_group("Controls")
 @export var terminal_control: Control
