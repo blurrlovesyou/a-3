@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dqimxrwtksvhv"]
+
+[ext_resource type="Script" uid="uid://dwn0msvc80tqk" path="res://captcha/stage_2.gd" id="1_juc4e"]
+[ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="2_bq2lc"]
+[ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="3_ads4y"]
+[ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="4_mabga"]
+[ext_resource type="Script" uid="uid://c6bycjemgg4nu" path="res://captcha/slider.gd" id="5_bq2lc"]
+[ext_resource type="Texture2D" uid="uid://b7rv5tkku02or" path="res://texture/ui bullshit/Captcha/button.png" id="6_ads4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h6kk"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ptg5o"]
+size = Vector2(29, 28.75)
+
+[sub_resource type="Animation" id="Animation_s3reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success3Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s3pop"]
+resource_name = "pop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success3Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.35, 1.35), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3succ"]
+_data = {
+&"RESET": SubResource("Animation_s3reset"),
+&"pop": SubResource("Animation_s3pop")
+}
+
+[node name="Stage3" type="Node2D" unique_id=404642942 node_paths=PackedStringArray("success_label", "info_label", "success_animation")]
+script = ExtResource("1_juc4e")
+stage_name = "STAGE 3"
+success_label = NodePath("Success3Label")
+info_label = NodePath("InfoLabel")
+success_animation = NodePath("SuccessAnimation")
+
+[node name="WindowFrame" type="TextureRect" parent="." unique_id=806400132]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("2_bq2lc")
+metadata/_edit_lock_ = true
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1549446660]
+offset_left = 52.0
+offset_top = 6.0
+offset_right = 362.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("3_ads4y")
+text = "Machine Identity Verification"
+
+[node name="StageLabel" type="Label" parent="." unique_id=991776734]
+offset_left = 226.0
+offset_top = 436.0
+offset_right = 342.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ads4y")
+text = "Stage 3 / 3"
+
+[node name="InfoLabel" type="Label" parent="." unique_id=568445072]
+offset_left = 56.0
+offset_top = 109.0
+offset_right = 452.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ads4y")
+text = "Drag the slider to complete the path.
+Do not touch the boundaries."
+metadata/_edit_use_anchors_ = true
+
+[node name="TrackArt" type="Sprite2D" parent="." unique_id=1929203414]
+position = Vector2(280, 215)
+scale = Vector2(1.0808823, 1)
+texture = ExtResource("4_mabga")
+metadata/_edit_lock_ = true
+
+[node name="SafeZone" type="Area2D" parent="." unique_id=1454397484]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SafeZone" unique_id=153239675]
+polygon = PackedVector2Array(57, 231, 57, 271, 158, 271, 158, 200, 196, 200, 196, 271, 318, 271, 318, 199, 355, 199, 355, 271, 503, 271, 503, 231, 400, 231, 400, 158, 273, 158, 273, 231, 240, 231, 240, 159, 113, 159, 113, 231)
+
+[node name="EndZone" type="Area2D" parent="." unique_id=987423284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndZone" unique_id=1826518281]
+position = Vector2(496.5, 252)
+shape = SubResource("RectangleShape2D_1h6kk")
+debug_color = Color(0.95288926, 1.8289685e-06, 0.5588321, 0.41960785)
+
+[node name="Slider" type="Area2D" parent="." unique_id=1241936624]
+script = ExtResource("5_bq2lc")
+horizontal_only = false
+
+[node name="SliderArt" type="Sprite2D" parent="Slider" unique_id=1918728012]
+position = Vector2(73.5, 249.75)
+scale = Vector2(0.8611111, 0.87142855)
+texture = ExtResource("6_ads4y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slider" unique_id=29729792]
+position = Vector2(73.5, 249.625)
+shape = SubResource("RectangleShape2D_ptg5o")
+debug_color = Color(0.6753988, 0.5067813, 0, 0.41960785)
+
+[node name="Success3Label" type="Label" parent="." unique_id=2011849960]
+visible = false
+offset_left = 58.0
+offset_top = 288.0
+offset_right = 530.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("3_ads4y")
+theme_override_font_sizes/font_size = 12
+text = "You've outperformed"
+
+[node name="Label2" type="Label" parent="Success3Label" unique_id=214854201]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -212.0
+offset_right = 450.0
+offset_bottom = -136.0
+pivot_offset = Vector2(227.5, 38)
+theme_override_colors/font_color = Color(0.116666794, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ads4y")
+theme_override_font_sizes/font_size = 62
+text = "IMPOSSIBLE!"
+
+[node name="Label" type="Label" parent="Success3Label" unique_id=764025842]
+layout_mode = 0
+offset_left = 156.0
+offset_top = -3.0
+offset_right = 346.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ads4y")
+text = "100% OF HUMANITY."
+
+[node name="VerifiedLabel" type="Label" parent="Success3Label" unique_id=1629043187]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 472.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0.55, 0, 1)
+theme_override_fonts/font = ExtResource("3_ads4y")
+theme_override_font_sizes/font_size = 12
+text = "IDENTITY VERIFICATION SUCCESSFUL."
+
+[node name="SuccessAnimation" type="AnimationPlayer" parent="." unique_id=1092837465]
+libraries/ = SubResource("AnimationLibrary_s3succ")
