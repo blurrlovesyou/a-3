@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dfpi1a80g702o"]
+
+[ext_resource type="Script" uid="uid://cuj3t3vy6y2yo" path="res://captcha/captcha_game.gd" id="1_espw4"]
+[ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="2_k4ucq"]
+[ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="3_wbhr0"]
+[ext_resource type="PackedScene" uid="uid://cql7shm8yklgr" path="res://captcha/stage_1.tscn" id="5_l02yr"]
+[ext_resource type="PackedScene" uid="uid://baa44x426pn8c" path="res://captcha/stage_2.tscn" id="6_k4ucq"]
+[ext_resource type="PackedScene" uid="uid://dqimxrwtksvhv" path="res://captcha/stage_3.tscn" id="7_st3"]
+[ext_resource type="Texture2D" uid="uid://c6kfnm2sqce27" path="res://texture/ui bullshit/Captcha/loading.png" id="8_s6w5t"]
+
+[sub_resource type="Animation" id="Animation_ygcl3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spinner:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_s1iji"]
+resource_name = "spin"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spinner:rotation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [6.2831855, 0.7853982, 1.5707964, 2.3561945, 3.1415927, 3.926991, 4.7123895, 5.4977875]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s20on"]
+_data = {
+&"RESET": SubResource("Animation_ygcl3"),
+&"spin": SubResource("Animation_s1iji")
+}
+
+[node name="CaptchaGame" type="Node2D" unique_id=1823262634]
+texture_filter = 1
+script = ExtResource("1_espw4")
+
+[node name="WindowFrame" type="TextureRect" parent="." unique_id=1522802871]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("2_k4ucq")
+metadata/_edit_lock_ = true
+
+[node name="GameArea" type="Node2D" parent="." unique_id=229507246]
+
+[node name="Stage1" parent="GameArea" unique_id=1717051932 instance=ExtResource("5_l02yr")]
+
+[node name="Stage2" parent="GameArea" unique_id=1958908845 instance=ExtResource("6_k4ucq")]
+
+[node name="Stage3" parent="GameArea" unique_id=404642942 instance=ExtResource("7_st3")]
+
+[node name="LoadingOverlay" type="Control" parent="GameArea" unique_id=2036811521]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="GameArea/LoadingOverlay" unique_id=1964189740]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 82.0
+offset_right = 519.0
+offset_bottom = 411.0
+color = Color(0.84313726, 0.84313726, 0.8117647, 1)
+metadata/_edit_lock_ = true
+
+[node name="Spinner" type="Sprite2D" parent="GameArea/LoadingOverlay" unique_id=99478159]
+position = Vector2(274, 206)
+rotation = 6.2831855
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("8_s6w5t")
+
+[node name="LoadingLabel" type="Label" parent="GameArea/LoadingOverlay" unique_id=1022501046]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 284.0
+offset_right = 519.0
+offset_bottom = 304.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_wbhr0")
+theme_override_font_sizes/font_size = 14
+text = "Calibrating input device..."
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="GameArea/LoadingOverlay" unique_id=1075561031]
+libraries/ = SubResource("AnimationLibrary_s20on")
+
+[node name="LoadingTimer" type="Timer" parent="GameArea/LoadingOverlay" unique_id=1727495807]
+one_shot = true
+
+[node name="NextButton" type="Button" parent="." unique_id=1117764687]
+visible = false
+offset_left = 398.0
+offset_top = 380.0
+offset_right = 513.0
+offset_bottom = 408.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_wbhr0")
+theme_override_font_sizes/font_size = 14
+text = "NEXT STAGE >"
+
+[node name="FailLabel" type="Label" parent="." unique_id=471698554]
+visible = false
+offset_left = 61.0
+offset_top = 286.0
+offset_right = 339.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("3_wbhr0")
+text = "Human-like error detected.
+ACCESS DENIED."
+
+[node name="Label3" type="Label" parent="FailLabel" unique_id=460211523]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -185.0
+offset_right = 377.0
+offset_bottom = -149.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_wbhr0")
+theme_override_font_sizes/font_size = 29
+text = "VERIFICATION FAILED!"
+
+[connection signal="timeout" from="GameArea/LoadingOverlay/LoadingTimer" to="." method="_on_loading_timer_timeout"]
+[connection signal="pressed" from="NextButton" to="." method="_on_next_button_pressed"]

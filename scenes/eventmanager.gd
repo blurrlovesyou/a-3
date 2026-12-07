@@ -58,6 +58,8 @@ func _ready() -> void:
 
 	for game in minigames:
 		game.connect("finished", _on_minigame_finished.bind(game))
+		if game.has_signal("failed"):
+			game.connect("failed", _on_minigame_failed.bind(game))
 		_switch_off(game)
 
 	for challenge in challenges:
@@ -184,6 +186,11 @@ func _on_minigame_finished(game: CanvasItem) -> void: #selfexplanatory lol
 		delay = minigame_delays[_game_index]
 
 	_next_game_timer = maxf(0.0, delay)
+
+func _on_minigame_failed(game: CanvasItem) -> void:
+	if not _running or game != _game or _next_game_timer >= 0.0:
+		return
+	_fail(game)
 
 func _complete_run() -> void:
 	stop_run() #the last win screen stays visible, e.g. ending screen

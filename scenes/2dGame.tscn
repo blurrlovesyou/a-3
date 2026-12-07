@@ -24,12 +24,23 @@
 [ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="15_su83n"]
 [ext_resource type="Script" uid="uid://dk58sjda43xv3" path="res://scenes/dinogame.gd" id="15_w52c3"]
 [ext_resource type="PackedScene" uid="uid://dc6r8cdw1xouq" path="res://scenes/DinoGame_playable.tscn" id="16_e7od8"]
+[ext_resource type="Script" uid="uid://cuj3t3vy6y2yo" path="res://captcha/captcha_game.gd" id="22_fgky1"]
+[ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="23_lpp5t"]
+[ext_resource type="Script" uid="uid://uy6ywdcsf0sc" path="res://captcha/stage_1.gd" id="24_v4e2l"]
 [ext_resource type="Script" uid="uid://bmh8gc6nv63od" path="res://scenes/tabchallange.gd" id="25_e7od8"]
+[ext_resource type="Texture2D" uid="uid://ypkwu1b1300f" path="res://texture/ui bullshit/Captcha/1track.png" id="26_ej1i8"]
 [ext_resource type="Texture2D" uid="uid://ctg40jywycste" path="res://texture/ui bullshit/congrats_nowindow_450x221.png" id="26_hwo1g"]
+[ext_resource type="Script" uid="uid://c6bycjemgg4nu" path="res://captcha/slider.gd" id="27_a65cc"]
+[ext_resource type="Texture2D" uid="uid://c6kfnm2sqce27" path="res://texture/ui bullshit/Captcha/loading.png" id="27_ej1i8"]
 [ext_resource type="Texture2D" uid="uid://dp3d36fa1mu52" path="res://texture/ui bullshit/mega_mac_nowindow_257x124.png" id="27_wx4nx"]
+[ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="28_a65cc"]
 [ext_resource type="Texture2D" uid="uid://c6ia43mf1evsp" path="res://texture/ui bullshit/miss_nature_nowindow_273x219.png" id="28_adn8a"]
+[ext_resource type="Texture2D" uid="uid://b7rv5tkku02or" path="res://texture/ui bullshit/Captcha/button.png" id="28_nexts"]
 [ext_resource type="Texture2D" uid="uid://bb65cj74kgjpq" path="res://texture/ui bullshit/relax_nowindow_314x160.png" id="29_gncj2"]
+[ext_resource type="Script" uid="uid://dwn0msvc80tqk" path="res://captcha/stage_2.gd" id="29_va2jt"]
 [ext_resource type="Texture2D" uid="uid://fswpj80twhs1" path="res://texture/ui bullshit/skinnaxaprone_nowindow_480x248.png" id="30_6phwm"]
+[ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
+[ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -41,6 +52,177 @@ font = ExtResource("12_8g008")
 [sub_resource type="LabelSettings" id="LabelSettings_sh43c"]
 font_size = 18
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbwhg"]
+size = Vector2(445, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsjxg"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vn1b6"]
+size = Vector2(34, 33.5)
+
+[sub_resource type="Animation" id="Animation_s1reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success1Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s1pop"]
+resource_name = "pop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success1Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.35, 1.35), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1succ"]
+_data = {
+&"RESET": SubResource("Animation_s1reset"),
+&"pop": SubResource("Animation_s1pop")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h6kk"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ptg5o"]
+size = Vector2(29, 28.75)
+
+[sub_resource type="Animation" id="Animation_s2reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success2Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s2pop"]
+resource_name = "pop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success2Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.35, 1.35), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s2succ"]
+_data = {
+&"RESET": SubResource("Animation_s2reset"),
+&"pop": SubResource("Animation_s2pop")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jg0a4"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puahj"]
+size = Vector2(29, 28.75)
+
+[sub_resource type="Animation" id="Animation_s3reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success3Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s3pop"]
+resource_name = "pop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success3Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.35, 1.35), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3succ"]
+_data = {
+&"RESET": SubResource("Animation_s3reset"),
+&"pop": SubResource("Animation_s3pop")
+}
+
+[sub_resource type="Animation" id="Animation_ygcl3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spinner:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_s1iji"]
+resource_name = "spin"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spinner:rotation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [6.2831855, 0.7853982, 1.5707964, 2.3561945, 3.1415927, 3.926991, 4.7123895, 5.4977875]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s20on"]
+_data = {
+&"RESET": SubResource("Animation_ygcl3"),
+&"spin": SubResource("Animation_s1iji")
+}
 
 [sub_resource type="LabelSettings" id="LabelSettings_2owd1"]
 
@@ -128,8 +310,8 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_o77it")
-minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame")]
-minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0])
+minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha")]
+minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
 challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT")]
 challenge_free_minigames = 3
 min_challenge_interval = 15.0
@@ -576,6 +758,594 @@ texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
 
+[node name="captcha" type="Control" parent="EVENTMANAGER/games" unique_id=1363147526]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("15_w52c3")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="EVENTMANAGER/games/captcha" unique_id=1656843267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 185.83
+offset_top = 89.18
+offset_right = 639.37006
+offset_bottom = 445.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="EVENTMANAGER/games/captcha/SubViewportContainer" unique_id=2120804514]
+handle_input_locally = false
+size = Vector2i(493, 395)
+size_2d_override = Vector2i(544, 466)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="main" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport" unique_id=1823262634]
+texture_filter = 1
+script = ExtResource("22_fgky1")
+
+[node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=1522802871]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("23_lpp5t")
+metadata/_edit_lock_ = true
+
+[node name="GameArea" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=229507246]
+
+[node name="Stage1" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea" unique_id=1717051932 node_paths=PackedStringArray("success_label", "success_animation")]
+script = ExtResource("24_v4e2l")
+success_label = NodePath("Success1Label")
+success_animation = NodePath("SuccessAnimation")
+
+[node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1790254145]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("23_lpp5t")
+metadata/_edit_lock_ = true
+
+[node name="TitleLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1091476974]
+offset_left = 52.0
+offset_top = 6.0
+offset_right = 362.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Machine Identity Verification"
+
+[node name="StageLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=2126512464]
+offset_left = 226.0
+offset_top = 436.0
+offset_right = 342.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Stage 1 / 3"
+
+[node name="InfoLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=522656217]
+offset_left = 55.999985
+offset_top = 177.0
+offset_right = 452.0
+offset_bottom = 226.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Drag the slider to complete the path.
+Do not touch the boundaries."
+metadata/_edit_use_anchors_ = true
+
+[node name="TrackArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1118293518]
+position = Vector2(279, 252)
+scale = Vector2(1.0808823, 1)
+texture = ExtResource("26_ej1i8")
+metadata/_edit_lock_ = true
+
+[node name="SafeZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=722968196]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/SafeZone" unique_id=567373171]
+position = Vector2(279.5, 251.5)
+shape = SubResource("RectangleShape2D_bbwhg")
+
+[node name="EndZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1403901003]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/EndZone" unique_id=2042807934]
+position = Vector2(496.5, 252)
+shape = SubResource("RectangleShape2D_xsjxg")
+debug_color = Color(0.95288926, 1.8289685e-06, 0.5588321, 0.41960785)
+
+[node name="Slider" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=60166579]
+script = ExtResource("27_a65cc")
+
+[node name="SliderArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/Slider" unique_id=961983131]
+position = Vector2(76, 252)
+texture = ExtResource("28_nexts")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/Slider" unique_id=1214063051]
+position = Vector2(76, 251.75)
+shape = SubResource("RectangleShape2D_vn1b6")
+debug_color = Color(0.6753988, 0.5067813, 0, 0.41960785)
+
+[node name="Success1Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1147197450]
+visible = false
+offset_left = 58.0
+offset_top = 288.0
+offset_right = 530.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 12
+text = "Your reflexes are lightning-fast!
+You're faster than         of people on Earth!"
+
+[node name="Label2" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/Success1Label" unique_id=1970754288]
+layout_mode = 0
+offset_left = 137.0
+offset_top = -177.0
+offset_right = 292.0
+offset_bottom = -141.0
+pivot_offset = Vector2(77.5, 18)
+theme_override_colors/font_color = Color(0.116666794, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 29
+text = "AMAZING!"
+
+[node name="Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/Success1Label" unique_id=9327761]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 17.0
+offset_right = 207.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "98.9%"
+
+[node name="SuccessAnimation" type="AnimationPlayer" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" unique_id=1530981117]
+libraries/ = SubResource("AnimationLibrary_s1succ")
+
+[node name="Stage2" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea" unique_id=1958908845 node_paths=PackedStringArray("success_label", "info_label", "success_animation")]
+script = ExtResource("29_va2jt")
+success_label = NodePath("Success2Label")
+info_label = NodePath("InfoLabel")
+success_animation = NodePath("SuccessAnimation")
+
+[node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=476139708]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("23_lpp5t")
+metadata/_edit_lock_ = true
+
+[node name="TitleLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=387546000]
+offset_left = 52.0
+offset_top = 6.0
+offset_right = 362.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Machine Identity Verification"
+
+[node name="StageLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=418304041]
+offset_left = 226.0
+offset_top = 436.0
+offset_right = 342.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Stage 2 / 3"
+
+[node name="InfoLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=2047184676]
+offset_left = 56.0
+offset_top = 109.0
+offset_right = 452.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Drag the slider to complete the path.
+Do not touch the boundaries."
+metadata/_edit_use_anchors_ = true
+
+[node name="TrackArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=1496129956]
+position = Vector2(275, 217)
+scale = Vector2(1.0808823, 1)
+texture = ExtResource("30_cmnde")
+metadata/_edit_lock_ = true
+
+[node name="SafeZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=323473623]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/SafeZone" unique_id=1448681337]
+polygon = PackedVector2Array(53, 232, 53, 272, 154, 272, 154, 201, 362, 201, 361, 274, 496, 274, 496, 233, 467.597, 233, 406, 233, 406, 160, 109, 160, 109, 232)
+
+[node name="EndZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=2097001219]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/EndZone" unique_id=192473685]
+position = Vector2(489, 254)
+shape = SubResource("RectangleShape2D_1h6kk")
+debug_color = Color(0.95288926, 1.8289685e-06, 0.5588321, 0.41960785)
+
+[node name="Slider" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=1259123857]
+script = ExtResource("27_a65cc")
+horizontal_only = false
+
+[node name="SliderArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/Slider" unique_id=614054945]
+position = Vector2(73.5, 249.75)
+scale = Vector2(0.8611111, 0.87142855)
+texture = ExtResource("28_nexts")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/Slider" unique_id=1852105625]
+position = Vector2(73.5, 249.625)
+shape = SubResource("RectangleShape2D_ptg5o")
+debug_color = Color(0.6753988, 0.5067813, 0, 0.41960785)
+
+[node name="Success2Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=38568897]
+visible = false
+offset_left = 58.0
+offset_top = 288.0
+offset_right = 530.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 12
+text = "Your mouse control is practically PERFECT!
+You've outperformed            of humanity!"
+
+[node name="Label2" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/Success2Label" unique_id=1299873271]
+layout_mode = 0
+offset_left = 56.0
+offset_top = -192.0
+offset_right = 368.0
+offset_bottom = -148.0
+pivot_offset = Vector2(156, 22)
+theme_override_colors/font_color = Color(0.116666794, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 36
+text = "UNBELIEVABLE!"
+
+[node name="Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2/Success2Label" unique_id=661595832]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 16.0
+offset_right = 242.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "99.9999%"
+
+[node name="SuccessAnimation" type="AnimationPlayer" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage2" unique_id=1873402219]
+libraries/ = SubResource("AnimationLibrary_s2succ")
+
+[node name="Stage3" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea" unique_id=404642942 node_paths=PackedStringArray("success_label", "info_label", "success_animation")]
+script = ExtResource("29_va2jt")
+stage_name = "STAGE 3"
+success_label = NodePath("Success3Label")
+info_label = NodePath("InfoLabel")
+success_animation = NodePath("SuccessAnimation")
+
+[node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=806400132]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("23_lpp5t")
+metadata/_edit_lock_ = true
+
+[node name="TitleLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=1549446660]
+offset_left = 52.0
+offset_top = 6.0
+offset_right = 362.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Machine Identity Verification"
+
+[node name="StageLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=991776734]
+offset_left = 226.0
+offset_top = 436.0
+offset_right = 342.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Stage 3 / 3"
+
+[node name="InfoLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=568445072]
+offset_left = 56.0
+offset_top = 109.0
+offset_right = 452.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Drag the slider to complete the path.
+Do not touch the boundaries."
+metadata/_edit_use_anchors_ = true
+
+[node name="TrackArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=1929203414]
+position = Vector2(280, 215)
+scale = Vector2(1.0808823, 1)
+texture = ExtResource("31_404jr")
+metadata/_edit_lock_ = true
+
+[node name="SafeZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=1454397484]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/SafeZone" unique_id=153239675]
+polygon = PackedVector2Array(57, 231, 57, 271, 158, 271, 158, 200, 196, 200, 196, 271, 318, 271, 318, 199, 355, 199, 355, 271, 503, 271, 503, 231, 400, 231, 400, 158, 273, 158, 273, 231, 240, 231, 240, 159, 113, 159, 113, 231)
+
+[node name="EndZone" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=987423284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/EndZone" unique_id=1826518281]
+position = Vector2(496.5, 252)
+shape = SubResource("RectangleShape2D_jg0a4")
+debug_color = Color(0.95288926, 1.8289685e-06, 0.5588321, 0.41960785)
+
+[node name="Slider" type="Area2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=1241936624]
+script = ExtResource("27_a65cc")
+horizontal_only = false
+
+[node name="SliderArt" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/Slider" unique_id=1918728012]
+position = Vector2(73.5, 249.75)
+scale = Vector2(0.8611111, 0.87142855)
+texture = ExtResource("28_nexts")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/Slider" unique_id=29729792]
+position = Vector2(73.5, 249.625)
+shape = SubResource("RectangleShape2D_puahj")
+debug_color = Color(0.6753988, 0.5067813, 0, 0.41960785)
+
+[node name="Success3Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=2011849960]
+visible = false
+offset_left = 58.0
+offset_top = 288.0
+offset_right = 530.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 12
+text = "You've outperformed"
+
+[node name="Label2" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/Success3Label" unique_id=214854201]
+layout_mode = 0
+offset_left = -5.0
+offset_top = -212.0
+offset_right = 450.0
+offset_bottom = -136.0
+pivot_offset = Vector2(227.5, 38)
+theme_override_colors/font_color = Color(0.116666794, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 62
+text = "IMPOSSIBLE!"
+
+[node name="Label" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/Success3Label" unique_id=764025842]
+layout_mode = 0
+offset_left = 156.0
+offset_top = -3.0
+offset_right = 346.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "100% OF HUMANITY."
+
+[node name="VerifiedLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3/Success3Label" unique_id=1629043187]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 472.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0.55, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 12
+text = "IDENTITY VERIFICATION SUCCESSFUL."
+
+[node name="SuccessAnimation" type="AnimationPlayer" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage3" unique_id=1092837465]
+libraries/ = SubResource("AnimationLibrary_s3succ")
+
+[node name="LoadingOverlay" type="Control" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea" unique_id=2036811521]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="ColorRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay" unique_id=1964189740]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 82.0
+offset_right = 519.0
+offset_bottom = 411.0
+color = Color(0.84313726, 0.84313726, 0.8117647, 1)
+metadata/_edit_lock_ = true
+
+[node name="Spinner" type="Sprite2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay" unique_id=99478159]
+position = Vector2(274, 206)
+rotation = 6.2831855
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("27_ej1i8")
+
+[node name="LoadingLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay" unique_id=1022501046]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 284.0
+offset_right = 519.0
+offset_bottom = 304.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 14
+text = "Calibrating input device..."
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay" unique_id=1075561031]
+libraries/ = SubResource("AnimationLibrary_s20on")
+
+[node name="LoadingTimer" type="Timer" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay" unique_id=1727495807]
+one_shot = true
+
+[node name="NextButton" type="Button" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=1117764687]
+offset_left = 398.0
+offset_top = 380.0
+offset_right = 513.0
+offset_bottom = 408.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 14
+text = "NEXT STAGE >"
+
+[node name="FailLabel" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=471698554]
+offset_left = 61.0
+offset_top = 286.0
+offset_right = 339.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("28_a65cc")
+text = "Human-like error detected.
+ACCESS DENIED."
+
+[node name="Label3" type="Label" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/FailLabel" unique_id=460211523]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -185.0
+offset_right = 377.0
+offset_bottom = -149.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("28_a65cc")
+theme_override_font_sizes/font_size = 29
+text = "VERIFICATION FAILED!"
+
+[node name="templateminigameholder3" type="Control" parent="EVENTMANAGER/games" unique_id=1641433173]
+visible = false
+anchors_preset = 0
+offset_right = 737.0
+offset_bottom = 614.0
+theme = ExtResource("5_eyx7u")
+
+[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/games/templateminigameholder3" unique_id=2019128319]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.52
+offset_top = 139.79
+offset_right = 7.9801025
+offset_bottom = -42.130127
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_vfc0v")
+draw_center = false
+region_rect = Rect2(0, 0, 544, 464)
+patch_margin_left = 17
+patch_margin_top = 47
+patch_margin_right = 16
+patch_margin_bottom = 41
+
+[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/games/templateminigameholder3/Frame" unique_id=1643122996]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 47
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 41
+
+[node name="Content" type="Control" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin" unique_id=21292022]
+layout_mode = 2
+
+[node name="templateminigame3" type="Control" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content" unique_id=1862635239 node_paths=PackedStringArray("win_button", "lose_button", "restart_button", "status_label")]
+anchors_preset = 0
+offset_right = 676.0
+offset_bottom = 344.0
+script = ExtResource("12_52wp1")
+win_button = NodePath("Button")
+lose_button = NodePath("Button2")
+restart_button = NodePath("Button3")
+status_label = NodePath("label")
+
+[node name="background" type="ColorRect" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=1005422867]
+layout_mode = 0
+offset_right = 676.0
+offset_bottom = 344.0
+
+[node name="Button" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=405910078]
+layout_mode = 0
+offset_left = 47.479996
+offset_top = 168.21
+offset_right = 263.48
+offset_bottom = 196.21
+text = "Press this button to win"
+
+[node name="Button2" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=131987220]
+layout_mode = 0
+offset_left = 47.479996
+offset_top = 217.21
+offset_right = 270.47998
+offset_bottom = 245.21
+text = "Press this button to lose
+"
+
+[node name="Button3" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=166951894]
+layout_mode = 0
+offset_left = 47.479996
+offset_top = 270.21002
+offset_right = 298.47998
+offset_bottom = 298.21002
+text = "Press this button to restart
+"
+
+[node name="label" type="Label" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=1207178533]
+layout_mode = 0
+offset_left = 27.48
+offset_top = 20.210007
+offset_right = 372.48
+offset_bottom = 63.210007
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "this is a little template minigame, 
+make sure to delete this later lol"
+label_settings = SubResource("LabelSettings_sh43c")
+vertical_alignment = 1
+
+[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/games/templateminigameholder3/Frame" unique_id=1174089305]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -14.0
+offset_bottom = 29.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=242993464]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=1016210866]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Template Minigame
+"
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=1619733515]
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("13_iba6k")
+texture_pressed = ExtResource("14_8g008")
+texture_hover = ExtResource("15_su83n")
+
 [node name="wiregameholder" parent="EVENTMANAGER/games" unique_id=306174816 instance=ExtResource("4_ssskx")]
 visible = false
 layout_mode = 0
@@ -598,6 +1368,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="WEBCAMEVENT" type="Node2D" parent="EVENTMANAGER/challanges" unique_id=1524478349 node_paths=PackedStringArray("terminal_control", "cameraborder_control")]
+visible = false
 script = ExtResource("8_2owd1")
 webcam_duration = 7.0
 terminal_flash_time = 0.5
@@ -767,6 +1538,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="tabchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=189036520]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1185,6 +1957,10 @@ size_flags_vertical = 4
 texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
+
+[connection signal="area_entered" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/EndZone" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" method="_on_end_zone_area_entered"]
+[connection signal="timeout" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay/LoadingTimer" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_loading_timer_timeout"]
+[connection signal="pressed" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/NextButton" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_next_button_pressed"]
 
 [editable path="testwindow"]
 [editable path="EVENTMANAGER/games/chatapp"]

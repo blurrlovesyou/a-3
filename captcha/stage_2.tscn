@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://baa44x426pn8c"]
+
+[ext_resource type="Script" uid="uid://dwn0msvc80tqk" path="res://captcha/stage_2.gd" id="0_s2scr"]
+[ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="1_8r3qg"]
+[ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="2_1h6kk"]
+[ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="3_8r3qg"]
+[ext_resource type="Script" uid="uid://c6bycjemgg4nu" path="res://captcha/slider.gd" id="4_1hw1x"]
+[ext_resource type="Texture2D" uid="uid://b7rv5tkku02or" path="res://texture/ui bullshit/Captcha/button.png" id="5_k4kjv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1h6kk"]
+size = Vector2(5, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ptg5o"]
+size = Vector2(29, 28.75)
+
+[sub_resource type="Animation" id="Animation_s2reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success2Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s2pop"]
+resource_name = "pop"
+length = 0.35
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Success2Label/Label2:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.12, 0.22, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.35, 1.35), Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s2succ"]
+_data = {
+&"RESET": SubResource("Animation_s2reset"),
+&"pop": SubResource("Animation_s2pop")
+}
+
+[node name="Stage2" type="Node2D" unique_id=1958908845 node_paths=PackedStringArray("success_label", "info_label", "success_animation")]
+script = ExtResource("0_s2scr")
+stage_name = "STAGE 2"
+success_label = NodePath("Success2Label")
+info_label = NodePath("InfoLabel")
+success_animation = NodePath("SuccessAnimation")
+
+[node name="WindowFrame" type="TextureRect" parent="." unique_id=476139708]
+offset_right = 544.0
+offset_bottom = 464.0
+texture = ExtResource("1_8r3qg")
+metadata/_edit_lock_ = true
+
+[node name="TitleLabel" type="Label" parent="." unique_id=387546000]
+offset_left = 52.0
+offset_top = 6.0
+offset_right = 362.0
+offset_bottom = 29.0
+theme_override_fonts/font = ExtResource("2_1h6kk")
+text = "Machine Identity Verification"
+
+[node name="StageLabel" type="Label" parent="." unique_id=418304041]
+offset_left = 226.0
+offset_top = 436.0
+offset_right = 342.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1h6kk")
+text = "Stage 2 / 3"
+
+[node name="InfoLabel" type="Label" parent="." unique_id=2047184676]
+offset_left = 56.0
+offset_top = 109.0
+offset_right = 452.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1h6kk")
+text = "Drag the slider to complete the path.
+Do not touch the boundaries."
+metadata/_edit_use_anchors_ = true
+
+[node name="TrackArt" type="Sprite2D" parent="." unique_id=1496129956]
+position = Vector2(275, 217)
+scale = Vector2(1.0808823, 1)
+texture = ExtResource("3_8r3qg")
+metadata/_edit_lock_ = true
+
+[node name="SafeZone" type="Area2D" parent="." unique_id=323473623]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SafeZone" unique_id=1448681337]
+polygon = PackedVector2Array(53, 232, 53, 272, 154, 272, 154, 201, 362, 201, 361, 274, 496, 274, 496, 233, 467.597, 233, 406, 233, 406, 160, 109, 160, 109, 232)
+
+[node name="EndZone" type="Area2D" parent="." unique_id=2097001219]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndZone" unique_id=192473685]
+position = Vector2(489, 254)
+shape = SubResource("RectangleShape2D_1h6kk")
+debug_color = Color(0.95288926, 1.8289685e-06, 0.5588321, 0.41960785)
+
+[node name="Slider" type="Area2D" parent="." unique_id=1259123857]
+script = ExtResource("4_1hw1x")
+horizontal_only = false
+
+[node name="SliderArt" type="Sprite2D" parent="Slider" unique_id=614054945]
+position = Vector2(73.5, 249.75)
+scale = Vector2(0.8611111, 0.87142855)
+texture = ExtResource("5_k4kjv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Slider" unique_id=1852105625]
+position = Vector2(73.5, 249.625)
+shape = SubResource("RectangleShape2D_ptg5o")
+debug_color = Color(0.6753988, 0.5067813, 0, 0.41960785)
+
+[node name="Success2Label" type="Label" parent="." unique_id=38568897]
+visible = false
+offset_left = 58.0
+offset_top = 288.0
+offset_right = 530.0
+offset_bottom = 354.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("2_1h6kk")
+theme_override_font_sizes/font_size = 12
+text = "Your mouse control is practically PERFECT!
+You've outperformed            of humanity!"
+
+[node name="Label2" type="Label" parent="Success2Label" unique_id=1299873271]
+layout_mode = 0
+offset_left = 56.0
+offset_top = -192.0
+offset_right = 368.0
+offset_bottom = -148.0
+pivot_offset = Vector2(156, 22)
+theme_override_colors/font_color = Color(0.116666794, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1h6kk")
+theme_override_font_sizes/font_size = 36
+text = "UNBELIEVABLE!"
+
+[node name="Label" type="Label" parent="Success2Label" unique_id=661595832]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 16.0
+offset_right = 242.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_1h6kk")
+text = "99.9999%"
+
+[node name="SuccessAnimation" type="AnimationPlayer" parent="." unique_id=1873402219]
+libraries/ = SubResource("AnimationLibrary_s2succ")
