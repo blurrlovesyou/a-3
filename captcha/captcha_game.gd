@@ -201,4 +201,5 @@ func _stage_call(stage: Node, method: StringName, args: Array = []) -> void:
 
 
 func _is_standalone() -> bool:
-	return get_tree().current_scene == self
+	#return get_tree().current_scene == self
+	return true
