@@ -110,7 +110,9 @@ func set_player_at_computer(at_computer: bool) -> void:
 	_at_computer = at_computer
 
 	if not at_computer and _challenge:
-		if _challenge_visible:
+		if _challenge.is_in_group("non_blocking_challenge"):
+			_on_challenge_done(_challenge, true)
+		elif _challenge_visible:
 			_on_challenge_done(_challenge, false) #got up during during challange = fail
 		else:
 			_cancel_challenge() #they never saw it, so no penalty
@@ -287,10 +289,15 @@ func _window_of(node: CanvasItem) -> CanvasItem:
 	return node
 
 func _is_game_paused() -> bool:
-	return (pause_games_when_away and not _at_computer) \
-		or (pause_games_during_challenge and _challenge_visible) \
-		or _fail_timer >= 0.0
+	var challenge_blocks_game := _challenge_visible
 
+	if _challenge != null and _challenge.is_in_group("non_blocking_challenge"):
+		challenge_blocks_game = false
+
+	return (pause_games_when_away and not _at_computer) \
+		or (pause_games_during_challenge and challenge_blocks_game) \
+		or _fail_timer >= 0.0
+		
 func _update_pause() -> void:
 	if _game == null or _failed:
 		return

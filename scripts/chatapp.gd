@@ -7,6 +7,7 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var player_tag := "you"
 @export var player_name := "buddy"             # replaces [NAME] in the messages // we can change this name later, or let the player set their own name? it was [NAME] in sami's script so yeah
 @export var notification_sound: AudioStream
+@export var close_window: Control #finish in event manager to contiue
 
 @export_group("timing")
 @export var char_delay := 0.05                  # contact typing speed
@@ -118,6 +119,8 @@ func _ready() -> void:
 	add_child(_audio)
 	_build_ui()
 	_reset_ui()
+	if close_window:
+		close_window.connect("closed", _on_window_closed)
 
 
 # ---------- the chat itself ----------
@@ -578,3 +581,10 @@ func _build_ui() -> void:
 	_send.disabled = true
 	_send.pressed.connect(_request_send)
 	row.add_child(_send)
+
+func _on_window_closed() -> void:
+	if not _running:
+		return
+
+	stop()
+	finished.emit()

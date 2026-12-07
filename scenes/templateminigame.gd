@@ -14,10 +14,9 @@ func _ready() -> void:
 
 func start() -> void:
 	running = true
-	status_label.text = "Started. This is a little template minigame, 
-	make sure to delete this later lol. ALSOOOOO
-	TRANSITION MOMENTS, like executing terminal to
-	get to next section, SHOULD BE DONE LIKE THISSSS"
+	status_label.text = "Imagine this is a beautiful transition layer 
+	between the minigames (like clicking a browser or 
+	files or some like that.)"
 	win_button.show()
 	lose_button.show()
 	restart_button.show()

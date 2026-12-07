@@ -3,8 +3,9 @@ extends Control
 signal closed
 
 @export var closable := true
+@export var free_on_close := true
 
-@onready var close_button: TextureButton = %CloseButton
+@onready var close_button: TextureButton = $Frame/TitleBar/CloseButton
 
 func _ready() -> void:
 	close_button.visible = closable
@@ -12,7 +13,11 @@ func _ready() -> void:
 
 func _on_close_pressed() -> void:
 	closed.emit()
-	queue_free()
+
+	if free_on_close:
+		queue_free()
+	else:
+		hide()
 
 func set_content(node: Node) -> void:
 	%Content.add_child(node)
