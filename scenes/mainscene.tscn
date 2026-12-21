@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://bm8h2h4lummlo"]
 
 [ext_resource type="Texture2D" uid="uid://8llju1cht4o1" path="res://texture/skyboxx.png" id="1_1f2rr"]
+[ext_resource type="Script" uid="uid://b8js0s1m5ybp0" path="res://scenes/opening.gd" id="1_ax40d"]
 [ext_resource type="Texture2D" uid="uid://clwncprle7tej" path="res://texture/physicaltexture/note1.png" id="2_0o2or"]
+[ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="2_enila"]
 [ext_resource type="Script" uid="uid://bgp2s1l1dg7le" path="res://scripts/player.gd" id="2_jifap"]
 [ext_resource type="Texture2D" uid="uid://dt4j3wvqge4sh" path="res://texture/physicaltexture/note2.png" id="3_457mv"]
 [ext_resource type="Script" uid="uid://7bl2j2mf2bit" path="res://scripts/camera_3d.gd" id="3_xl61e"]
@@ -71,6 +73,68 @@
 [ext_resource type="AudioStream" uid="uid://bnx2ri14eg6i1" path="res://audio/sfx/mouse+keys/mous3.mp3" id="65_xwuoi"]
 [ext_resource type="AudioStream" uid="uid://cili25p1s6dy3" path="res://audio/sfx/mouse+keys/mous4.mp3" id="66_y4vpp"]
 [ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="67_bfe7r"]
+
+[sub_resource type="Animation" id="Animation_7e0oe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackScreen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wanb0"]
+resource_name = "Screen Fading"
+length = 5.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackScreen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 7.464247),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_peq8b"]
+_data = {
+&"RESET": SubResource("Animation_7e0oe"),
+&"Screen Fading": SubResource("Animation_wanb0")
+}
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -2603,6 +2667,33 @@ shader_parameter/dither_strength = 0.5
 
 [node name="Main" type="Node" unique_id=1741207738]
 
+[node name="Opening" type="CanvasLayer" parent="." unique_id=631941667]
+layer = 100
+script = ExtResource("1_ax40d")
+
+[node name="BlackScreen" type="ColorRect" parent="Opening" unique_id=229741839]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DateLabel" type="Label" parent="Opening/BlackScreen" unique_id=1778978532]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 534.0
+offset_right = 1136.0
+offset_bottom = 578.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_enila")
+theme_override_font_sizes/font_size = 36
+text = "JANUARY 16, 2034   9AM
+"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
+libraries/ = SubResource("AnimationLibrary_peq8b")
+
 [node name="3dWorld" type="Node3D" parent="." unique_id=102204485]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="3dWorld" unique_id=286261479]
@@ -3047,6 +3138,7 @@ land_sounds = Array[AudioStream]([ExtResource("30_s200y")])
 walk_step_interval = 0.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/Player" unique_id=1781129696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44218028, 0)
 shape = SubResource("CapsuleShape3D_5i0pt")
 
 [node name="Camera3D" type="Camera3D" parent="3dWorld/Player" unique_id=143359483 node_paths=PackedStringArray("pixel_effect")]
@@ -3065,6 +3157,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="3dWorld/Player/Camera3D/UI" unique_id=214739057]
 layout_mode = 0
@@ -3333,6 +3426,12 @@ think_key_sound = ExtResource("67_bfe7r")
 volume_db = -3.0
 max_db = -3.0
 
+[node name="IntroLookTarget" type="Marker3D" parent="3dWorld" unique_id=675526026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006620109, 0.9541062, 1.7216617)
+
+[node name="WakeLookTarget" type="Marker3D" parent="3dWorld" unique_id=4073313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6540471, 0, -3.2148116)
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1599240723]
 
 [node name="ColorRect" type="ColorRect" parent="PostProcessing" unique_id=488072489]
@@ -3342,6 +3441,7 @@ offset_top = -874.0
 offset_right = 2517.0
 offset_bottom = 1934.0
 mouse_filter = 2
+metadata/_edit_lock_ = true
 
 [node name="ComputerScreen" type="SubViewport" parent="." unique_id=245459330]
 size = Vector2i(1024, 768)
@@ -3364,7 +3464,6 @@ script = null
 server = NodePath("../../../3dWorld/room/server")
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
-autoplay_id = "awakening_noise"
 
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]

@@ -774,15 +774,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 185.83
 offset_top = 89.18
-offset_right = 639.37006
-offset_bottom = 445.0
+offset_right = 877.0
+offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="EVENTMANAGER/games/captcha/SubViewportContainer" unique_id=2120804514]
 handle_input_locally = false
-size = Vector2i(493, 395)
+size = Vector2i(731, 598)
 size_2d_override = Vector2i(544, 466)
 size_2d_override_stretch = true
 render_target_update_mode = 4

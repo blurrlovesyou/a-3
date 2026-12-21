@@ -1,13 +1,16 @@
+
 extends CanvasLayer
 
 signal sequence_started(id: String)
 signal line_started(id: String, index: int, text: String)   # hook voice lines or sounds in here later
+signal line_finished(id: String, index: int, text: String)
 signal sequence_finished(id: String)
 signal all_finished                                         # the queue is empty
 
 @export var autoplay_id := ""            # testing: type a sequence name here and it plays on start
-@export var ui_theme: Theme              # change theme for diff font 
+@export var ui_theme: Theme              # change theme for diff font
 @export var click_to_advance := false    # set to true to make click or space skip to the next line
+@export var manual_advance := false      # blocks auto advance, set to click to continue
 @export var min_line_time := 1.6
 @export var time_per_char := 0.05
 @export var gap_between_lines := 0.25
@@ -19,16 +22,17 @@ signal all_finished                                         # the queue is empty
 # all spoken lines go here, grouped together by the sequence name so the event manager can play them
 const SEQUENCES := {
 	"awakening_cold": [
-		"God, it's freezing.",
-		"Please tell me I didn't wake up because of the cold again.",
-		"Three months unemployed, and now I can't even afford heating.",
-		"Maybe I should just use my PC as a heater.",
-		"Electricity's practically free these days anyway. Might as well.",
+		"God, that thing's loud.",
+		"Living in a place like this wasn't exactly my choice",
+		"I've been using this old stack as a heater. Can't afford to turn the heat on.",
+		"...Not exactly the brightest idea.",
+		"This damn thing wakes me up every single day!"
 	],
 	"awakening_noise": [
-		"God, that droning sound is so annoying... I should probably check on that computer.",
-		"It's a good old prehistoric toaster. Can't run half the software people use these days, but at least it's reliable.",
-		"So why the hell does it sound like a fucking GigaBrain QuantumAI RTX 9000?",
+		"Older than I am, yet sounds like a fucking GigaBrain QuantumAI RTX 9000.",
+		"Wait. That's not normal.",
+		"Maybe there's something running in there that shouldn't be.",
+		"I should check the computer."
 	],
 	"connection": [
 		"Great. Shitty connection...",
@@ -47,6 +51,7 @@ var _stopped := false
 var _advance := false
 var _panel: PanelContainer
 var _label: Label
+var _hint: Label
 
 
 func _ready() -> void:
@@ -89,6 +94,7 @@ func _run_queue() -> void:
 			if _stopped:
 				aborted = true
 				break
+			line_finished.emit(id, i, text)
 		if aborted:
 			_stopped = false
 			break
@@ -101,6 +107,7 @@ func _run_queue() -> void:
 
 func _show_line(text: String) -> void:
 	_label.text = text
+	_hint.visible = manual_advance
 	_panel.modulate.a = 0.0
 	_panel.show()
 	create_tween().tween_property(_panel, "modulate:a", 1.0, 0.12)
@@ -108,7 +115,7 @@ func _show_line(text: String) -> void:
 	var duration := maxf(min_line_time, text.length() * time_per_char)
 	_advance = false
 	var t := 0.0
-	while t < duration and not _advance and not _stopped:
+	while (manual_advance or t < duration) and not _advance and not _stopped:
 		await get_tree().process_frame
 		t += get_process_delta_time()
 
@@ -118,7 +125,7 @@ func _show_line(text: String) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not click_to_advance or not _playing:
+	if not (click_to_advance or manual_advance) or not _playing:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_advance = true
@@ -143,15 +150,37 @@ func _build_ui() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.custom_minimum_size = Vector2(0, 170)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0, 0, 0, 0.6)
-	style.set_content_margin_all(10)
+	style.set_content_margin_all(20)
 	_panel.add_theme_stylebox_override("panel", style)
 	column.add_child(_panel)
 
+	var content := VBoxContainer.new()
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_theme_constant_override("separation", 8)
+	_panel.add_child(content)
+
+	var speaker := Label.new()
+	speaker.text = "YOU"
+	speaker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	speaker.add_theme_color_override("font_color", Color(0.55, 0.75, 1.0))
+	speaker.add_theme_font_size_override("font_size", 18)
+	content.add_child(speaker)
+
 	_label = Label.new()
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.add_theme_color_override("font_color", text_color)
 	_label.add_theme_font_size_override("font_size", font_size)
-	_panel.add_child(_label)
+	_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(_label)
+
+	_hint = Label.new()
+	_hint.text = "CLICK TO CONTINUE >"
+	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_hint.add_theme_color_override("font_color", Color(0.65, 0.68, 0.72))
+	_hint.add_theme_font_size_override("font_size", 14)
+	content.add_child(_hint)
