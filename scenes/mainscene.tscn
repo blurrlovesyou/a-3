@@ -3142,7 +3142,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44218028, 0)
 shape = SubResource("CapsuleShape3D_5i0pt")
 
 [node name="Camera3D" type="Camera3D" parent="3dWorld/Player" unique_id=143359483 node_paths=PackedStringArray("pixel_effect")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50293493, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03336215, 0)
 current = true
 fov = 73.4
 script = ExtResource("3_xl61e")
