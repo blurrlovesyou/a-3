@@ -24,3 +24,6 @@ func set_content(node: Node) -> void:
 
 func set_title(text: String) -> void:
 	%Title.text = text
+
+func close() -> void:
+	_on_close_pressed()
