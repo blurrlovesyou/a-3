@@ -21,27 +21,23 @@ signal all_finished                                         # the queue is empty
 
 # all spoken lines go here, grouped together by the sequence name so the event manager can play them
 const SEQUENCES := {
-	"awakening_cold": [
-		"God, that thing's loud.",
-		"Living in a place like this wasn't exactly my choice",
-		"I've been using this old stack as a heater. Can't afford to turn the heat on.",
-		"...Not exactly the brightest idea.",
-		"This damn thing wakes me up every single day!"
+	"wake": [
+		"Ugh, I can't stand that horrible noise.",
+		"I can't believe it woke me up again."
 	],
-	"awakening_noise": [
-		"Older than I am, yet sounds like a fucking GigaBrain QuantumAI RTX 9000.",
-		"Wait. That's not normal.",
-		"Maybe there's something running in there that shouldn't be.",
-		"I should check the computer."
+	"window": [
+		"I wish that datacentre would just shut down so I could sleep in peace."
 	],
-	"connection": [
-		"Great. Shitty connection...",
-		"If I'm not the only one dealing with this, there'd better be riots in the streets.",
+	"server": [
+		"At least my server keeps the room warm, outdated as it is..."
+	],
+	"notification": [
+		"Huh, who could be messaging me?",
+		"I should probably go check on that."
 	],
 	"ending": [
-		"...Great.",
-		"You disappear for months, send me a Trojan, ask me to save the world, and log off.",
-		"Typical.",
+		"Great.",
+		"Well... I guess I should try and get onto the internet then."
 	],
 }
 

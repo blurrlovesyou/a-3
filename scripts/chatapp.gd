@@ -10,19 +10,27 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var close_window: Control               #finish in event manager to contiue
 
 @export_group("timing")
-@export var char_delay := 0.05                  # contact typing speed
+@export var char_delay := 0.03                  # contact typing speed
 @export var message_gap := 0.9                  # pause before each new line
-@export var send_delay_start: float = 0.12      # show lagging before send 
-@export var send_delay_increase: float = 0.75   # lag continue increases 
-@export var send_delay_max: float = 5.0
+@export var send_delay_start: float = 0.7      # show lagging before send 
+@export var send_delay_increase: float = 0.0   # lag continue increases 
+@export var send_delay_max: float = 1.5
 
-@export var kotd_typing_per_char: float = 0.1  # typing time in seconds = #char * 0.08
+@export var kotd_typing_per_char: float = 0.05  # typing time in seconds = #char * 0.08
 @export var kotd_typing_min: float = 1.0
-@export var kotd_typing_max: float = 5.0
+@export var kotd_typing_max: float = 2.3
 
-@export var player_pause := 0.9                 # pause before the reply starts typing itself
-@export var player_char_delay := 0.08
+@export var read_pause := 0.7                  # time to read a contact message before the next thing happens
+@export var show_terminated_screen := true      # 'CHAT TERMINATED' screen with a close button at the end
+@export var play_ending_dialogue := true        # plays the 'ending' dialogue lines when the chat is done
+@export var player_pause := 0.7                 # pause before the reply starts typing itself
+@export var player_char_delay := 0.05
 @export var glow_every_send := false            # false means only the first send button glows
+
+@export_group("key sounds")                     # clacks while the player's reply types itself
+@export var key_sounds: Array[AudioStream] = []  # key1 to key8 from daniels sfx
+@export var space_sound: AudioStream            # key9(space)
+@export var key_volume_db := -6.0
 
 @export_group("look")                           # change these colours if u want lol
 @export var bg_color := Color(0.04, 0.06, 0.08)
@@ -60,87 +68,45 @@ func script_shorcut():
 	
 const STORY := [
 	["system", "KnightOTheDark has joined #safehouse"],
-	["pause", 2],
-	["c", "You're online."],
+	["pause", 1.0],
+	["c", "Good, you're online."],
 	["c", "Are you alone?"],
-	["p", "Yes. Why?"],
-	["pause", 1.5],
-	["typing_hesitation"], 
-	["c", "How've you been?"],
+	["p", "Yes, why?"],
+	["c", "How have you been?"],
 
 	["choice", [
-		["Alive. Mostly.", [
-			"Mostly is good. Mostly is more than most people right now."
-		], 2.5],
-		["Cold, broke, and talking to you. So, great.", [
-			"Same, minus the heating. I don't really have a place right now."
-		], 2.5],
+		["Fine. Mostly.", [
+			"Mostly is good... it's better than most people right now."
+		], 0.4],
+		["Cold, broke and sleep-deprived.", [
+			"The datacentre still keeping you up? Most people are used to it by now."
+		], 0.4],
 		["Absolutely! That's a fantastic question. I'm doing wonderfully, and I truly appreciate you taking the time to check in! Let's break it down step by step.", [
-			"...",
-			"Don't. Not even as a joke.",
-			"For a second I thought they'd got you too."
-		], 3]
+			"Don't, not even as a joke."
+		], 0.4]
 	]],
-	["typing_hesitation", 3], 
-	["c", "I know how we left things."],
-	["c", "You think the problem is bad AI. I think the problem is AI that's good at being us."],
-	["typing_waiting"], 
 
-	["choice", [
-		["You were right.", [
-			"I didn't want to be."
-		],5],
-		["We don't have to do this again.", [
-			"We don't. Not right now."
-		],4],
-		["So what? You actually have a plan? ", ["I do, and I can't do it alone."]]
-	],4],
-	["pause", 3],
-	["typing_hesitation", 3],
-	["c", "This is uegent. I don't have long."],
-	["c", "I need u to get back to what u used to do."],
-	["typing_hesitation"],
-	["c", "Wait."],
-	["c", "Sth is on this line."],
-	["system", "KnightOTheDark has quit (Ping timeout)"],
-	["pause", 5],
-	["system", "KnightOTheDark has rejoined (~k@relay-07.void)"],
-	["pause", 3],
+	["c", "I need you to do something for me."],
+	["c", "It's dangerous, but you're the only person I can still trust."],
+	["p", "Uhm..."],
+	["c", "I have a plan to shut down the datacentre, and I need your help."],
 	["file", "trojan.zip"],
-	["c", "I found a way in. Their datacentre."],
-	["c", "With your skills, you should be able to slip in unnoticed."],
+	["c", "I found a way in. Plant this in their main server, and it'll destroy them from the inside."],
+	["p", "I can try but... isn't there someone else to do this, someone with more skill?"],
+	["c", "No."],
+	["c", "You're the only one left."],
+	["c", "You can do it... just remember to stay unnoticed, and to never reveal you are human."],
+	["c", "I have to go now... they're after me."],
 
-	["p", "But that's everyone's data in there.", false, 6],
-	["pause", 5],
-	["c", "I know."],
-	["c", "Every scrap of us they've ever scraped is in there."],
-	["c", "Plant this on the central server and it all burns."],
-	["typing_waiting"], 
+	# the bad connection moment: this message stays on "sending..." until the deliver step
+	["p", "Wait, I can't do this alone", true, 1.0],
 
-	["choice", [
-		["Why me?", [
-			"You're the last person I know who still has one of those ancient computers up and running."
-		],8],
-		["I'll do it.", [
-			"I knew you would."
-		]]
-	],8],
-
-	["c", "somethings tracing this line. i cant stay on."],
-	["c", "im going dark for a while."],
-	["c", "keep that old machine runing."],
-
-	["p", "Wait, will I ever see you again?", true],
-	
-	["c", "Ttheyre close,gotta go"],
-	["c", "ill try to get to u when could"],
-	["c", "take care of yourself, daylan."],
-
+	["c", "I'll try and contact you if I find anywhere safe."],
+	["c", "Good luck..."],
 	["offline"],
-	["system", "KnightOTheDark has left you an automated message: May fortune be on your side."],
-	["pause", 1.5],
+	["pause", 1.0],
 	["deliver"],
-	["pause", 2.0]
+	["pause", 1.5]
 ]
 
 
@@ -158,6 +124,7 @@ var _sends_done := 0
 var _pending_text := ""
 
 var _run_id := 0
+var _terminated_pressed := false
 var _send_requested := false
 var _chosen_option := -1
 var _waiting_for_choice := false
@@ -172,12 +139,16 @@ var _avatar: ColorRect
 var _contact_label: Label
 var _network_label: Label       # network status
 var _audio: AudioStreamPlayer
+var _key_audio: AudioStreamPlayer
 var _glow_tween: Tween
 
 
 func _ready() -> void:
 	_audio = AudioStreamPlayer.new()
 	add_child(_audio)
+	_key_audio = AudioStreamPlayer.new()
+	_key_audio.volume_db = key_volume_db
+	add_child(_key_audio)
 	_build_ui()
 	_reset_ui()
 	if close_window:
@@ -201,10 +172,84 @@ func start() -> void:
 	if not _is_run_active(run_id):
 		return
 
-	_running = false
 	_send.disabled = true
 	_stop_glow()
+
+	# 'CHAT TERMINATED' screen, the player closes it
+	if show_terminated_screen:
+		await _show_terminated(run_id)
+		if not _is_run_active(run_id):
+			return
+		if close_window:
+			close_window.hide()
+
+	_running = false
+	await _play_ending_dialogue()      # the last dialogue lines, then we move on
 	finished.emit()
+
+
+# full-screen overlay at the end of the chat, waits until the player presses the button
+func _show_terminated(run_id: int) -> void:
+	_terminated_pressed = false
+
+	var overlay := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg_color
+	overlay.add_theme_stylebox_override("panel", style)
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 14)
+	overlay.add_child(box)
+
+	var title := Label.new()
+	title.text = "CHAT TERMINATED"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
+	title.add_theme_font_size_override("font_size", 28)
+	box.add_child(title)
+
+	var sub := Label.new()
+	sub.text = "The person you are messaging has deleted their account."
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.add_theme_color_override("font_color", text_color)
+	box.add_child(sub)
+
+	var button := Button.new()
+	button.text = "Close chat"
+	button.focus_mode = Control.FOCUS_NONE
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(func(): _terminated_pressed = true)
+	box.add_child(button)
+
+	overlay.modulate.a = 0.0
+	create_tween().tween_property(overlay, "modulate:a", 1.0, 0.4)
+
+	while not _terminated_pressed:
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			overlay.queue_free()
+			return
+	overlay.queue_free()
+
+
+# plays the lines after the chat ("Great." ...) through the dialogue node in the main scene,
+# and waits until they are finished
+func _play_ending_dialogue() -> void:
+	if not play_ending_dialogue:
+		return
+	var dialogue_node: Node = get_tree().root.find_child("dialogue", true, false)
+	if dialogue_node == null or not dialogue_node.has_method("play"):
+		push_warning("chatapp: no 'dialogue' node found, ending lines not played")
+		return
+	dialogue_node.play("ending")
+	while true:
+		var finished_id: String = await dialogue_node.sequence_finished
+		if finished_id == "ending":
+			return
 
 
 func stop() -> void:
@@ -217,6 +262,7 @@ func stop() -> void:
 	_skip = false
 
 	_audio.stop()
+	_key_audio.stop()
 	_stop_glow()
 	_send.disabled = true
 	_field.text = ""
@@ -404,7 +450,19 @@ func _contact_says(text: String, run_id: int) -> void:
 		return
 
 	_log.newline()
+	await _wait_seconds(read_pause, run_id)
 
+
+
+# one keyboard clack per typed character (uses the same sounds as the real keyboard)
+func _clack(ch: String) -> void:
+	if key_sounds.is_empty():
+		return
+	var sound: AudioStream = key_sounds.pick_random()
+	if ch == " " and space_sound != null:
+		sound = space_sound
+	_key_audio.stream = sound
+	_key_audio.play()
 
 
 func _type_to_log(text: String, run_id: int) -> void:
@@ -460,6 +518,7 @@ func _player_turn(
 			return
 
 		_field.text = text.substr(0, i + 1)
+		_clack(text[i])
 
 		if _skip:
 			_field.text = text

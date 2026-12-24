@@ -21,11 +21,20 @@
 [ext_resource type="PackedScene" uid="uid://dkieck23b477m" path="res://scenes/chatapp.tscn" id="13_scxgi"]
 [ext_resource type="Texture2D" uid="uid://bta8nvqogs0ox" path="res://texture/ui bullshit/button pressed.png" id="14_8g008"]
 [ext_resource type="PackedScene" uid="uid://bhnyj88gwtwst" path="res://scenes/notifypopup.tscn" id="14_wrhhu"]
+[ext_resource type="AudioStream" uid="uid://nioi0asyqek7" path="res://audio/sfx/mouse+keys/key1.mp3" id="15_r3am5"]
 [ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="15_su83n"]
 [ext_resource type="Script" uid="uid://dk58sjda43xv3" path="res://scenes/dinogame.gd" id="15_w52c3"]
+[ext_resource type="AudioStream" uid="uid://rjosiqn7ku2v" path="res://audio/sfx/mouse+keys/key2.mp3" id="16_as3of"]
 [ext_resource type="PackedScene" uid="uid://dc6r8cdw1xouq" path="res://scenes/DinoGame_playable.tscn" id="16_e7od8"]
+[ext_resource type="AudioStream" uid="uid://dg82yn450n3ea" path="res://audio/sfx/mouse+keys/key3.mp3" id="17_qr5k7"]
+[ext_resource type="AudioStream" uid="uid://bqxaha17twnns" path="res://audio/sfx/mouse+keys/key4.mp3" id="18_2tekx"]
+[ext_resource type="AudioStream" uid="uid://y75vj1rjhgpg" path="res://audio/sfx/mouse+keys/key5.mp3" id="19_adhal"]
+[ext_resource type="AudioStream" uid="uid://ckrfdg1owven5" path="res://audio/sfx/mouse+keys/key6.mp3" id="20_m8iva"]
+[ext_resource type="AudioStream" uid="uid://byx4ylbhrx5k8" path="res://audio/sfx/mouse+keys/key7.mp3" id="21_g33wt"]
 [ext_resource type="Script" uid="uid://cuj3t3vy6y2yo" path="res://captcha/captcha_game.gd" id="22_fgky1"]
+[ext_resource type="AudioStream" uid="uid://cl45wxgb1grv1" path="res://audio/sfx/mouse+keys/key8.mp3" id="22_ylgxn"]
 [ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="23_lpp5t"]
+[ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="23_r1726"]
 [ext_resource type="Script" uid="uid://uy6ywdcsf0sc" path="res://captcha/stage_1.gd" id="24_v4e2l"]
 [ext_resource type="Script" uid="uid://bmh8gc6nv63od" path="res://scenes/tabchallange.gd" id="25_e7od8"]
 [ext_resource type="Texture2D" uid="uid://ypkwu1b1300f" path="res://texture/ui bullshit/Captcha/1track.png" id="26_ej1i8"]
@@ -394,6 +403,8 @@ offset_bottom = 524.0
 [node name="chatapp" parent="EVENTMANAGER/games/chatapp/Frame/Margin/Content" parent_id_path=PackedInt32Array(1023930448, 29662430) index="0" unique_id=1650252862 node_paths=PackedStringArray("close_window") instance=ExtResource("13_scxgi")]
 layout_mode = 0
 close_window = NodePath("../../../..")
+key_sounds = Array[AudioStream]([ExtResource("15_r3am5"), ExtResource("16_as3of"), ExtResource("17_qr5k7"), ExtResource("18_2tekx"), ExtResource("19_adhal"), ExtResource("20_m8iva"), ExtResource("21_g33wt"), ExtResource("22_ylgxn")])
+space_sound = ExtResource("23_r1726")
 
 [node name="Title" parent="EVENTMANAGER/games/chatapp/Frame/TitleBar" parent_id_path=PackedInt32Array(1023930448, 1727394979) index="1" unique_id=1102106199]
 text = "Messages"
