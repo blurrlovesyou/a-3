@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/desktopicon.gd" id="1_icon"]
+
+[node name="desktopicon" type="Control"]
+custom_minimum_size = Vector2(96, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 96.0
+offset_bottom = 100.0
+script = ExtResource("1_icon")

@@ -11,12 +11,17 @@ signal all_minigames_completed
 signal challenge_started(challenge: CanvasItem)
 signal challenge_ended(challenge: CanvasItem, success: bool)
 signal run_failed(challenge: CanvasItem)
+signal explorer_ready    # the automatic part is over, the desktop explorer takes over from here
 
 @export_group("Minigames (played in this order)")
 @export var minigames: Array[CanvasItem] = []
 @export var autostart := true
 @export var next_minigame_delay := 3.0 #time to look at the win screen of a minigame
 @export var minigame_delays: Array[float] = []
+# desktop explorer: the games up to and including this index start one after another (login, notification, chat).
+# after that nothing starts by itself anymore, the player starts games from desktop icons (launch()).
+# -1 = off, everything chains automatically like before.
+@export var explorer_takes_over_after := -1
 
 @export_group("Challenges (picked at random)")
 @export var challenges: Array[CanvasItem] = []
@@ -73,6 +78,9 @@ func _ready() -> void:
 		fail_screen.hide()
 	else:
 		push_warning("EventManager: no fail screen assigned.")
+
+	if Playtest.SKIP_INTRO:
+		autostart = false     # playtesting: the desktop is already there, nothing starts by itself
 
 	if autostart:
 		start_run.call_deferred()
@@ -158,9 +166,51 @@ func _process(delta: float) -> void:
 				_schedule_challenge()
 
 
+#------------DESKTOP EXPLORER (start games from icons)-------
+#starts one specific minigame right now (called by the desktop apps)
+func launch(game: CanvasItem) -> void:
+	var index := minigames.find(game)
+	if index < 0:
+		push_error("EventManager: launch() got a game that is not in the minigames list: %s" % game)
+		return
+	if _failed:
+		return
+	if _game and _game != game:
+		_game.call("stop")
+		_switch_off(_game)
+
+	_running = true
+	_next_game_timer = -1.0
+	_game_index = index
+	_game = game
+	_switch_on(_game)
+	_game.call("start")
+	_update_pause()
+	minigame_started.emit(_game_index, _game)
+
+#stops and hides a game that was started with launch(), e.g. after the player won it
+func close_game(game: CanvasItem) -> void:
+	if game == null:
+		return
+	game.call("stop")
+	_switch_off(game)
+	if game == _game:
+		_game = null
+
+func _hand_over_to_explorer() -> void:
+	if _game:
+		_game.call("stop")
+		_switch_off(_game)
+		_game = null
+	explorer_ready.emit()
+
+
 #------------MINIGAMEEESSSSSSSSSS-------
 func _start_next_minigame() -> void:
 	_next_game_timer = -1.0
+	if explorer_takes_over_after >= 0 and _game_index >= explorer_takes_over_after:
+		_hand_over_to_explorer()
+		return
 	if _game_index + 1 >= minigames.size():
 		_complete_run()
 		return
@@ -180,6 +230,10 @@ func _on_minigame_finished(game: CanvasItem) -> void: #selfexplanatory lol
 		return
 
 	minigame_completed.emit(_game_index, game)
+
+	# started from the desktop: no automatic next game, the explorer decides what happens next
+	if explorer_takes_over_after >= 0 and _game_index > explorer_takes_over_after:
+		return
 
 	var delay := next_minigame_delay
 	if _game_index < minigame_delays.size():

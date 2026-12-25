@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PortalInfo" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/portalinfo.gd" id="1_portal"]
+
+[resource]
+script = ExtResource("1_portal")
+company = "Nexus Corporation"
+url = "https://www.nexus-corp.net"
+username = "KnightOTheDark"
+password = "1nf1ltr3ti0n"
