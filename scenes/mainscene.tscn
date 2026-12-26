@@ -2517,7 +2517,7 @@ albedo_color = Color(0.14289701, 0.14699462, 0.14598939, 1)
 metallic = 0.66
 metallic_specular = 0.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_peq8b"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_wanb0"]
 size = Vector3(0.058452997, 0.063494, 0.03)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i0pt"]
@@ -3130,15 +3130,15 @@ script = ExtResource("27_xsu8o")
 target_mesh = NodePath("Headphone")
 
 [node name="Headphone" type="MeshInstance3D" parent="3dWorld/room/Headphones" unique_id=953617800]
-transform = Transform3D(0.9861997, 0.29399595, 1.2251436, 0.05799455, 1.5435891, -0.41709659, -1.2585893, 0.3014951, 0.940773, 0.43863302, 0.78791624, 1.6001766)
+transform = Transform3D(1.2327496, 0.36749494, 1.5314294, 0.07249318, 1.9294863, -0.5213707, -1.5732366, 0.37686887, 1.1759663, 0.4398638, 0.7745401, 1.6241331)
 mesh = ExtResource("32_wanb0")
 surface_material_override/0 = SubResource("StandardMaterial3D_j3pel")
 surface_material_override/1 = SubResource("StandardMaterial3D_j3pel")
 surface_material_override/2 = SubResource("StandardMaterial3D_j3pel")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/Headphones" unique_id=282785572]
-transform = Transform3D(0.9861997, 0.29399595, 1.2251436, 0.05799455, 1.5435891, -0.41709659, -1.2585893, 0.3014951, 0.940773, 0.4677596, 0.8044342, 1.5695691)
-shape = SubResource("BoxShape3D_peq8b")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/Headphones" unique_id=1570231335]
+transform = Transform3D(1.2327496, 0.36749494, 1.5314294, 0.07249318, 1.9294863, -0.5213707, -1.5732366, 0.37686887, 1.1759663, 0.47627205, 0.79518753, 1.5858738)
+shape = SubResource("BoxShape3D_wanb0")
 
 [node name="Player" type="CharacterBody3D" parent="3dWorld" unique_id=367160833]
 transform = Transform3D(-0.9994437, 0, 0.033351522, 0, 1, 0, -0.033351522, 0, -0.9994437, -1.8231423, 1.5533605, -3.713694)

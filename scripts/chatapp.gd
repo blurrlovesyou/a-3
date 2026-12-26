@@ -149,6 +149,7 @@ func _ready() -> void:
 	_key_audio = AudioStreamPlayer.new()
 	_key_audio.volume_db = key_volume_db
 	add_child(_key_audio)
+	_key_audio.bus = &"outside"
 	_build_ui()
 	_reset_ui()
 	if close_window:

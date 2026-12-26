@@ -9,7 +9,9 @@
 [ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="7_eyx7u"]
 [ext_resource type="Script" uid="uid://caoyvbpwmd762" path="res://scripts/webcamevent.gd" id="8_2owd1"]
 [ext_resource type="Script" uid="uid://co8c3abhqd72x" path="res://scenes/eventmanager.gd" id="9_o77it"]
+[ext_resource type="AudioStream" uid="uid://rbufsl6gagyo" path="res://audio/sfx/penaltysfx.mp3" id="9_qr5k7"]
 [ext_resource type="Texture2D" uid="uid://ujcgmwygrym0" path="res://texture/ui bullshit/windows frame.png" id="9_vfc0v"]
+[ext_resource type="AudioStream" uid="uid://bvs6brpvqf68n" path="res://audio/sfx/failsfx.mp3" id="10_2tekx"]
 [ext_resource type="Script" uid="uid://bd5kkx7g6kugx" path="res://scenes/logingame.gd" id="10_52wp1"]
 [ext_resource type="Script" uid="uid://c6wbx6kmqasfy" path="res://scripts/closebutton.gd" id="10_sh43c"]
 [ext_resource type="PackedScene" uid="uid://dg1468gi0whfa" path="res://scenes/failscreen.tscn" id="11_7nuev"]
@@ -313,6 +315,8 @@ offset_bottom = 572.0
 [node name="failscreen" parent="." unique_id=1916933331 instance=ExtResource("11_7nuev")]
 visible = false
 layout_mode = 1
+penalty_sound = ExtResource("9_qr5k7")
+fail_sound = ExtResource("10_2tekx")
 
 [node name="EVENTMANAGER" type="Control" parent="." unique_id=2122000975 node_paths=PackedStringArray("minigames", "challenges", "fail_screen")]
 anchors_preset = 0
@@ -770,6 +774,7 @@ texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
 
 [node name="captcha" type="Control" parent="EVENTMANAGER/games" unique_id=1363147526]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -796,7 +801,7 @@ handle_input_locally = false
 size = Vector2i(731, 598)
 size_2d_override = Vector2i(544, 466)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="main" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport" unique_id=1823262634]
 texture_filter = 1
