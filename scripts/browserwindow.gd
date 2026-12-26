@@ -30,6 +30,8 @@ signal portal_logged_in                  # right login + the captcha is passed
 @export var cat_images: Array[Texture2D] = []       # cat pictures for www.catpix.com 
 @export var cat_columns := 3
 @export var cat_scale := 2                          # small pics are shown this many times bigger
+@export var clippy_game_name := "clippygame"        # name of the clippy game node in the event manager's list
+@export var portal_sections: Array[String] = ["Announcements", "Quarterly report", "Employee directory", "Facility access log", "Server maintenance", "Policy updates"]
 @export var captcha_game_name := "captcha"          # name of the captcha game node in the event manager's list
 @export var login_load_time := 3.5                  # the loading screen after a correct login
 @export var portal_loading_lines: Array[String] = ["Verifying credentials...", "Contacting server...", "Loading your workspace..."]
@@ -55,6 +57,7 @@ var _page_link: Color
 var _page_error: Color
 var _manager: Node
 var _captcha: CanvasItem
+var _clippy: CanvasItem
 var _portal_busy := false           # login loading screen running: the address bar is locked
 var _awaiting_captcha := false
 var _user_field: LineEdit
@@ -129,6 +132,11 @@ func _hook_up() -> void:
 		for game in _manager.minigames:
 			if game.name == captcha_game_name:
 				_captcha = game
+		for game in _manager.minigames:
+			if game.name == clippy_game_name:
+				_clippy = game
+		if _clippy == null:
+			push_warning("browserwindow: no minigame called '%s' in the event manager" % clippy_game_name)
 		if _captcha:
 			_captcha.connect("finished", _on_captcha_finished)
 		else:
@@ -148,7 +156,7 @@ func open() -> void:
 	if _awaiting_captcha:
 		return                            # the captcha is on screen
 	_window.show()
-	move_to_front()
+	WindowLayers.raise(self)
 	if not InternetState.connected:
 		_show_unavailable()
 	elif _showing_unavailable or _history.is_empty():
@@ -509,12 +517,52 @@ func _page_portal_home() -> Control:
 	var parts := _page_base()
 	var column: VBoxContainer = parts[1]
 	column.add_child(_label(portal.company, 20))
-	column.add_child(_label("Employee Portal"))
+	column.add_child(_label("Employee Portal  |  Logged in as %s" % portal.username))
 	column.add_child(HSeparator.new())
-	column.add_child(_label("Logged in as %s" % portal.username))
-	column.add_child(_label("Welcome back."))
-	column.add_child(_label("(portal contents: next step)"))
+
+	# clippy, the assistant
+	var assistant := HBoxContainer.new()
+	assistant.add_theme_constant_override("separation", 14)
+	var face: Control = load("res://scripts/clippyavatar.gd").new()
+	if _clippy != null:
+		face.frames = _clippy.avatar_frames
+	assistant.add_child(face)
+	var side := VBoxContainer.new()
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.add_theme_constant_override("separation", 6)
+	side.add_child(_label("Need help? Our virtual assistant Clippy is here for you."))
+	var ask := _make_button("Ask Clippy", true)
+	ask.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	ask.custom_minimum_size = Vector2(130, 28)
+	ask.pressed.connect(_open_clippy)
+	side.add_child(ask)
+	assistant.add_child(side)
+	column.add_child(assistant)
+	column.add_child(HSeparator.new())
+
+	# lots of information, most of it encrypted
+	var dim := _page_text.darkened(0.35)
+	var tags := ["[ENCRYPTED]", "[ACCESS DENIED]", "[DATA UNAVAILABLE]", "[ENCRYPTED]", "[CORRUPTED]"]
+	var rng := RandomNumberGenerator.new()
+	for title in portal_sections:
+		rng.seed = hash(title)
+		column.add_child(_label(title, 14))
+		var noise := ""
+		for row in 2:
+			for group in 6:
+				noise += "%04x " % rng.randi_range(0, 0xffff)
+			noise = noise.strip_edges() + "\n"
+		column.add_child(_label(noise.strip_edges(), 0, dim))
+		column.add_child(_label(tags[rng.randi() % tags.size()], 0, _page_error))
 	return parts[0]
+
+
+func _open_clippy() -> void:
+	if _manager == null or _clippy == null:
+		push_warning("browserwindow: clippy is not available")
+		return
+	_manager.launch(_clippy)
 
 
 func _make_field() -> LineEdit:
@@ -588,7 +636,7 @@ func _finish_login() -> void:
 	_portal_busy = false
 	InternetState.logged_in = true
 	_window.show()
-	move_to_front()
+	WindowLayers.raise(self)
 	_set_page(_page_portal_home())
 	_lock_bar(false)
 	_address.text = normalise(portal.url)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://j8j1nmsqrjap"]
+
+[ext_resource type="Script" uid="uid://c3grhau7bhf6n" path="res://scripts/clippygame.gd" id="1_clip"]
+[ext_resource type="PackedScene" uid="uid://okuadjei8go5" path="res://scenes/window.tscn" id="2_window"]
+[ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="3_bsy2i"]
+
+[node name="clippygame" type="Control" unique_id=2044823929]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_clip")
+window_scene = ExtResource("2_window")
+font = ExtResource("3_bsy2i")
+font_size = 17

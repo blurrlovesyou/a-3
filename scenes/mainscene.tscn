@@ -3523,6 +3523,8 @@ blow_sfx = Array[AudioStream]([ExtResource("80_ynify"), ExtResource("81_dkmmk"),
 gasp_sfx = ExtResource("85_qgrgv")
 start_temp = 75.0
 cooling_per_blow = 4.0
+[node name="clippygame" parent="ComputerScreen/Desktop/EVENTMANAGER/games" parent_id_path=PackedInt32Array(1109593309, 1864201397) index="9"]
+layout_mode = 0
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
 
