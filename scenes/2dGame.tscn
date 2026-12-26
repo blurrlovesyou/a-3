@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://bww3kejbro361"]
 
 [ext_resource type="Script" uid="uid://b0vw87w1ymaoc" path="res://scripts/desktop.gd" id="1_h4b4c"]
+[ext_resource type="PackedScene" uid="uid://yfub625iw6yb" path="res://scenes/desktopicons.tscn" id="3_as3of"]
 [ext_resource type="Texture2D" uid="uid://71tv3biwj51a" path="res://texture/ui bullshit/wallpaper option 1.jpg" id="3_bs4gy"]
+[ext_resource type="Texture2D" uid="uid://cgd13evaenmbx" path="res://texture/ui bullshit/icons/browser-icon-clredit.png" id="4_2tekx"]
 [ext_resource type="Texture2D" uid="uid://btn105ic0u452" path="res://texture/ui bullshit/taskbar.png" id="4_mnua4"]
 [ext_resource type="PackedScene" uid="uid://okuadjei8go5" path="res://scenes/window.tscn" id="4_ssskx"]
 [ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="5_eyx7u"]
+[ext_resource type="Texture2D" uid="uid://qlywrexwyu7j" path="res://texture/ui bullshit/icons/connection-icon-clredit.png" id="5_qr5k7"]
 [ext_resource type="Script" uid="uid://bfgyiax4fhp7e" path="res://scripts/clock.gd" id="6_2owd1"]
 [ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="7_eyx7u"]
+[ext_resource type="Texture2D" uid="uid://bd3cxratolxg6" path="res://texture/ui bullshit/icons/trojan-icon.png" id="7_m8iva"]
 [ext_resource type="Script" uid="uid://caoyvbpwmd762" path="res://scripts/webcamevent.gd" id="8_2owd1"]
+[ext_resource type="Texture2D" uid="uid://qs3ykv8rd2e7" path="res://texture/ui bullshit/icons/readme-icon.png" id="9_g33wt"]
 [ext_resource type="Script" uid="uid://co8c3abhqd72x" path="res://scenes/eventmanager.gd" id="9_o77it"]
 [ext_resource type="Texture2D" uid="uid://ujcgmwygrym0" path="res://texture/ui bullshit/windows frame.png" id="9_vfc0v"]
 [ext_resource type="Script" uid="uid://bd5kkx7g6kugx" path="res://scenes/logingame.gd" id="10_52wp1"]
@@ -26,15 +31,24 @@
 [ext_resource type="Script" uid="uid://dk58sjda43xv3" path="res://scenes/dinogame.gd" id="15_w52c3"]
 [ext_resource type="AudioStream" uid="uid://rjosiqn7ku2v" path="res://audio/sfx/mouse+keys/key2.mp3" id="16_as3of"]
 [ext_resource type="PackedScene" uid="uid://dc6r8cdw1xouq" path="res://scenes/DinoGame_playable.tscn" id="16_e7od8"]
+[ext_resource type="Texture2D" uid="uid://bt6v3qqqk1ssg" path="res://texture/ui bullshit/cat pix/catpic1.jpg" id="16_vf5df"]
 [ext_resource type="AudioStream" uid="uid://dg82yn450n3ea" path="res://audio/sfx/mouse+keys/key3.mp3" id="17_qr5k7"]
+[ext_resource type="Texture2D" uid="uid://cw4dmuox3k5nv" path="res://texture/ui bullshit/cat pix/catpic2.jpg" id="17_sdae8"]
 [ext_resource type="AudioStream" uid="uid://bqxaha17twnns" path="res://audio/sfx/mouse+keys/key4.mp3" id="18_2tekx"]
+[ext_resource type="Texture2D" uid="uid://b3ojfqfn07br0" path="res://texture/ui bullshit/cat pix/catpic3.jpg" id="18_3jyrm"]
 [ext_resource type="AudioStream" uid="uid://y75vj1rjhgpg" path="res://audio/sfx/mouse+keys/key5.mp3" id="19_adhal"]
+[ext_resource type="Texture2D" uid="uid://dpa6n22ykmnik" path="res://texture/ui bullshit/cat pix/catpic4.jpg" id="19_kby8s"]
+[ext_resource type="Texture2D" uid="uid://ch7ise50ua4nq" path="res://texture/ui bullshit/cat pix/catpic5.jpg" id="20_f5okj"]
 [ext_resource type="AudioStream" uid="uid://ckrfdg1owven5" path="res://audio/sfx/mouse+keys/key6.mp3" id="20_m8iva"]
+[ext_resource type="Texture2D" uid="uid://bym4kmubwyyaa" path="res://texture/ui bullshit/cat pix/catpic6.jpg" id="21_548m1"]
 [ext_resource type="AudioStream" uid="uid://byx4ylbhrx5k8" path="res://audio/sfx/mouse+keys/key7.mp3" id="21_g33wt"]
 [ext_resource type="Script" uid="uid://cuj3t3vy6y2yo" path="res://captcha/captcha_game.gd" id="22_fgky1"]
+[ext_resource type="Texture2D" uid="uid://tmlgnnk0kx30" path="res://texture/ui bullshit/cat pix/catpic7.jpg" id="22_si38u"]
 [ext_resource type="AudioStream" uid="uid://cl45wxgb1grv1" path="res://audio/sfx/mouse+keys/key8.mp3" id="22_ylgxn"]
 [ext_resource type="Texture2D" uid="uid://cesubapdntocm" path="res://texture/ui bullshit/Captcha/windows frame w background.png" id="23_lpp5t"]
 [ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="23_r1726"]
+[ext_resource type="Texture2D" uid="uid://ccpggbrw2rtyi" path="res://texture/ui bullshit/cat pix/catpic8.jpg" id="23_xoucf"]
+[ext_resource type="Texture2D" uid="uid://b2a8yelst42if" path="res://texture/ui bullshit/cat pix/catpic9.jpg" id="24_uv7h7"]
 [ext_resource type="Script" uid="uid://uy6ywdcsf0sc" path="res://captcha/stage_1.gd" id="24_v4e2l"]
 [ext_resource type="Script" uid="uid://bmh8gc6nv63od" path="res://scenes/tabchallange.gd" id="25_e7od8"]
 [ext_resource type="Texture2D" uid="uid://ypkwu1b1300f" path="res://texture/ui bullshit/Captcha/1track.png" id="26_ej1i8"]
@@ -50,6 +64,9 @@
 [ext_resource type="Texture2D" uid="uid://fswpj80twhs1" path="res://texture/ui bullshit/skinnaxaprone_nowindow_480x248.png" id="30_6phwm"]
 [ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
+[ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
+[ext_resource type="PackedScene" uid="uid://dm7mdsauq8ym2" path="res://scenes/connectwindow.tscn" id="99_connwin"]
+[ext_resource type="PackedScene" path="res://scenes/readmewindow.tscn" id="99_readwin"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -252,6 +269,29 @@ offset_bottom = 768.0
 mouse_filter = 0
 texture = ExtResource("3_bs4gy")
 
+[node name="desktopicons" parent="." unique_id=1297584875 instance=ExtResource("3_as3of")]
+layout_mode = 1
+
+[node name="browser" parent="desktopicons" index="0" unique_id=56097544]
+label_text = "Internet Explorer"
+picture = ExtResource("4_2tekx")
+icon_size = 55.0
+font = ExtResource("7_eyx7u")
+
+[node name="connect" parent="desktopicons" index="1" unique_id=1423520854]
+label_text = "Connect to the Internet"
+picture = ExtResource("5_qr5k7")
+icon_size = 58.0
+font = ExtResource("7_eyx7u")
+
+[node name="trojan" parent="desktopicons" index="2" unique_id=1358572859]
+picture = ExtResource("7_m8iva")
+font_size = 11
+
+[node name="readme" parent="desktopicons" index="3" unique_id=1439490383]
+picture = ExtResource("9_g33wt")
+icon_size = 55.0
+
 [node name="Taskbar" type="TextureRect" parent="." unique_id=1997732906]
 texture_filter = 1
 layout_mode = 1
@@ -265,7 +305,7 @@ offset_right = 2.0
 offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 0
+mouse_filter = 2
 texture = ExtResource("4_mnua4")
 stretch_mode = 2
 
@@ -314,6 +354,19 @@ offset_bottom = 572.0
 visible = false
 layout_mode = 1
 
+[node name="connectwindow" parent="." unique_id=1528468951 instance=ExtResource("99_connwin")]
+layout_mode = 1
+
+[node name="browserwindow" parent="." unique_id=317936619 instance=ExtResource("99_browwin")]
+layout_mode = 1
+font = ExtResource("7_eyx7u")
+font_size = 13
+cat_images = Array[Texture2D]([ExtResource("16_vf5df"), ExtResource("17_sdae8"), ExtResource("18_3jyrm"), ExtResource("19_kby8s"), ExtResource("20_f5okj"), ExtResource("21_548m1"), ExtResource("22_si38u"), ExtResource("23_xoucf"), ExtResource("24_uv7h7")])
+
+[node name="readmewindow" parent="." unique_id=34517318 instance=ExtResource("99_readwin")]
+layout_mode = 1
+font_size = 16
+
 [node name="EVENTMANAGER" type="Control" parent="." unique_id=2122000975 node_paths=PackedStringArray("minigames", "challenges", "fail_screen")]
 anchors_preset = 0
 offset_right = 40.0
@@ -321,6 +374,7 @@ offset_bottom = 40.0
 script = ExtResource("9_o77it")
 minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha")]
 minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
+explorer_takes_over_after = 2
 challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT")]
 challenge_free_minigames = 3
 min_challenge_interval = 15.0
@@ -412,7 +466,8 @@ text = "Messages"
 [node name="templateminigameholder" type="Control" parent="EVENTMANAGER/games" unique_id=1449149941]
 visible = false
 anchors_preset = 0
-offset_right = 737.0
+offset_left = 140.0
+offset_right = 877.0
 offset_bottom = 614.0
 theme = ExtResource("5_eyx7u")
 
@@ -643,7 +698,8 @@ texture_hover = ExtResource("15_su83n")
 [node name="templateminigameholder2" type="Control" parent="EVENTMANAGER/games" unique_id=520556461]
 visible = false
 anchors_preset = 0
-offset_right = 737.0
+offset_left = 96.0
+offset_right = 833.0
 offset_bottom = 614.0
 theme = ExtResource("5_eyx7u")
 
@@ -770,6 +826,7 @@ texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
 
 [node name="captcha" type="Control" parent="EVENTMANAGER/games" unique_id=1363147526]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -796,7 +853,7 @@ handle_input_locally = false
 size = Vector2i(731, 598)
 size_2d_override = Vector2i(544, 466)
 size_2d_override_stretch = true
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="main" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport" unique_id=1823262634]
 texture_filter = 1
@@ -1231,7 +1288,8 @@ text = "VERIFICATION FAILED!"
 [node name="templateminigameholder3" type="Control" parent="EVENTMANAGER/games" unique_id=1641433173]
 visible = false
 anchors_preset = 0
-offset_right = 737.0
+offset_left = 140.0
+offset_right = 877.0
 offset_bottom = 614.0
 theme = ExtResource("5_eyx7u")
 
@@ -1974,6 +2032,7 @@ texture_hover = ExtResource("15_su83n")
 [connection signal="timeout" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay/LoadingTimer" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_loading_timer_timeout"]
 [connection signal="pressed" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/NextButton" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_next_button_pressed"]
 
+[editable path="desktopicons"]
 [editable path="testwindow"]
 [editable path="EVENTMANAGER/games/chatapp"]
 [editable path="EVENTMANAGER/games/wiregameholder"]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dm7mdsauq8ym2"]
+
+[ext_resource type="Script" uid="uid://cm5oacko0vcbj" path="res://scripts/connectwindow.gd" id="1_conn"]
+[ext_resource type="PackedScene" uid="uid://okuadjei8go5" path="res://scenes/window.tscn" id="2_window"]
+[ext_resource type="Texture2D" uid="uid://oh7jaq6maiyg" path="res://texture/ui bullshit/connection banner gif.png" id="3_fgwkn"]
+[ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="3_lr6om"]
+
+[node name="connectwindow" type="Control" unique_id=2120386263]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_conn")
+window_scene = ExtResource("2_window")
+font = ExtResource("3_lr6om")
+font_size = 14
+banner = ExtResource("3_fgwkn")
+animate_only_while_dialing = true

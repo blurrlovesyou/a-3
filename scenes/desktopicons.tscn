@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://yfub625iw6yb"]
+
+[ext_resource type="Script" uid="uid://brp43arw3l3bu" path="res://scripts/desktopexplorer.gd" id="1_expl"]
+[ext_resource type="PackedScene" path="res://scenes/desktopicon.tscn" id="2_icon"]
+[ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="3_ypx83"]
+
+[node name="desktopicons" type="Control" unique_id=1754937463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_expl")
+
+[node name="browser" parent="." unique_id=56097544 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 108.0
+offset_bottom = 112.0
+icon_id = "browser"
+label_text = "internet explorer"
+accent = Color(0.25, 0.55, 0.95, 1)
+font = ExtResource("3_ypx83")
+
+[node name="connect" parent="." unique_id=1423520854 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 112.0
+offset_right = 108.0
+offset_bottom = 212.0
+icon_id = "connect"
+label_text = "connect to the internet"
+accent = Color(0.3, 0.8, 0.4, 1)
+font = ExtResource("3_ypx83")
+
+[node name="trojan" parent="." unique_id=1358572859 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 537.0
+offset_right = 104.0
+offset_bottom = 637.0
+icon_id = "trojan"
+label_text = "trojan.zip"
+accent = Color(0.75, 0.45, 1, 1)
+font = ExtResource("3_ypx83")
+start_hidden = true
+
+[node name="readme" parent="." unique_id=1439490383 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 632.0
+offset_right = 103.0
+offset_bottom = 732.0
+icon_id = "readme"
+label_text = "readme.txt"
+accent = Color(0.95, 0.8, 0.3, 1)
+font = ExtResource("3_ypx83")
+start_hidden = true
