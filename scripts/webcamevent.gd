@@ -77,7 +77,7 @@ var _material: ShaderMaterial
 var _meter: ProgressBar
 var _threshold_line: ColorRect
 
-var _feed: CameraFeed
+var _feed: Variant
 var _cam_texture: CameraTexture
 var _cbcr_texture: CameraTexture
 var _applied_mode: int = -1
@@ -92,39 +92,17 @@ var _analysis_timer: float = 0.0
 var _prev_frame: PackedByteArray = PackedByteArray()
 var _motion: float = 0.0
 var _mouse_distance: float = 0.0
-var _camera_extension: RefCounted #windows plugin, has to stay referenced to keep working
+var _camera_extension: Variant #windows plugin, has to stay referenced to keep working
 
 
 func _ready() -> void:
 	_build_webcam_view()
 	terminal_control.hide()
 	cameraborder_control.hide()
-
-	print("Platform: ", OS.get_name())
-	print("Extension installed: ", ClassDB.class_exists("CameraServerExtension"))
-
 	CameraServer.monitoring_feeds = true
-
-	#windows uses the extension
-	if OS.get_name() == "Windows":
-		if ClassDB.class_exists("CameraServerExtension"):
-			_camera_extension = ClassDB.instantiate("CameraServerExtension")
-			print("Windows camera extension initialized")
-		else:
-			push_error("CameraServerExtension missing!")
-			return
-
-	#allow time for camera discovery
-	await get_tree().create_timer(2.0).timeout
-
-	var feeds := CameraServer.feeds()
-
-	print("Cameras detected: ", feeds.size())
-
-	for feed in feeds:
-		print("Camera name: ", feed.get_name())
-		print("Camera ID: ", feed.get_id())
-		print("Available formats: ", feed.get_formats())
+	#godot has no built-in webcam support on windows, the CameraServerExtension plugin adds it (if installed)
+	if OS.get_name() == "Windows" and ClassDB.class_exists(&"CameraServerExtension"):
+		_camera_extension = ClassDB.instantiate(&"CameraServerExtension")
 
 #called by the event manager, runs ONE webcam check
 func start() -> void:
@@ -147,7 +125,7 @@ func stop() -> void:
 
 func _run_once(run_id: int) -> void:
 	var t0 := Time.get_ticks_msec()
-	await _prewarm_camera()
+	await _prewarm_camera(run_id)
 	if run_id != _run_id: #keep checking as time passes
 		return
 
@@ -159,12 +137,16 @@ func _run_once(run_id: int) -> void:
 
 	#flash the terminal for split second (as a warning for the plaer to not move and visual style)
 	appeared.emit()
+	if run_id != _run_id:
+		return
 	terminal_control.show()
 	await get_tree().create_timer(terminal_flash_time).timeout
 	if run_id != _run_id:
 		return
 	terminal_control.hide()
 	_show_webcam()
+	if run_id != _run_id:
+		return
 
 	var success: bool = await _event_finished
 	if run_id != _run_id:
@@ -180,14 +162,16 @@ func _run_once(run_id: int) -> void:
 
 
 # ----------------- CAMERA STUFF ---------------------------
-func _prewarm_camera() -> void:
-	await _activate_camera()
-	if _feed == null:
+func _prewarm_camera(run_id: int) -> void:
+	await _activate_camera(run_id)
+	if run_id != _run_id or _feed == null:
 		return
 
 	var waited := 0.0
 	while _running and _good_frames < READY_FRAMES and waited < prewarm_timeout:
 		await get_tree().create_timer(ANALYSIS_INTERVAL).timeout
+		if run_id != _run_id:
+			return
 		waited += ANALYSIS_INTERVAL
 		_configure_textures()
 
@@ -195,12 +179,7 @@ func _prewarm_camera() -> void:
 		push_warning("WebcamEvent: camera did not deliver valid frames within %.1fs." % prewarm_timeout)
 
 
-func _activate_camera() -> void:
-	var feeds := CameraServer.feeds()
-	if feeds.is_empty():
-		await get_tree().create_timer(0.5).timeout
-		feeds = CameraServer.feeds()
-
+func _activate_camera(run_id: int) -> void:
 	_good_frames = 0
 	_prev_frame = PackedByteArray()
 	_applied_mode = -1
@@ -211,18 +190,42 @@ func _activate_camera() -> void:
 	_cbcr_texture = null
 	_texture_rect.texture = null
 
-	if feeds.is_empty():
-		await get_tree().create_timer(0.5).timeout
-		if not _running: #cancelled while waiting, dont switch the camera on
+	var windows := OS.get_name() == "Windows"
+	var wait_limit := 1.0
+	if windows:
+		if _camera_extension == null:
+			return
+		if not _camera_extension.permission_granted():
+			wait_limit = prewarm_timeout
+			_camera_extension.request_permission()
+
+	var feeds := CameraServer.feeds()
+	var deadline := Time.get_ticks_msec() + int(wait_limit * 1000.0)
+	while feeds.is_empty() or (windows and not _camera_extension.permission_granted()):
+		if Time.get_ticks_msec() >= deadline:
+			return
+		await get_tree().create_timer(ANALYSIS_INTERVAL).timeout
+		if run_id != _run_id or not _running:
 			return
 		feeds = CameraServer.feeds()
 
-	#no webcam at all: the check still runs, judged on the mouse only
-	if feeds.is_empty():
-		return
-
 	_feed = feeds[0]
+	if windows:
+		var formats: Array = _feed.get_formats()
+		if not formats.is_empty():
+			var selected := false
+			for i in formats.size():
+				if _feed.set_format(i, {}):
+					selected = true
+					break
+			if not selected:
+				_feed = null
+				return
+
 	_feed.feed_is_active = true
+	if not _feed.feed_is_active:
+		_feed = null
+		return
 	_camera_on = true
 	_configure_textures()
 
@@ -231,9 +234,14 @@ func _configure_textures() -> void:
 	if _feed == null:
 		return
 	var mode := color_mode
-	#the windows plugin delivers one RGB image instead of Y/CbCr planes
-	#if _feed.get_datatype() == CameraFeed.FEED_RGB:
-	#	mode = ColorMode.RAW_RGB
+	if OS.get_name() == "Windows":
+		match _feed.get_datatype():
+			CameraFeed.FEED_RGB:
+				mode = ColorMode.RAW_RGB
+			CameraFeed.FEED_YCBCR:
+				mode = ColorMode.YCBCR_SINGLE
+			CameraFeed.FEED_YCBCR_SEP:
+				mode = ColorMode.YCBCR_SEPARATE
 	if mode == _applied_mode:
 		return
 	_applied_mode = mode
@@ -277,14 +285,25 @@ func _close_camera() -> void:
 	var was_visible := _view.visible
 	webcam_active = false
 	_camera_on = false
-	if _feed:
+	if _feed != null:
 		_feed.feed_is_active = false
+		_feed = null
 	_view.hide()
 	cameraborder_control.hide()
 	_prev_frame = PackedByteArray()
 	_good_frames = 0
 	if was_visible:
 		webcam_ended.emit()
+
+
+func _exit_tree() -> void:
+	_camera_on = false
+	webcam_active = false
+	_running = false
+	_run_id += 1
+	if _feed != null:
+		_feed.feed_is_active = false
+		_feed = null
 
 
 func _finish(success: bool, aborted: bool = false) -> void:
@@ -320,9 +339,9 @@ func _process(delta: float) -> void:
 		var mouse_level := _mouse_distance / mouse_threshold * movement_threshold
 		_meter.value = maxf(_motion, mouse_level)
 		if _elapsed >= grace_time and (_motion > movement_threshold or _mouse_distance > mouse_threshold):
-			_finish(false) #succes
+			_finish(false)
 		elif _elapsed >= webcam_duration:
-			_finish(true) #fail
+			_finish(true)
 
 
 #adds up how far the mouse travels during the visible check (after the grace time)
@@ -334,7 +353,7 @@ func _input(event: InputEvent) -> void:
 #average per-pixel brightness change vs. the previous frame (0..1).
 #retrns -1 if no input
 func _sample_motion() -> float:
-	if _cam_texture == null:
+	if _cam_texture == null or _cam_texture.get_width() < 2 or _cam_texture.get_height() < 2:
 		return -1.0
 	var img := _cam_texture.get_image()
 	if img == null or img.is_empty():
