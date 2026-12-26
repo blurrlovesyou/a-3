@@ -103,7 +103,7 @@ func _process(delta: float) -> void:
 
 func open() -> void:
 	_window.show()
-	move_to_front()
+	WindowLayers.raise(self)
 
 
 func _on_icon_opened(id: String) -> void:
