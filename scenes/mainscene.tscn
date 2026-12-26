@@ -2684,17 +2684,23 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="DateLabel" type="Label" parent="Opening/BlackScreen" unique_id=1778978532]
-layout_mode = 0
-offset_left = 700.0
-offset_top = 463.0
-offset_right = 1300.0
-offset_bottom = 554.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -92.5
+offset_bottom = 92.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_enila")
 theme_override_font_sizes/font_size = 36
-text = "JANUARY 16, 2034   6:13AM
-"
+text = "   JANUARY 16, 2034   
+
+ 6:13AM"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
 libraries/ = SubResource("AnimationLibrary_peq8b")
@@ -3468,7 +3474,7 @@ loop = true
 [node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
 script = null
 
-[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="4" unique_id=2122000975 node_paths=PackedStringArray("server")]
+[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="8" unique_id=2122000975 node_paths=PackedStringArray("server")]
 server = NodePath("../../../3dWorld/room/server")
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
@@ -3477,6 +3483,7 @@ server = NodePath("../../../3dWorld/room/server")
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
 
 [editable path="ComputerScreen/Desktop"]
+[editable path="ComputerScreen/Desktop/desktopicons"]
 [editable path="ComputerScreen/Desktop/testwindow"]
 [editable path="ComputerScreen/Desktop/EVENTMANAGER/games/chatapp"]
 [editable path="ComputerScreen/Desktop/EVENTMANAGER/games/wiregameholder"]

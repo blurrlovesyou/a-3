@@ -8,6 +8,7 @@ extends Control
 signal icon_opened(id: String)          # double click on an icon. the apps get hooked up on this
 
 @export var reveal_sound: AudioStream
+@export var debug_clicks := false         # temporary: prints every click that reaches the desktop (to find why icons don't react)
 
 var _icons := {}                         # icon_id -> icon node
 var _audio: AudioStreamPlayer
@@ -37,6 +38,9 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if debug_clicks and event is InputEventMouseButton and event.pressed:
+		var hovered := get_viewport().gui_get_hovered_control()
+		print("desktopexplorer: click at ", get_global_mouse_position(), " over: ", hovered.get_path() if hovered else "nothing")
 	# a click on empty desktop un-selects everything
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var pos := get_global_mouse_position()

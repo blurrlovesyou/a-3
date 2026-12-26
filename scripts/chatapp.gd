@@ -99,7 +99,7 @@ const STORY := [
 	["c", "I have to go now... they're after me."],
 
 	# the bad connection moment: this message stays on "sending..." until the deliver step
-	["p", "Wait, I can't do this alone", true, 1.0],
+	["p", "Wait, I can't do this alone.", true, 1.0],
 
 	["c", "I'll try and contact you if I find anywhere safe."],
 	["c", "Good luck..."],
@@ -245,10 +245,13 @@ func _play_ending_dialogue() -> void:
 	if dialogue_node == null or not dialogue_node.has_method("play"):
 		push_warning("chatapp: no 'dialogue' node found, ending lines not played")
 		return
+	var was_manual: bool = dialogue_node.manual_advance
+	dialogue_node.manual_advance = true               # click to continue, like the intro lines
 	dialogue_node.play("ending")
 	while true:
 		var finished_id: String = await dialogue_node.sequence_finished
 		if finished_id == "ending":
+			dialogue_node.manual_advance = was_manual
 			return
 
 

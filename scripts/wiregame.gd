@@ -39,8 +39,8 @@ signal game_over
 @export var restart_on_click := true         # click the game over screen to try again
 
 @export_group("hearts")
-@export var heart_full: Texture2D            # drag your heart drawings in here
-@export var heart_empty: Texture2D           # (squares are used until you do)
+@export var heart_full: Texture2D            # drag heart drawings in here
+@export var heart_empty: Texture2D           # (squares are used until better textures are added)
 @export var heart_size := Vector2(24, 24)    # size on screen
 @export var heart_gap := 6.0
 @export var heart_margin := 12.0

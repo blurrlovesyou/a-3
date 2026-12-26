@@ -1,7 +1,7 @@
 extends Control
-# the readme.txt window: black background, a message you can edit in the Inspector,
-# and the portal address + login under it (read from data/portalinfo.tres).
-# double click the readme icon -> this window opens.
+# the readme.txt window: black background, a message we can edit in the Inspector,
+# and the portal address + login under it (read (and edit) from data/portalinfo.tres)
+# double click the readme icon -> this window opens
 
 @export var window_scene: PackedScene               # scenes/window.tscn
 @export var portal: PortalInfo                      # empty = data/portalinfo.tres

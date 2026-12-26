@@ -1,11 +1,11 @@
 extends Control
-# the internet explorer app.
-# double click the browser icon -> this window opens.
+# the internet explorer app
+# double click the browser icon -> this window opens
 #   not connected yet -> "Internet Explorer unavailable, not connected to the internet"
 #   connected         -> home page, with an address bar. known addresses open a page, everything else says "web page not found".
 #
 # known pages: www.catpix.com (only cats) and the company portal (address comes from data/portalinfo.tres).
-# other scripts can add pages with add_page("www.something.com", some_callable) - the callable has to return a Control.
+# other scripts can add pages with add_page("www.something.com", some_callable) and the callable has to return a Control
 
 signal page_opened(url: String)          # the normalised address of every page that opened
 signal portal_opened                     # the company portal address was typed in correctly
@@ -20,16 +20,16 @@ signal portal_logged_in                  # right login + the captcha is passed
 @export var background_color := Color(0.78, 0.8, 0.8)
 @export var text_color := Color(0.08, 0.08, 0.12)
 @export var link_color := Color(0.1, 0.2, 0.75)
-@export var dark_mode := true                       # true = dark page with light text (no glow), false = light grey page
+@export var dark_mode := true                       # true = dark page with light text (no glow), false = light grey page (has a lot of glow but is maybe more aesthetic?)
 @export var dark_page_color := Color(0.09, 0.1, 0.13)
 @export var dark_text_color := Color(0.78, 0.83, 0.83)
 @export var dark_link_color := Color(0.45, 0.65, 1.0)
 @export var light_page_color := Color(0.72, 0.74, 0.75)   # used when dark mode is off
-@export var font: Font                              # empty = the taskbar font (PixeloidSans)
+@export var font: Font                              
 @export var font_size := 12
-@export var cat_images: Array[Texture2D] = []       # cat pictures for www.catpix.com (empty = filler cats)
+@export var cat_images: Array[Texture2D] = []       # cat pictures for www.catpix.com 
 @export var cat_columns := 3
-@export var cat_scale := 2                          # filler cats / small pictures are shown this many times bigger
+@export var cat_scale := 2                          # small pics are shown this many times bigger
 @export var captcha_game_name := "captcha"          # name of the captcha game node in the event manager's list
 @export var login_load_time := 3.5                  # the loading screen after a correct login
 @export var portal_loading_lines: Array[String] = ["Verifying credentials...", "Contacting server...", "Loading your workspace..."]
