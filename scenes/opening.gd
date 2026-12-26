@@ -6,6 +6,7 @@ signal notification_cue          # fires when the notification sound plays (hook
 
 @export var char_delay: float = 0.08
 @export var notification_sound: AudioStream     # use the same sound as the chat notification
+@export var yawn_volume_db := -8.0             # lower = quieter (0 = full volume, -20 = very quiet)
 @export var yawn_sound: AudioStream             # plays at the first blink
 
 @export_group("Camera Timing")
@@ -38,6 +39,9 @@ var _sit_tween: Tween
 
 
 func _ready() -> void:
+	if Playtest.SKIP_INTRO:
+		hide()
+		return
 	if player == null or camera == null or dialogue_node == null:
 		push_error("Opening: Player, Camera3D or dialogue not found.")
 		return
@@ -98,6 +102,7 @@ func _run_monologue() -> void:
 
 	# 4. notification: sound, then pan to the computer and zoom in
 	if notification_sound != null:
+		_audio.volume_db = 0.0
 		_audio.stream = notification_sound
 		_audio.play()
 	notification_cue.emit()
@@ -143,6 +148,7 @@ func _start_sit_up() -> void:
 # a few blinks (and a yawn) once the fade is done
 func _blinks() -> void:
 	if yawn_sound != null:
+		_audio.volume_db = yawn_volume_db
 		_audio.stream = yawn_sound
 		_audio.play()
 	for i in blink_count:
