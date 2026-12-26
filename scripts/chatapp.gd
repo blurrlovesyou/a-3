@@ -5,16 +5,32 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 
 @export var contact_name := "KnightOTheDark"
 @export var player_tag := "you"
-@export var player_name := "buddy"             # replaces [NAME] in the messages // we can change this name later, or let the player set their own name? it was [NAME] in sami's script so yeah
+@export var player_name := "buddy"              # replaces [NAME] in the messages // we can change this name later, or let the player set their own name? it was [NAME] in sami's script so yeah
 @export var notification_sound: AudioStream
-@export var close_window: Control #finish in event manager to contiue
+@export var close_window: Control               #finish in event manager to contiue
 
 @export_group("timing")
-@export var char_delay := 0.05                  # contact typing speed
+@export var char_delay := 0.03                  # contact typing speed
 @export var message_gap := 0.9                  # pause before each new line
-@export var player_pause := 0.9                 # pause before the reply starts typing itself
-@export var player_char_delay := 0.08
+@export var send_delay_start: float = 0.7      # show lagging before send 
+@export var send_delay_increase: float = 0.0   # lag continue increases 
+@export var send_delay_max: float = 1.5
+
+@export var kotd_typing_per_char: float = 0.05  # typing time in seconds = #char * 0.08
+@export var kotd_typing_min: float = 1.0
+@export var kotd_typing_max: float = 2.3
+
+@export var read_pause := 0.7                  # time to read a contact message before the next thing happens
+@export var show_terminated_screen := true      # 'CHAT TERMINATED' screen with a close button at the end
+@export var play_ending_dialogue := true        # plays the 'ending' dialogue lines when the chat is done
+@export var player_pause := 0.7                 # pause before the reply starts typing itself
+@export var player_char_delay := 0.05
 @export var glow_every_send := false            # false means only the first send button glows
+
+@export_group("key sounds")                     # clacks while the player's reply types itself
+@export var key_sounds: Array[AudioStream] = []  # key1 to key8 from daniels sfx
+@export var space_sound: AudioStream            # key9(space)
+@export var key_volume_db := -6.0
 
 @export_group("look")                           # change these colours if u want lol
 @export var bg_color := Color(0.04, 0.06, 0.08)
@@ -23,71 +39,80 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var player_color := Color(0.4, 0.8, 1.0)
 @export var system_color := Color(0.5, 0.5, 0.5)
 
+@export_group("network indicator")              # show network status (lag)
+@export var latency_start_ms: int = 180
+@export var latency_increase_ms: int = 160
+@export var red_after_sends: int = 4
+
+
 # step types:
-# ["c", "text"]                       contact message (types in by itself)
+# ["c", "text"]                       contact message (types in by itself) + KOTD automatically types before sending
 # ["p", "text"]                       player reply (types into the bar, player presses send)
-# ["p", "text", true]                 same, but the message sends slowly (deliver it later)
-# ["choice", [[option, [replies]]]]   player picks one option, then the contact answers
+# ["p", "text", false, "time"]        normal message, but takes time to send.
+# ["p", "text", true, "time"]         same, but the message sends slowly (deliver it later)
+# ["choice", [[option, [replies]], time]]   player picks one option, then the contact answers + message send delay time
 # ["system", "text"]                  grey system line
 # ["file", "name"]                    attachment received (fires attachment_received)
 # ["offline"]                         contact goes offline, avatar turns grey
 # ["deliver"]                         the slow message finally finishes sending
 # ["pause", seconds]
 # ["notify"]                          notification sound
+
+# ["typing_waiting"]                  Hide typing status; KOTD waits silently
+# ["typing_hesitation"]               KOTD types, deletes, and tries again (twice)
+# ["typing_hesitation", time]       Same, but repeats many times
+
+#noting, just a shortcut to get to the script quickly
+func script_shorcut():
+	pass
+	
 const STORY := [
-	["notify"],
-	["system", "incoming message from KnightOTheDark"],
-	["c", "Hey, buddy."],
-	["c", "Thank God you're online!"],
-	["c", "What's up?"],
-	["c", "How've you been?"],
+	["system", "KnightOTheDark has joined #safehouse"],
+	["pause", 1.0],
+	["c", "Good, you're online."],
+	["c", "Are you alone?"],
+	["p", "Yes, why?"],
+	["c", "How have you been?"],
+
 	["choice", [
-		["Good. How about you?", [
-			"Come on, don't give me that automated customer-service crap. I know things haven't been great for you lately.",
-		]],
-		["Eh. Same as usual.", [
-			"Fair enough. I've actually got some good news for you.",
-		]],
+		["Fine. Mostly.", [
+			"Mostly is good... it's better than most people right now."
+		], 0.4],
+		["Cold, broke and sleep-deprived.", [
+			"The datacentre still keeping you up? Most people are used to it by now."
+		], 0.4],
 		["Absolutely! That's a fantastic question. I'm doing wonderfully, and I truly appreciate you taking the time to check in! Let's break it down step by step.", [
-			"...",
-			"Is this supposed to be a joke?",
-			"I really hope you're still you, [NAME].",
-			"There's not much choice. I'm putting all my faith in you.",
-			"I can't stand the thought of you turning into one of them, too.",
-			"Those disgusting things have practically killed human society, and I still don't know what they're after.",
-			"I just don't want you to lose yourself.",
-			"But I don't have anyone else to turn to.",
-			"You're my last shot.",
-		]],
+			"Don't, not even as a joke."
+		], 0.4]
 	]],
-	["c", "Anyway..."],
-	["c", "You're the last person I know who still has one of those ancient computers up and running."],
-	["c", "Which means I've got a job that only you can do."],
+
+	["c", "I need you to do something for me."],
+	["c", "It's dangerous, but you're the only person I can still trust."],
+	["p", "Uhm..."],
+	["c", "I have a plan to shut down the datacentre, and I need your help."],
 	["file", "trojan.zip"],
-	["c", "I need you to destroy them."],
-	["p", "What do you mean?"],
-	["c", "I know you gave up on all this a long ago. But I haven't."],
-	["c", "I need you to get back to what you used to do."],
-	["c", "Give it everything you've got. Break into their stronghold and put an end to this whole sick joke, once and for all."],
-	["c", "Nobody deserves to live like this."],
-	["c", "Look, I know we don't always see eye to eye."],
-	["c", "But when it comes to this, you're the person I trust most, [NAME]."],
-	["p", "I should be the one saying that."],
-	["c", "Besides, it's not like we have many options left."],
-	["c", "Find the central server. Plant the Trojan there."],
-	["c", "With your skills, you should be able to slip in unnoticed."],
-	["p", "Wait, will I ever see you again?", true],
-	["c", "The connection's been getting worse every day."],
-	["c", "Soon we won't even be able to send messages like this anymore."],
-	["c", "If we don't stop them now, they'll take over everything."],
-	["c", "Looks like I have to go."],
-	["c", "Farewell, my friend."],
-	["c", "May fortune be on your side."],
+	["c", "I found a way in. Plant this in their main server, and it'll destroy them from the inside."],
+	["p", "I can try but... isn't there someone else to do this, someone with more skill?"],
+	["c", "No."],
+	["c", "You're the only one left."],
+	["c", "You can do it... just remember to stay unnoticed, and to never reveal you are human."],
+	["c", "I have to go now... they're after me."],
+
+	# the bad connection moment: this message stays on "sending..." until the deliver step
+	["p", "Wait, I can't do this alone", true, 1.0],
+
+	["c", "I'll try and contact you if I find anywhere safe."],
+	["c", "Good luck..."],
 	["offline"],
-	["pause", 1.5],
+	["pause", 1.0],
 	["deliver"],
-	["pause", 2.0],
+	["pause", 1.5]
 ]
+
+
+# another shortcut
+func variants_shortcut ():
+	pass
 
 const SPIN := "|/-\\"
 
@@ -99,6 +124,7 @@ var _sends_done := 0
 var _pending_text := ""
 
 var _run_id := 0
+var _terminated_pressed := false
 var _send_requested := false
 var _chosen_option := -1
 var _waiting_for_choice := false
@@ -106,17 +132,23 @@ var _waiting_for_choice := false
 var _log: RichTextLabel
 var _options: VBoxContainer
 var _pending: Label
+var _contact_typing: Label      # KOTD status
 var _field: Label
 var _send: Button
 var _avatar: ColorRect
 var _contact_label: Label
+var _network_label: Label       # network status
 var _audio: AudioStreamPlayer
+var _key_audio: AudioStreamPlayer
 var _glow_tween: Tween
 
 
 func _ready() -> void:
 	_audio = AudioStreamPlayer.new()
 	add_child(_audio)
+	_key_audio = AudioStreamPlayer.new()
+	_key_audio.volume_db = key_volume_db
+	add_child(_key_audio)
 	_build_ui()
 	_reset_ui()
 	if close_window:
@@ -140,10 +172,84 @@ func start() -> void:
 	if not _is_run_active(run_id):
 		return
 
-	_running = false
 	_send.disabled = true
 	_stop_glow()
+
+	# 'CHAT TERMINATED' screen, the player closes it
+	if show_terminated_screen:
+		await _show_terminated(run_id)
+		if not _is_run_active(run_id):
+			return
+		if close_window:
+			close_window.hide()
+
+	_running = false
+	await _play_ending_dialogue()      # the last dialogue lines, then we move on
 	finished.emit()
+
+
+# full-screen overlay at the end of the chat, waits until the player presses the button
+func _show_terminated(run_id: int) -> void:
+	_terminated_pressed = false
+
+	var overlay := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg_color
+	overlay.add_theme_stylebox_override("panel", style)
+	add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 14)
+	overlay.add_child(box)
+
+	var title := Label.new()
+	title.text = "CHAT TERMINATED"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
+	title.add_theme_font_size_override("font_size", 28)
+	box.add_child(title)
+
+	var sub := Label.new()
+	sub.text = "The person you are messaging has deleted their account."
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.add_theme_color_override("font_color", text_color)
+	box.add_child(sub)
+
+	var button := Button.new()
+	button.text = "Close chat"
+	button.focus_mode = Control.FOCUS_NONE
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	button.pressed.connect(func(): _terminated_pressed = true)
+	box.add_child(button)
+
+	overlay.modulate.a = 0.0
+	create_tween().tween_property(overlay, "modulate:a", 1.0, 0.4)
+
+	while not _terminated_pressed:
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			overlay.queue_free()
+			return
+	overlay.queue_free()
+
+
+# plays the lines after the chat ("Great." ...) through the dialogue node in the main scene,
+# and waits until they are finished
+func _play_ending_dialogue() -> void:
+	if not play_ending_dialogue:
+		return
+	var dialogue_node: Node = get_tree().root.find_child("dialogue", true, false)
+	if dialogue_node == null or not dialogue_node.has_method("play"):
+		push_warning("chatapp: no 'dialogue' node found, ending lines not played")
+		return
+	dialogue_node.play("ending")
+	while true:
+		var finished_id: String = await dialogue_node.sequence_finished
+		if finished_id == "ending":
+			return
 
 
 func stop() -> void:
@@ -156,10 +262,12 @@ func stop() -> void:
 	_skip = false
 
 	_audio.stop()
+	_key_audio.stop()
 	_stop_glow()
 	_send.disabled = true
 	_field.text = ""
 	_pending.hide()
+	_contact_typing.hide()
 	_clear_options()
 
 	_chat_tick.emit(0.0)
@@ -218,20 +326,28 @@ func _play_story(run_id: int) -> void:
 			"c":
 				await _contact_says(step[1], run_id)
 
-			"p":
+
+			"p":                                          # allows setting delay time manually 
 				await _player_turn(
 					step[1],
 					run_id,
-					step.size() > 2 and step[2]
+					step.size() > 2 and step[2],
+					float(step[3]) if step.size() > 3 else -1.0
 				)
+
 
 			"choice":
 				var options: Array = step[1]
 				var idx: int = await _choose(options, run_id)
 				if not _is_run_active(run_id) or idx < 0:
 					return
-
-				await _player_turn(options[idx][0], run_id)
+				# add delays to choice messages asw
+				await _player_turn(
+					options[idx][0],
+					run_id,
+					false,
+					float(options[idx][2]) if options[idx].size() > 2 else -1.0
+)
 				if not _is_run_active(run_id):
 					return
 
@@ -262,26 +378,91 @@ func _play_story(run_id: int) -> void:
 			"pause":
 				if not await _wait_seconds(float(step[1]), run_id):
 					return
+					
+			
+			"typing_hesitation":
+				var repeats: int = 3
+				if step.size() > 1:
+					repeats = maxi(1, int(step[1]))
+
+				# Uneven typing and silence durations.
+				var typing_times: Array[float] = [0.6, 1.5, 0.4, 1.1]
+				var silence_times: Array[float] = [0.9, 0.3, 1.2, 0.5]
+
+				for i in range(repeats):
+					# KOTD starts typing.
+					_contact_typing.text = "%s is typing..." % contact_name
+					_contact_typing.show()
+
+					var typing_duration: float = typing_times[i % typing_times.size()]
+
+					if not await _wait_seconds(typing_duration, run_id):
+						_contact_typing.hide()
+						return
+
+					# KOTD stops typing. Nothing is displayed.
+					_contact_typing.hide()
+
+					var silence_duration: float = silence_times[i % silence_times.size()]
+
+					if not await _wait_seconds(silence_duration, run_id):
+						return
+				
+			
+			"typing_waiting":
+				_contact_typing.hide()
+
+
 
 		if not _is_run_active(run_id):
 			return
 
 
+
 func _contact_says(text: String, run_id: int) -> void:
 	text = text.replace("[NAME]", player_name)
 
-	if not await _wait_seconds(message_gap, run_id):
+	# Calculate how long KOTD takes to compose this message.
+	var typing_time: float = clampf(
+		float(text.length()) * kotd_typing_per_char,
+		kotd_typing_min,
+		kotd_typing_max
+	)
+
+	# Show the typing indicator.
+	_contact_typing.text = "KnightOTheDark is typing..."
+	_contact_typing.show()
+
+	# Wait until the message is ready to send.
+	if not await _wait_seconds(typing_time, run_id):
+		_contact_typing.hide()
 		return
+
+	# The message is sent. Stop showing the indicator.
+	_contact_typing.hide()
 
 	_log.push_color(contact_color)
 	_log.add_text("<%s> : " % contact_name)
 	_log.pop()
 
-	await _type_to_log(text, run_id)
+	_log.add_text(text)
 	if not _is_run_active(run_id):
 		return
 
 	_log.newline()
+	await _wait_seconds(read_pause, run_id)
+
+
+
+# one keyboard clack per typed character (uses the same sounds as the real keyboard)
+func _clack(ch: String) -> void:
+	if key_sounds.is_empty():
+		return
+	var sound: AudioStream = key_sounds.pick_random()
+	if ch == " " and space_sound != null:
+		sound = space_sound
+	_key_audio.stream = sound
+	_key_audio.play()
 
 
 func _type_to_log(text: String, run_id: int) -> void:
@@ -305,7 +486,7 @@ func _system_line(text: String, run_id: int) -> void:
 	if not await _wait_seconds(message_gap, run_id):
 		return
 
-	_log.push_color(system_color)
+	_log.push_color(Color(0.75, 0.45, 1.0) if text == "attachment received: trojan.zip" else system_color)
 	_log.add_text("*** %s ***" % text)
 	_log.pop()
 	_log.newline()
@@ -323,7 +504,8 @@ func _log_player_line(text: String) -> void:
 func _player_turn(
 	text: String,
 	run_id: int,
-	slow: bool = false
+	slow: bool = false,
+		send_delay_override: float = -1.0
 ) -> void:
 	if not await _wait_seconds(player_pause, run_id):
 		return
@@ -336,6 +518,7 @@ func _player_turn(
 			return
 
 		_field.text = text.substr(0, i + 1)
+		_clack(text[i])
 
 		if _skip:
 			_field.text = text
@@ -359,14 +542,39 @@ func _player_turn(
 	_send.disabled = true
 	_send_requested = false
 
+	
 	_field.text = ""
-	_sends_done += 1
 
-	if slow:
-		_pending_text = text
-		_pending.show()
-	else:
+	# Sending becomes slower after each message.
+	var send_seconds: float = minf(
+		send_delay_start + float(_sends_done) * send_delay_increase,
+		send_delay_max
+	)
+
+	# A story line can override the default delay.
+	if send_delay_override >= 0.0:
+		send_seconds = send_delay_override
+
+	# Use the teammate's existing "sending..." indicator.
+	_pending_text = text
+	_pending.show()
+
+	if not await _wait_seconds(send_seconds, run_id):
+		_pending.hide()
+		return
+
+	if not _is_run_active(run_id):
+		_pending.hide()
+		return
+
+	_sends_done += 1
+	_update_network_status()
+
+	# "slow" keeps the message pending until ["deliver"].
+	if not slow:
+		_pending.hide()
 		_log_player_line(text)
+
 
 
 func _request_send() -> void:
@@ -480,6 +688,7 @@ func _process(delta: float) -> void:
 
 func _reset_ui() -> void:
 	_log.clear()
+	_contact_typing.hide()
 	_pending.hide()
 	_field.text = ""
 	_send.disabled = true
@@ -492,6 +701,7 @@ func _reset_ui() -> void:
 	_waiting_for_choice = false
 	_set_online(true)
 	_clear_options()
+	_update_network_status()
 
 
 func _make_label(text: String) -> Label:
@@ -530,6 +740,17 @@ func _build_ui() -> void:
 	_contact_label = _make_label("")
 	_contact_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(_contact_label)
+	
+	
+	# Push the network indicator to the right of the header
+	var header_spacer := Control.new()
+	header_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(header_spacer)
+
+	_network_label = _make_label("")
+	_network_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	header.add_child(_network_label)
+
 
 	# the message log
 	_log = RichTextLabel.new()
@@ -539,6 +760,17 @@ func _build_ui() -> void:
 	_log.focus_mode = Control.FOCUS_NONE
 	_log.add_theme_color_override("default_color", text_color)
 	box.add_child(_log)
+	
+	
+	# KOTD's typing indicator, below the message log.
+	_contact_typing = _make_label("KOTD is typing...")
+	_contact_typing.add_theme_color_override(
+		"font_color",
+		system_color
+	)
+	_contact_typing.hide()
+	box.add_child(_contact_typing)
+
 
 	# the message that is still sending
 	_pending = _make_label("")
@@ -581,6 +813,32 @@ func _build_ui() -> void:
 	_send.disabled = true
 	_send.pressed.connect(_request_send)
 	row.add_child(_send)
+	
+
+func _update_network_status() -> void:
+	if _network_label == null:
+		return
+
+	var latency: int = (
+		latency_start_ms
+		+ _sends_done * latency_increase_ms
+	)
+
+	var is_bad: bool = _sends_done >= red_after_sends
+
+	if is_bad:
+		_network_label.text = "%d ms" % latency
+		_network_label.add_theme_color_override(
+			"font_color",
+			Color(1.0, 0.3, 0.3)
+		)
+	else:
+		_network_label.text = "%d ms" % latency
+		_network_label.add_theme_color_override(
+			"font_color",
+			Color(1.0, 0.75, 0.2)
+		)
+
 
 func _on_window_closed() -> void:
 	if not _running:
@@ -588,3 +846,5 @@ func _on_window_closed() -> void:
 
 	stop()
 	finished.emit()
+	
+	
