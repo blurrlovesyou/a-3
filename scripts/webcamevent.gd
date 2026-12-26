@@ -99,10 +99,32 @@ func _ready() -> void:
 	_build_webcam_view()
 	terminal_control.hide()
 	cameraborder_control.hide()
-	CameraServer.set("monitoring_feeds", true) #aks for camera permission and list feeds
-	#godot has no built-in webcam support on windows, the CameraServerExtension plugin adds it (if installed)
-	if OS.get_name() == "Windows" and ClassDB.class_exists(&"CameraServerExtension"):
-		_camera_extension = ClassDB.instantiate(&"CameraServerExtension")
+
+	print("Platform: ", OS.get_name())
+	print("Extension installed: ", ClassDB.class_exists("CameraServerExtension"))
+
+	CameraServer.monitoring_feeds = true
+
+	#windows uses the extension
+	if OS.get_name() == "Windows":
+		if ClassDB.class_exists("CameraServerExtension"):
+			_camera_extension = ClassDB.instantiate("CameraServerExtension")
+			print("Windows camera extension initialized")
+		else:
+			push_error("CameraServerExtension missing!")
+			return
+
+	#allow time for camera discovery
+	await get_tree().create_timer(2.0).timeout
+
+	var feeds := CameraServer.feeds()
+
+	print("Cameras detected: ", feeds.size())
+
+	for feed in feeds:
+		print("Camera name: ", feed.get_name())
+		print("Camera ID: ", feed.get_id())
+		print("Available formats: ", feed.get_formats())
 
 #called by the event manager, runs ONE webcam check
 func start() -> void:
