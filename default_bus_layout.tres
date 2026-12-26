@@ -10,6 +10,9 @@ volume_db = -12.0
 
 [sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_j3pel"]
 resource_name = "Distortion"
+mode = 3
+drive = 1.0
+post_gain = 9.05
 
 [resource]
 bus/1/name = &"outside"
@@ -41,12 +44,12 @@ bus/4/bypass_fx = false
 bus/4/volume_db = 0.0
 bus/4/send = &"outside"
 bus/4/effect/0/effect = SubResource("AudioEffectDistortion_j3pel")
-bus/4/effect/0/enabled = true
+bus/4/effect/0/enabled = false
 bus/5/name = &"footsteps"
 bus/5/solo = false
 bus/5/mute = false
 bus/5/bypass_fx = false
-bus/5/volume_db = -16.705345
+bus/5/volume_db = -12.715141
 bus/5/send = &"outside"
 bus/6/name = &"computer hum"
 bus/6/solo = false

@@ -116,7 +116,7 @@ func set_player_at_computer(at_computer: bool) -> void:
 		return
 	_at_computer = at_computer
 
-	if not at_computer and _challenge:
+	if not at_computer and _challenge and not _challenge.is_in_group("room_challenge"):
 		if _challenge.is_in_group("non_blocking_challenge"):
 			_on_challenge_done(_challenge, true)
 		elif _challenge_visible:

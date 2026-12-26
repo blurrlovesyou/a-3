@@ -52,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://fswpj80twhs1" path="res://texture/ui bullshit/skinnaxaprone_nowindow_480x248.png" id="30_6phwm"]
 [ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
+[ext_resource type="Script" uid="uid://ds0xf6ekiy46k" path="res://scripts/overheatedserverchallange.gd" id="53_2tekx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -325,7 +326,7 @@ offset_bottom = 40.0
 script = ExtResource("9_o77it")
 minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha")]
 minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
-challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT")]
+challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/overheatedserverchallange")]
 challenge_free_minigames = 3
 min_challenge_interval = 15.0
 max_challenge_interval = 30.0
@@ -1969,6 +1970,93 @@ text = "CLICK! CLICK! CLICK!!!"
 vertical_alignment = 1
 
 [node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/tabchallange/tab5/Frame/TitleBar" unique_id=751061661]
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("13_iba6k")
+texture_pressed = ExtResource("14_8g008")
+texture_hover = ExtResource("15_su83n")
+
+[node name="overheatedserverchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=263532507]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("53_2tekx")
+
+[node name="tab1" type="Control" parent="EVENTMANAGER/challanges/overheatedserverchallange" unique_id=939296405]
+anchors_preset = 0
+offset_left = 523.0
+offset_top = 443.0
+offset_right = 563.0
+offset_bottom = 483.0
+script = ExtResource("10_sh43c")
+
+[node name="TextureRect" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1" unique_id=821592695]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("26_hwo1g")
+
+[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1" unique_id=387278955]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.999994
+offset_top = -39.999992
+offset_right = 424.0
+offset_bottom = 217.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_vfc0v")
+draw_center = false
+region_rect = Rect2(0, 0, 544, 464)
+patch_margin_left = 17
+patch_margin_top = 47
+patch_margin_right = 16
+patch_margin_bottom = 41
+
+[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame" unique_id=1632039650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 47
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 41
+
+[node name="Content" type="Control" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame/Margin" unique_id=1613955410]
+layout_mode = 2
+
+[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame" unique_id=1366074160]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -14.0
+offset_bottom = 29.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame/TitleBar" unique_id=923877375]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame/TitleBar" unique_id=1918423496]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "CLICK! CLICK! CLICK!!!"
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/overheatedserverchallange/tab1/Frame/TitleBar" unique_id=286676342]
 layout_mode = 2
 size_flags_vertical = 4
 texture_normal = ExtResource("13_iba6k")

@@ -52,8 +52,10 @@
 [ext_resource type="ArrayMesh" uid="uid://cl8b5xgmqkvkk" path="res://scenes/headphone.obj" id="32_wanb0"]
 [ext_resource type="AudioStream" uid="uid://cv38qjooaownb" path="res://audio/sfx/footsteps/step5.mp3" id="33_18jw8"]
 [ext_resource type="Texture2D" uid="uid://c5isdia0r7wg2" path="res://texture/skyboxxparalexlayer3.2.png" id="33_jtb7t"]
+[ext_resource type="Texture2D" uid="uid://ddcxekd53tjxx" path="res://texture/physicaltexture/serverventnormal.png" id="33_xwuoi"]
 [ext_resource type="AudioStream" uid="uid://cwdhgxh2aysbp" path="res://audio/sfx/footsteps/step7.mp3" id="34_8ggmv"]
 [ext_resource type="Texture2D" uid="uid://dx50yhbg5fkj2" path="res://texture/skyboxsinglepowerline.png" id="34_pj0ys"]
+[ext_resource type="Texture2D" uid="uid://c2y1tr6atao20" path="res://texture/physicaltexture/servervent.png" id="34_y4vpp"]
 [ext_resource type="Script" uid="uid://x0qijdm6b1qo" path="res://scripts/puslelight.gd" id="35_fq3y7"]
 [ext_resource type="VideoStream" uid="uid://ccwvnynjntnvj" path="res://texture/sscomp (1).ogv" id="38_rnjso"]
 [ext_resource type="AudioStream" uid="uid://cpckkiqgrljxa" path="res://audio/sfx/windoutisde.mp3" id="40_pklhh"]
@@ -76,6 +78,14 @@
 [ext_resource type="AudioStream" uid="uid://bnx2ri14eg6i1" path="res://audio/sfx/mouse+keys/mous3.mp3" id="65_xwuoi"]
 [ext_resource type="AudioStream" uid="uid://cili25p1s6dy3" path="res://audio/sfx/mouse+keys/mous4.mp3" id="66_y4vpp"]
 [ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="67_bfe7r"]
+[ext_resource type="AudioStream" uid="uid://6ghwsgack1ou" path="res://audio/sfx/serveroverheatingsfx.mp3" id="76_peq8b"]
+[ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="78_y4vpp"]
+[ext_resource type="AudioStream" uid="uid://drhbxci56jn1k" path="res://audio/sfx/breaths/out1.mp3" id="80_ynify"]
+[ext_resource type="AudioStream" uid="uid://5dmgrqy77rrq" path="res://audio/sfx/breaths/out2.mp3" id="81_dkmmk"]
+[ext_resource type="AudioStream" uid="uid://b2irw0g2ge0fg" path="res://audio/sfx/breaths/out3.mp3" id="82_c0fvs"]
+[ext_resource type="AudioStream" uid="uid://cdqqxumvpg1wr" path="res://audio/sfx/breaths/out4.mp3" id="83_tf45i"]
+[ext_resource type="AudioStream" uid="uid://dh567dc7iotun" path="res://audio/sfx/breaths/out5.mp3" id="84_t87rw"]
+[ext_resource type="AudioStream" uid="uid://bk1dhbb2agtvs" path="res://audio/sfx/breaths/breathin.mp3" id="85_qgrgv"]
 
 [sub_resource type="Animation" id="Animation_7e0oe"]
 length = 0.001
@@ -1181,6 +1191,7 @@ size = Vector3(0.8723979, 2.5613751, 2.675469)
 albedo_color = Color(0.50928617, 0.50928617, 0.50928617, 1)
 albedo_texture = ExtResource("5_4amiu")
 metallic = 0.6
+roughness = 0.73
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3302"]
 albedo_color = Color(0.9382375, 0.91163665, 0.9150359, 1)
@@ -2520,6 +2531,18 @@ metallic_specular = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_wanb0"]
 size = Vector3(0.058452997, 0.063494, 0.03)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfe7r"]
+albedo_texture = ExtResource("33_xwuoi")
+metallic_specular = 0.48
+roughness = 0.0
+emission_enabled = true
+emission_texture = ExtResource("34_y4vpp")
+uv1_scale = Vector3(3.02, 1.98, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ipo6b"]
+material = SubResource("StandardMaterial3D_bfe7r")
+size = Vector3(0.67852783, 0.5419922, 0.110839844)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i0pt"]
 radius = 0.3
 height = 1.5
@@ -3140,6 +3163,10 @@ surface_material_override/2 = SubResource("StandardMaterial3D_j3pel")
 transform = Transform3D(1.2327496, 0.36749494, 1.5314294, 0.07249318, 1.9294863, -0.5213707, -1.5732366, 0.37686887, 1.1759663, 0.47627205, 0.79518753, 1.5858738)
 shape = SubResource("BoxShape3D_wanb0")
 
+[node name="vent" type="MeshInstance3D" parent="3dWorld/room" unique_id=16071657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4288425, 1.2584497, -1.5257897)
+mesh = SubResource("BoxMesh_ipo6b")
+
 [node name="Player" type="CharacterBody3D" parent="3dWorld" unique_id=367160833]
 transform = Transform3D(-0.9994437, 0, 0.033351522, 0, 1, 0, -0.033351522, 0, -0.9994437, -1.8231423, 1.5533605, -3.713694)
 script = ExtResource("2_jifap")
@@ -3476,6 +3503,20 @@ script = null
 
 [node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="4" unique_id=2122000975 node_paths=PackedStringArray("server")]
 server = NodePath("../../../3dWorld/room/server")
+
+[node name="overheatedserverchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="2" unique_id=263532507 node_paths=PackedStringArray("server", "camera", "vent", "tab", "temperature_label")]
+server = NodePath("../../../../../3dWorld/room/server")
+camera = NodePath("../../../../../3dWorld/Player/Camera3D")
+vent = NodePath("../../../../../3dWorld/room/vent")
+vent_material = SubResource("StandardMaterial3D_bfe7r")
+tab = NodePath("tab1")
+ui_theme = ExtResource("78_y4vpp")
+temperature_label = NodePath("tab1/Frame/TitleBar/Title")
+popup_sfx = ExtResource("76_peq8b")
+blow_sfx = Array[AudioStream]([ExtResource("80_ynify"), ExtResource("81_dkmmk"), ExtResource("82_c0fvs"), ExtResource("83_tf45i"), ExtResource("84_t87rw")])
+gasp_sfx = ExtResource("85_qgrgv")
+start_temp = 75.0
+cooling_per_blow = 4.0
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
 
