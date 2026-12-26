@@ -187,6 +187,27 @@ func launch(game: CanvasItem) -> void:
 	_game.call("start")
 	_update_pause()
 	minigame_started.emit(_game_index, _game)
+	if Playtest.AUTO_SKIP_MINIGAMES:
+		skip_current_game.call_deferred()
+
+#playtesting: counts the current minigame as won (key: Playtest.SKIP_KEY, or automatic with Playtest.AUTO_SKIP_MINIGAMES)
+func skip_current_game() -> void:
+	if _game == null or _failed:
+		return
+	var game := _game
+	if game.has_method("skip"):
+		game.call("skip")
+	else:
+		game.emit_signal("finished")
+	# games started from the desktop close themselves a moment after winning; make sure it really happens
+	await get_tree().create_timer(2.0).timeout
+	if _game == game and explorer_takes_over_after >= 0 and _game_index > explorer_takes_over_after:
+		close_game(game)
+
+func _input(event: InputEvent) -> void:
+	if Playtest.ENABLE_SKIP_KEY and event is InputEventKey and event.pressed and not event.echo \
+			and event.keycode == Playtest.SKIP_KEY:
+		skip_current_game()
 
 #stops and hides a game that was started with launch(), e.g. after the player won it
 func close_game(game: CanvasItem) -> void:

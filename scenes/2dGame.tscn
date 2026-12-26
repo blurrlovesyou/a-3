@@ -67,6 +67,7 @@
 [ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
 [ext_resource type="PackedScene" uid="uid://dm7mdsauq8ym2" path="res://scenes/connectwindow.tscn" id="99_connwin"]
 [ext_resource type="PackedScene" path="res://scenes/readmewindow.tscn" id="99_readwin"]
+[ext_resource type="PackedScene" path="res://scenes/clippygame.tscn" id="99_clipgame"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -372,7 +373,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_o77it")
-minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha")]
+minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha"), NodePath("games/clippygame")]
 minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
 explorer_takes_over_after = 2
 challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT")]
@@ -1431,6 +1432,8 @@ offset_bottom = -191.0
 
 [node name="wiregame" parent="EVENTMANAGER/games/wiregameholder/Frame/Margin/Content" parent_id_path=PackedInt32Array(306174816, 29662430) index="0" unique_id=1350637745 instance=ExtResource("12_o77it")]
 layout_mode = 0
+
+[node name="clippygame" parent="EVENTMANAGER/games" instance=ExtResource("99_clipgame")]
 
 [node name="challanges" type="Control" parent="EVENTMANAGER" unique_id=1729721565]
 anchors_preset = 0

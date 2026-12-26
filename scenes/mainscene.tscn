@@ -3477,6 +3477,9 @@ script = null
 [node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="8" unique_id=2122000975 node_paths=PackedStringArray("server")]
 server = NodePath("../../../3dWorld/room/server")
 
+[node name="clippygame" parent="ComputerScreen/Desktop/EVENTMANAGER/games" parent_id_path=PackedInt32Array(1109593309, 1864201397) index="9"]
+layout_mode = 0
+
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
 
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
