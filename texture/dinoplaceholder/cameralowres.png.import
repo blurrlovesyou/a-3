@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://td708hs306e7"
-path="res://.godot/imported/warning.png-c91a9e629c154b3ce8d8d39240d77dbf.ctex"
+uid="uid://dq7ksxn1dbjaj"
+path="res://.godot/imported/cameralowres.png-c0ec919b434092ae1b1b0e951fe4a78f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://texture/warning.png"
-dest_files=["res://.godot/imported/warning.png-c91a9e629c154b3ce8d8d39240d77dbf.ctex"]
+source_file="res://texture/dinoplaceholder/cameralowres.png"
+dest_files=["res://.godot/imported/cameralowres.png-c0ec919b434092ae1b1b0e951fe4a78f.ctex"]
 
 [params]
 

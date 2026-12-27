@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://4xb6mqaw4b03"]
+
+[ext_resource type="Script" uid="uid://b03i3bgdwufo7" path="res://scripts/photobooth.gd" id="1_app"]
+[ext_resource type="PackedScene" uid="uid://okuadjei8go5" path="res://scenes/window.tscn" id="2_wpbjd"]
+
+[node name="photoboothwindow" type="Control" unique_id=1876185637]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_app")
+window_scene = ExtResource("2_wpbjd")
