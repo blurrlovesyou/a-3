@@ -66,6 +66,7 @@
 [ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
 [ext_resource type="Script" uid="uid://ds0xf6ekiy46k" path="res://scripts/overheatedserverchallange.gd" id="53_2tekx"]
+[ext_resource type="Texture2D" uid="uid://td708hs306e7" path="res://texture/warning.png" id="71_548m1"]
 [ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
 [ext_resource type="PackedScene" uid="uid://j8j1nmsqrjap" path="res://scenes/clippygame.tscn" id="99_clipgame"]
 [ext_resource type="PackedScene" uid="uid://dm7mdsauq8ym2" path="res://scenes/connectwindow.tscn" id="99_connwin"]
@@ -252,22 +253,37 @@ _data = {
 [sub_resource type="LabelSettings" id="LabelSettings_2owd1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5i0pt"]
-font_size = 301
-font_color = Color(1, 0, 0, 1)
+font_size = 245
+font_color = Color(1, 0.31229547, 0.24802625, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_f5okj"]
-font_color = Color(1, 0, 0, 1)
+font_color = Color(1, 0.3182488, 0.25352076, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_548m1"]
 paragraph_spacing = -5.65
 font = ExtResource("12_8g008")
-font_color = Color(1, 0, 0, 1)
+font_color = Color(0.52915436, 0.5291545, 0.52915436, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_si38u"]
 paragraph_spacing = -5.65
 font = ExtResource("12_8g008")
 font_size = 10
-font_color = Color(1, 0, 0, 1)
+font_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xoucf"]
+paragraph_spacing = 2.54
+font = ExtResource("12_8g008")
+font_color = Color(0.80686986, 0.8068699, 0.80686986, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gbsdg"]
+paragraph_spacing = 2.54
+font = ExtResource("7_eyx7u")
+
+[sub_resource type="LabelSettings" id="LabelSettings_uv7h7"]
+paragraph_spacing = 2.54
+font = ExtResource("7_eyx7u")
+font_size = 18
+font_color = Color(1, 0.28730604, 0.22523719, 1)
 
 [node name="Desktop" type="Control" unique_id=1109593309]
 custom_minimum_size = Vector2(1024, 768)
@@ -1182,15 +1198,15 @@ offset_bottom = 40.0
 layout_mode = 0
 offset_left = 136.0
 offset_top = 275.0
-offset_right = 622.0
-offset_bottom = 684.0
+offset_right = 616.0
+offset_bottom = 635.0
 color = Color(0, 0, 0, 1)
 
 [node name="Title" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=1502461248]
 layout_mode = 0
-offset_left = 67.0
+offset_left = 96.0
 offset_top = -212.0
-offset_right = 435.0
+offset_right = 396.0
 offset_bottom = 286.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
@@ -1201,9 +1217,9 @@ vertical_alignment = 1
 [node name="Title2" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=34178665]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 181.0
+offset_top = 154.0
 offset_right = 577.0
-offset_bottom = 237.0
+offset_bottom = 210.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
 text = "NOTICE OF MANDATORY VISUAL OBSERVATION"
@@ -1213,9 +1229,9 @@ vertical_alignment = 1
 [node name="Title3" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=589416603]
 layout_mode = 0
 offset_left = 14.0
-offset_top = 225.0
+offset_top = 198.0
 offset_right = 577.0
-offset_bottom = 371.0
+offset_bottom = 344.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
 text = "Pursuant to Article 7.3 of the Autonomous Oversight 
@@ -1249,7 +1265,7 @@ anchor_bottom = 1.0
 offset_left = 127.00001
 offset_top = 245.0
 offset_right = 632.0
-offset_bottom = 671.0
+offset_bottom = 636.0
 grow_vertical = 2
 texture = ExtResource("9_vfc0v")
 draw_center = false
@@ -1725,14 +1741,15 @@ texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
 
-[node name="overheatedserverchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=263532507]
-visible = false
+[node name="overheatedserverchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=263532507 node_paths=PackedStringArray("tab")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("53_2tekx")
+tab = NodePath("overheatingtab")
 
 [node name="overheatingtab" type="Control" parent="EVENTMANAGER/challanges/overheatedserverchallange" unique_id=939296405]
+visible = false
 anchors_preset = 0
 offset_left = 523.0
 offset_top = 443.0
@@ -1741,11 +1758,68 @@ offset_bottom = 483.0
 script = ExtResource("10_sh43c")
 free_on_close = false
 
-[node name="TextureRect" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=821592695]
+[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=6540709]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("26_hwo1g")
+offset_left = -6.0
+offset_top = -9.0
+offset_right = 454.0
+offset_bottom = 228.0
+color = Color(0.21050721, 0.21050721, 0.21050721, 1)
+
+[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/ColorRect" unique_id=1101550235]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 86.0
+offset_right = 450.0
+offset_bottom = 221.0
+color = Color(0.47202516, 0.47202522, 0.47202516, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/ColorRect" unique_id=1985464410]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 89.0
+offset_right = 447.0
+offset_bottom = 218.0
+color = Color(0.32915837, 0.3291584, 0.32915837, 1)
+
+[node name="Title3" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=616010480]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 207.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Host: HOMESERVER-01
+Status: Thermal Throttling
+CPU Temperature:"
+label_settings = SubResource("LabelSettings_xoucf")
+vertical_alignment = 1
+
+[node name="Title5" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=17476727]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -49.0
+offset_right = 571.0
+offset_bottom = 126.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Server CPU temperature has exceeded 
+the safe operating threshold."
+label_settings = SubResource("LabelSettings_gbsdg")
+vertical_alignment = 1
+
+[node name="Title4" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=6875608]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 58.0
+offset_right = 737.0
+offset_bottom = 233.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "98°C"
+label_settings = SubResource("LabelSettings_uv7h7")
+vertical_alignment = 1
 
 [node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=387278955]
 texture_filter = 1
@@ -1804,7 +1878,7 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "CLICK! CLICK! CLICK!!!"
+text = "System Health: CRITICAL ALERT"
 vertical_alignment = 1
 
 [node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame/TitleBar" unique_id=286676342]
@@ -1813,6 +1887,15 @@ size_flags_vertical = 4
 texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
+
+[node name="TextureRect" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=1072944393]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 139.0
+offset_right = 445.0
+offset_bottom = 214.0
+texture = ExtResource("71_548m1")
+expand_mode = 1
 
 [connection signal="area_entered" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/EndZone" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" method="_on_end_zone_area_entered"]
 [connection signal="timeout" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay/LoadingTimer" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_loading_timer_timeout"]

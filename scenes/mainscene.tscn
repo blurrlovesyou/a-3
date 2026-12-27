@@ -58,6 +58,7 @@
 [ext_resource type="Texture2D" uid="uid://c2y1tr6atao20" path="res://texture/physicaltexture/servervent.png" id="34_y4vpp"]
 [ext_resource type="Script" uid="uid://x0qijdm6b1qo" path="res://scripts/puslelight.gd" id="35_fq3y7"]
 [ext_resource type="VideoStream" uid="uid://ccwvnynjntnvj" path="res://texture/sscomp (1).ogv" id="38_rnjso"]
+[ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="40_dkmmk"]
 [ext_resource type="AudioStream" uid="uid://cpckkiqgrljxa" path="res://audio/sfx/windoutisde.mp3" id="40_pklhh"]
 [ext_resource type="AudioStream" uid="uid://bma6nx6ypdi4" path="res://audio/sfx/serverambience.mp3" id="41_pn25v"]
 [ext_resource type="AudioStream" uid="uid://cs2w7giv607a0" path="res://audio/sfx/computerum.mp3" id="42_lbk5b"]
@@ -86,68 +87,6 @@
 [ext_resource type="AudioStream" uid="uid://cdqqxumvpg1wr" path="res://audio/sfx/breaths/out4.mp3" id="83_tf45i"]
 [ext_resource type="AudioStream" uid="uid://dh567dc7iotun" path="res://audio/sfx/breaths/out5.mp3" id="84_t87rw"]
 [ext_resource type="AudioStream" uid="uid://bk1dhbb2agtvs" path="res://audio/sfx/breaths/breathin.mp3" id="85_qgrgv"]
-
-[sub_resource type="Animation" id="Animation_7e0oe"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BlackScreen:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0, 0, 0, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_wanb0"]
-resource_name = "Screen Fading"
-length = 5.0
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("BlackScreen:color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 3, 5),
-"transitions": PackedFloat32Array(1, 1, 7.464247),
-"update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 3, 5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_peq8b"]
-_data = {
-&"RESET": SubResource("Animation_7e0oe"),
-&"Screen Fading": SubResource("Animation_wanb0")
-}
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -2693,43 +2632,73 @@ shader_parameter/rotation_amount = 0.0
 shader_parameter/color_lvl = 10.0
 shader_parameter/dither_strength = 0.5
 
+[sub_resource type="LabelSettings" id="LabelSettings_f5okj"]
+font = ExtResource("40_dkmmk")
+font_size = 20
+
+[sub_resource type="Animation" id="Animation_7e0oe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackScreen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wanb0"]
+resource_name = "Screen Fading"
+length = 5.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BlackScreen:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 7.464247),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BlackScreen/DateLabel:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_peq8b"]
+_data = {
+&"RESET": SubResource("Animation_7e0oe"),
+&"Screen Fading": SubResource("Animation_wanb0")
+}
+
 [node name="Main" type="Node" unique_id=1741207738]
-
-[node name="Opening" type="CanvasLayer" parent="." unique_id=631941667]
-layer = 100
-script = ExtResource("1_ax40d")
-notification_sound = ExtResource("2_7e0oe")
-yawn_sound = ExtResource("3_7e0oe")
-
-[node name="BlackScreen" type="ColorRect" parent="Opening" unique_id=229741839]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="DateLabel" type="Label" parent="Opening/BlackScreen" unique_id=1778978532]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -92.5
-offset_bottom = 92.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_enila")
-theme_override_font_sizes/font_size = 36
-text = "   JANUARY 16, 2034   
-
- 6:13AM"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
-libraries/ = SubResource("AnimationLibrary_peq8b")
 
 [node name="3dWorld" type="Node3D" parent="." unique_id=102204485]
 
@@ -3194,29 +3163,6 @@ pixel_effect = NodePath("../../../PostProcessing/ColorRect")
 zoom_fov = 40.0
 computer_zoom_strength = 0.6
 
-[node name="UI" type="Control" parent="3dWorld/Player/Camera3D" unique_id=267646034]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-metadata/_edit_use_anchors_ = true
-metadata/_edit_lock_ = true
-
-[node name="Label" type="Label" parent="3dWorld/Player/Camera3D/UI" unique_id=214739057]
-layout_mode = 0
-offset_left = 853.0
-offset_top = 1006.0
-offset_right = 1012.0
-offset_bottom = 1029.0
-scale = Vector2(1.5, 1)
-text = "[press 'e' to interact]"
-metadata/_edit_use_anchors_ = true
-
-[node name="dot" type="CanvasLayer" parent="3dWorld/Player/Camera3D/UI" unique_id=2017541810]
-script = ExtResource("4_0o2or")
-dot_size = 4
-
 [node name="playerlight" type="OmniLight3D" parent="3dWorld/Player" unique_id=904147162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33105254, 0)
 light_energy = 0.03
@@ -3252,7 +3198,7 @@ script = ExtResource("7_hvbcb")
 camera_target = NodePath("../Marker3D")
 camera_follow_amount = 0.3
 computer_screen = NodePath("../../../ComputerScreen/Desktop")
-interaction_label = NodePath("../../Player/Camera3D/UI/Label")
+interaction_label = NodePath("../../../PostProcessing/UI/Label")
 screen_input = NodePath("..")
 server = NodePath("../../room/server")
 keysmousesfx = NodePath("../../soundsources/keys+mousesfx")
@@ -3490,6 +3436,33 @@ offset_bottom = 1934.0
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
+[node name="UI" type="Control" parent="PostProcessing" unique_id=267646034]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="PostProcessing/UI" unique_id=214739057]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.008854167
+anchor_top = 0.0018518518
+anchor_right = 0.047395833
+anchor_bottom = 0.0037037036
+offset_left = 853.0
+offset_top = 1006.0
+offset_right = 1012.0
+offset_bottom = 1029.0
+text = "[press 'e' to interact]"
+label_settings = SubResource("LabelSettings_f5okj")
+metadata/_edit_use_anchors_ = true
+
+[node name="dot" type="CanvasLayer" parent="PostProcessing/UI" unique_id=2017541810]
+script = ExtResource("4_0o2or")
+dot_size = 4
+
 [node name="ComputerScreen" type="SubViewport" parent="." unique_id=245459330]
 size = Vector2i(1024, 768)
 render_target_update_mode = 4
@@ -3510,23 +3483,59 @@ script = null
 [node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="8" unique_id=2122000975 node_paths=PackedStringArray("server")]
 server = NodePath("../../../3dWorld/room/server")
 
-[node name="overheatedserverchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="2" unique_id=263532507 node_paths=PackedStringArray("server", "camera", "vent", "tab", "temperature_label")]
+[node name="tabchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="1" unique_id=189036520]
+visible = true
+
+[node name="overheatedserverchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="2" unique_id=263532507 node_paths=PackedStringArray("server", "camera", "vent", "temperature_label")]
 server = NodePath("../../../../../3dWorld/room/server")
 camera = NodePath("../../../../../3dWorld/Player/Camera3D")
 vent = NodePath("../../../../../3dWorld/room/vent")
 vent_material = SubResource("StandardMaterial3D_bfe7r")
-tab = NodePath("tab1")
 ui_theme = ExtResource("78_y4vpp")
-temperature_label = NodePath("tab1/Frame/TitleBar/Title")
+temperature_label = NodePath("overheatingtab/Title4")
 popup_sfx = ExtResource("76_peq8b")
 blow_sfx = Array[AudioStream]([ExtResource("80_ynify"), ExtResource("81_dkmmk"), ExtResource("82_c0fvs"), ExtResource("83_tf45i"), ExtResource("84_t87rw")])
 gasp_sfx = ExtResource("85_qgrgv")
 start_temp = 75.0
 cooling_per_blow = 4.0
-[node name="clippygame" parent="ComputerScreen/Desktop/EVENTMANAGER/games" parent_id_path=PackedInt32Array(1109593309, 1864201397) index="9"]
-layout_mode = 0
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
+
+[node name="Opening" type="CanvasLayer" parent="." unique_id=631941667]
+layer = 100
+script = ExtResource("1_ax40d")
+notification_sound = ExtResource("2_7e0oe")
+yawn_sound = ExtResource("3_7e0oe")
+
+[node name="BlackScreen" type="ColorRect" parent="Opening" unique_id=229741839]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DateLabel" type="Label" parent="Opening/BlackScreen" unique_id=1778978532]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -92.5
+offset_bottom = 92.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_enila")
+theme_override_font_sizes/font_size = 36
+text = "   JANUARY 16, 2034   
+
+ 6:13AM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
+libraries/ = SubResource("AnimationLibrary_peq8b")
 
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
