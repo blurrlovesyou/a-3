@@ -15,13 +15,14 @@ enum ColorMode {RAW_RGB, GRAYSCALE, YCBCR_SINGLE, YCBCR_SEPARATE}
 @export var webcam_duration: float = 10.0
 @export var terminal_flash_time: float = 0.15
 #seconds at the start of the visible event where movement is ignored.
-@export var grace_time: float = 0.5
+@export var grace_time: float = 1.0
 @export var prewarm_lead_time: float = 2.0 #time for the camera to send frames
 @export var prewarm_timeout: float = 8.0 #if no frames after 8 sec, send error
 
 @export_group("Movement")
-@export_range(0.0, 1.0, 0.01) var movement_threshold: float = 0.4
-@export var sensitivity: float = 300.0 #mulitplier (also check this on multiple devices if it holds up)
+@export_range(0.0, 1.0, 0.01) var movement_threshold: float = 0.85
+@export var sensitivity: float = 50.0
+@export_range(0, 30, 1) var noise_floor: int = 5
 @export_range(0.01, 1.0, 0.01) var meter_smoothing: float = 0.4
 #total mouse travel (in screen pixels) allowed during one check, more than this is a fail
 @export_range(1.0, 2000.0, 1.0) var mouse_threshold: float = 60.0
@@ -90,6 +91,8 @@ var _good_frames: int = 0
 var _elapsed: float = 0.0
 var _analysis_timer: float = 0.0
 var _prev_frame: PackedByteArray = PackedByteArray()
+var _noise_samples: Array[float] = []
+var _noise_baseline := 0.0
 var _motion: float = 0.0
 var _mouse_distance: float = 0.0
 var _camera_extension: Variant #windows plugin, has to stay referenced to keep working
@@ -136,6 +139,7 @@ func _run_once(run_id: int) -> void:
 			return
 
 	#flash the terminal for split second (as a warning for the plaer to not move and visual style)
+	_calibrate_noise()
 	appeared.emit()
 	if run_id != _run_id:
 		return
@@ -152,6 +156,8 @@ func _run_once(run_id: int) -> void:
 	if run_id != _run_id:
 		return
 	_close_camera()
+	if run_id != _run_id:
+		return
 	_running = false
 
 	if success:
@@ -180,6 +186,8 @@ func _prewarm_camera(run_id: int) -> void:
 
 
 func _activate_camera(run_id: int) -> void:
+	_noise_samples.clear()
+	_noise_baseline = 0.0
 	_good_frames = 0
 	_prev_frame = PackedByteArray()
 	_applied_mode = -1
@@ -210,6 +218,8 @@ func _activate_camera(run_id: int) -> void:
 		feeds = CameraServer.feeds()
 
 	_feed = feeds[0]
+	if _feed == null:
+		return
 	if windows:
 		var formats: Array = _feed.get_formats()
 		if not formats.is_empty():
@@ -245,6 +255,8 @@ func _configure_textures() -> void:
 	if mode == _applied_mode:
 		return
 	_applied_mode = mode
+	_noise_samples.clear()
+	_noise_baseline = 0.0
 
 	_cam_texture = CameraTexture.new()
 	_cam_texture.camera_feed_id = _feed.get_id()
@@ -327,10 +339,14 @@ func _process(delta: float) -> void:
 	if _analysis_timer >= ANALYSIS_INTERVAL:
 		_analysis_timer = 0.0
 		var raw := _sample_motion()
+		if not webcam_active and _good_frames >= 3 and raw >= 0.0:
+			_noise_samples.append(raw)
+			if _noise_samples.size() > 20:
+				_noise_samples.pop_front()
 		if webcam_active:
 			if raw < 0.0 or _elapsed < grace_time:
 				raw = 0.0
-			var target := clampf(raw * sensitivity, 0.0, 1.0)
+			var target := clampf((raw - _noise_baseline) * sensitivity, 0.0, 1.0)
 			_motion = lerpf(_motion, target, meter_smoothing)
 			_meter.value = _motion
 
@@ -350,10 +366,21 @@ func _input(event: InputEvent) -> void:
 		_mouse_distance += event.screen_relative.length()
 
 
-#average per-pixel brightness change vs. the previous frame (0..1).
-#retrns -1 if no input
+func _calibrate_noise() -> void:
+	if _noise_samples.size() < 3:
+		return
+	_noise_samples.sort()
+	var index := floori((_noise_samples.size() - 1) * 0.35)
+	_noise_baseline = minf(_noise_samples[index] * 1.25, 4.0 / 255.0)
+
+
 func _sample_motion() -> float:
+	if not _camera_on or _feed == null:
+		return -1.0
+	_configure_textures()
 	if _cam_texture == null or _cam_texture.get_width() < 2 or _cam_texture.get_height() < 2:
+		_prev_frame = PackedByteArray()
+		_good_frames = 0
 		return -1.0
 	var img := _cam_texture.get_image()
 	if img == null or img.is_empty():
@@ -361,20 +388,29 @@ func _sample_motion() -> float:
 		_prev_frame = PackedByteArray()
 		return -1.0
 
-	img.resize(ANALYSIS_SIZE.x, ANALYSIS_SIZE.y, Image.INTERPOLATE_BILINEAR)
-	img.convert(Image.FORMAT_L8)
+	img.resize(ANALYSIS_SIZE.x, ANALYSIS_SIZE.y, Image.INTERPOLATE_TRILINEAR)
+	img.clear_mipmaps()
+	if _applied_mode == ColorMode.RAW_RGB and img.get_format() != Image.FORMAT_R8:
+		img.convert(Image.FORMAT_L8)
+	elif img.get_format() != Image.FORMAT_L8:
+		img.convert(Image.FORMAT_R8)
 	var data := img.get_data()
+	var count := data.size()
+	if count != ANALYSIS_SIZE.x * ANALYSIS_SIZE.y:
+		_good_frames = 0
+		_prev_frame = PackedByteArray()
+		return -1.0
 
 	var brightness_sum := 0
-	var diff_sum := 0
-	var has_prev := _prev_frame.size() == data.size()
-	for i in data.size():
+	var has_prev := _prev_frame.size() == count
+	var changes := PackedInt32Array()
+	changes.resize(count)
+	for i in count:
 		brightness_sum += data[i]
 		if has_prev:
-			diff_sum += absi(int(data[i]) - int(_prev_frame[i]))
+			changes[i] = int(data[i]) - int(_prev_frame[i])
 
 	if brightness_sum == 0:
-		#black frame = camera not delivering real data yet. (or user has tape on cam maybe idk)
 		_good_frames = 0
 		_prev_frame = PackedByteArray()
 		return -1.0
@@ -382,8 +418,14 @@ func _sample_motion() -> float:
 	_good_frames += 1
 	_prev_frame = data
 	if not has_prev:
-		return 0.0
-	return float(diff_sum) / (data.size() * 255.0)
+		return -1.0
+
+	changes.sort()
+	var exposure_shift := changes[count >> 1]
+	var diff_sum := 0
+	for change in changes:
+		diff_sum += maxi(absi(change - exposure_shift) - noise_floor, 0)
+	return float(diff_sum) / (count * 255.0)
 
 
 #view the webcam and and the meterrrrrrr

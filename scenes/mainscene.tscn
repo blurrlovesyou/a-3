@@ -3139,7 +3139,7 @@ transform = Transform3D(1.2327496, 0.36749494, 1.5314294, 0.07249318, 1.9294863,
 shape = SubResource("BoxShape3D_wanb0")
 
 [node name="vent" type="MeshInstance3D" parent="3dWorld/room" unique_id=16071657]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4288425, 1.2584497, -1.5257897)
+transform = Transform3D(0.99999446, 0, -0.0033294822, 0, 1, 0, 0.0033294822, 0, 0.99999446, 2.4288425, 1.2584497, -1.5447627)
 mesh = SubResource("BoxMesh_ipo6b")
 
 [node name="Player" type="CharacterBody3D" parent="3dWorld" unique_id=367160833]
@@ -3480,7 +3480,8 @@ loop = true
 [node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
 script = null
 
-[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="8" unique_id=2122000975 node_paths=PackedStringArray("server")]
+[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="8" unique_id=2122000975 node_paths=PackedStringArray("challenges", "server")]
+challenges = [NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/tabchallange"), NodePath("challanges/overheatedserverchallange")]
 server = NodePath("../../../3dWorld/room/server")
 
 [node name="tabchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="1" unique_id=189036520]
@@ -3536,6 +3537,8 @@ vertical_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
 libraries/ = SubResource("AnimationLibrary_peq8b")
+
+[node name="Music" type="Node" parent="." unique_id=2011424420]
 
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
