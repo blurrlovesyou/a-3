@@ -102,11 +102,12 @@ func play() -> void:
 	tween.tween_property(fade, "color:a", 1.0, 4.0)
 	tween.tween_method(func(db: float): AudioServer.set_bus_volume_db(master, db), volume, -80.0, 4.0)
 	await tween.finished
-
 	_audio.stop()
 	await get_tree().create_timer(1.0).timeout
+	AudioServer.set_bus_volume_db(master, volume)
+	layer.queue_free()
 	finished.emit()
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://scenes/titlescene.tscn")
 
 
 func _set_glitch(value: float, duration: float) -> void:

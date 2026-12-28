@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://c6wbx6kmqasfy" path="res://scripts/closebutton.gd" id="10_sh43c"]
 [ext_resource type="Texture2D" uid="uid://bm8l1rsg2inb2" path="res://texture/ui bullshit/icons/camera.png" id="10_uv7h7"]
 [ext_resource type="PackedScene" uid="uid://dg1468gi0whfa" path="res://scenes/failscreen.tscn" id="11_7nuev"]
+[ext_resource type="Texture2D" uid="uid://cvki2xc3tlnf5" path="res://texture/ui bullshit/icons/music player.png" id="11_ev4b5"]
 [ext_resource type="Texture2D" uid="uid://dtgg25wyejf3b" path="res://texture/ui bullshit/wallpaper option 1 blurr.png" id="11_iba6k"]
 [ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="12_8g008"]
 [ext_resource type="PackedScene" uid="uid://bgcyevuq7fvmn" path="res://scenes/wiregame.tscn" id="12_o77it"]
@@ -70,6 +71,7 @@
 [ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
 [ext_resource type="AudioStream" uid="uid://8uktuwmuydxj" path="res://audio/sfx/shuttersfx.mp3" id="31_gbsdg"]
+[ext_resource type="Script" uid="uid://dg0oxd15or5cf" path="res://scripts/musicplayer.gd" id="34_gx01n"]
 [ext_resource type="Script" uid="uid://ds0xf6ekiy46k" path="res://scripts/overheatedserverchallange.gd" id="53_2tekx"]
 [ext_resource type="Texture2D" uid="uid://3t1eveo1gd5s" path="res://texture/ui bullshit/icons/warning.png" id="74_gbsdg"]
 [ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
@@ -334,11 +336,23 @@ icon_size = 55.0
 [node name="photobooth" parent="desktopicons" unique_id=1199805444 instance=ExtResource("9_xoucf")]
 layout_mode = 0
 offset_left = 9.0
-offset_top = 201.0
+offset_top = 205.0
 offset_right = 111.0
-offset_bottom = 301.0
+offset_bottom = 305.0
 picture = ExtResource("10_uv7h7")
 accent = Color(0.9321516, 0.3952266, 0.45767945, 1)
+font = ExtResource("7_eyx7u")
+
+[node name="musicplayer" parent="desktopicons" unique_id=751204186 instance=ExtResource("9_xoucf")]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 293.0
+offset_right = 111.0
+offset_bottom = 393.0
+icon_id = "music"
+label_text = "Music Player"
+picture = ExtResource("11_ev4b5")
+accent = Color(0.027026283, 0.66851074, 0.7774722, 1)
 font = ExtResource("7_eyx7u")
 
 [node name="Taskbar" type="TextureRect" parent="." unique_id=1997732906]
@@ -427,8 +441,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("29_xoucf")
-window_scene = ExtResource("4_ssskx")
 shutter_sound = ExtResource("31_gbsdg")
+
+[node name="musicplayer" type="Control" parent="." unique_id=1340597974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("34_gx01n")
+window_position = Vector2(580, 480)
 
 [node name="EVENTMANAGER" type="Control" parent="." unique_id=2122000975 node_paths=PackedStringArray("minigames", "challenges", "fail_screen")]
 anchors_preset = 0

@@ -39,6 +39,12 @@ const SEQUENCES := {
 		"Great.",
 		"Well... I guess I should try and get onto the internet then."
 	],
+	"uh_oh": ["Uh oh..."],
+	"goodnight": [
+		"...",
+		"Oh, how peaceful.",
+		"Goodnight, everyone."
+	],
 }
 
 var _queue: Array[String] = []

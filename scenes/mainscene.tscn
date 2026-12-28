@@ -70,6 +70,7 @@
 [ext_resource type="AudioStream" uid="uid://nioi0asyqek7" path="res://audio/sfx/mouse+keys/key1.mp3" id="55_x63bv"]
 [ext_resource type="AudioStream" uid="uid://rjosiqn7ku2v" path="res://audio/sfx/mouse+keys/key2.mp3" id="56_pd6sg"]
 [ext_resource type="AudioStream" uid="uid://dg82yn450n3ea" path="res://audio/sfx/mouse+keys/key3.mp3" id="57_ggyeh"]
+[ext_resource type="AudioStream" uid="uid://dyu3hq7o3xdpr" path="res://audio/sfx/datacexplosion.mp3" id="57_kbuqa"]
 [ext_resource type="AudioStream" uid="uid://bqxaha17twnns" path="res://audio/sfx/mouse+keys/key4.mp3" id="58_ax40d"]
 [ext_resource type="AudioStream" uid="uid://y75vj1rjhgpg" path="res://audio/sfx/mouse+keys/key5.mp3" id="59_enila"]
 [ext_resource type="AudioStream" uid="uid://ckrfdg1owven5" path="res://audio/sfx/mouse+keys/key6.mp3" id="60_7e0oe"]
@@ -89,6 +90,9 @@
 [ext_resource type="AudioStream" uid="uid://cdqqxumvpg1wr" path="res://audio/sfx/breaths/out4.mp3" id="83_tf45i"]
 [ext_resource type="AudioStream" uid="uid://dh567dc7iotun" path="res://audio/sfx/breaths/out5.mp3" id="84_t87rw"]
 [ext_resource type="AudioStream" uid="uid://bk1dhbb2agtvs" path="res://audio/sfx/breaths/breathin.mp3" id="85_qgrgv"]
+[ext_resource type="Script" uid="uid://jc84pdtif0o5" path="res://scripts/endingsequence.gd" id="90_t87rw"]
+[ext_resource type="AudioStream" uid="uid://i8dm6n3f3u8u" path="res://audio/mmmuisc/main theme.mp3" id="91_qgrgv"]
+[ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="93_hnx5d"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -1001,6 +1005,9 @@ shadow_mesh = SubResource("ArrayMesh_ly5pu")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j8b8d"]
 size = Vector3(1.0908592, 0.241218, 2.049387)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_5i0pt"]
+radius = 1.5113932
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1f2rr"]
 albedo_color = Color(0.9382375, 0.91163665, 0.9150359, 1)
@@ -2504,8 +2511,6 @@ emission_enabled = true
 emission_energy_multiplier = 0.8
 emission_texture = SubResource("ViewportTexture_fl65m")
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_5i0pt"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_3ek7m"]
 size = Vector3(0.2, 0.001, 0.15)
 
@@ -2631,6 +2636,60 @@ albedo_texture = SubResource("GradientTexture2D_w4djq")
 [sub_resource type="PlaneMesh" id="PlaneMesh_rx28a"]
 size = Vector2(456.24, 126.58)
 
+[sub_resource type="Gradient" id="Gradient_hnx5d"]
+offsets = PackedFloat32Array(0, 0.14306785, 0.38053098, 0.7212389, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.9137255, 0.85490197, 0.6745098, 1, 1, 0.4509804, 0.07058824, 1, 0.34509805, 0, 0.050980393, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rx28a"]
+gradient = SubResource("Gradient_hnx5d")
+
+[sub_resource type="Curve" id="Curve_sj01q"]
+_data = [Vector2(0, 0.17189837), 0.0, 0.0, 0, 0, Vector2(0.14754097, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.81464875), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ipo6b"]
+curve = SubResource("Curve_sj01q")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5i0pt"]
+emission_shape = 1
+emission_sphere_radius = 4.38
+direction = Vector3(0, 1, 0)
+spread = 111.512
+initial_velocity_min = 80.0
+initial_velocity_max = 150.0
+gravity = Vector3(0, 2, 0)
+damping_min = 8.0
+damping_max = 14.000001
+scale_min = 5.0
+scale_max = 12.0
+scale_curve = SubResource("CurveTexture_ipo6b")
+color_ramp = SubResource("GradientTexture1D_rx28a")
+
+[sub_resource type="Gradient" id="Gradient_3sx64"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7c0se"]
+gradient = SubResource("Gradient_3sx64")
+width = 128
+height = 128
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v353v"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_7c0se")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_eklwx"]
+material = SubResource("StandardMaterial3D_v353v")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i0pt"]
 shader = ExtResource("8_owwh3")
 shader_parameter/res = Vector2(960, 540)
@@ -2704,6 +2763,10 @@ _data = {
 &"RESET": SubResource("Animation_7e0oe"),
 &"Screen Fading": SubResource("Animation_wanb0")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_sj01q"]
+font = ExtResource("93_hnx5d")
+font_size = 100
 
 [node name="Main" type="Node" unique_id=1741207738]
 
@@ -2919,6 +2982,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1884336, 0.22060901, -3.19
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/mattress/StaticBody3D" unique_id=967975595]
 shape = SubResource("BoxShape3D_j8b8d")
+
+[node name="interact sphere" type="Area3D" parent="3dWorld/room/mattress" unique_id=807423411]
+transform = Transform3D(0.55720925, 0.7933109, -0.24530824, 0.8055048, -0.58815324, -0.07237337, -0.2016934, -0.15726984, -0.9667399, -2.2498689, 0.5717727, -3.1320016)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="3dWorld/room/mattress/interact sphere" unique_id=839533324]
+transform = Transform3D(1, -2.6077032e-08, 1.4901161e-08, -2.6077032e-08, 1.0000001, 0, 0, -1.4901161e-08, 1.0000001, -0.30114174, -0.123523116, 0.21662164)
+shape = SubResource("SphereShape3D_5i0pt")
 
 [node name="pizza" type="MeshInstance3D" parent="3dWorld/room" unique_id=294819722]
 material_override = SubResource("StandardMaterial3D_1f2rr")
@@ -3323,6 +3393,35 @@ min_energy = 1.0
 max_energy = 3.0
 pulse_speed = 0.4
 
+[node name="OmniLight3D5" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=240782077]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -105.72272, -27.99614, 136.75362)
+visible = false
+light_color = Color(0.9999986, 0.9943399, 0.74050474, 1)
+light_energy = 3.0
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.25
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=1241279038]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -120.46265, -6.026108, 71.46396)
+visible = false
+light_color = Color(0.9999986, 0.9943399, 0.74050474, 1)
+light_energy = 3.0
+light_cull_mask = 4294950911
+omni_range = 70.0
+omni_attenuation = 0.25
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="3dWorld/outside/powerlines" unique_id=881143993]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -105.72272, -27.99614, 63.369587)
+visible = false
+light_color = Color(0.9999986, 0.9943399, 0.74050474, 1)
+light_energy = 1.121
+light_cull_mask = 4294950911
+shadow_enabled = true
+shadow_opacity = 0.95
+omni_range = 1000.0
+omni_attenuation = 0.5
+
 [node name="buildingslayer4" type="MeshInstance3D" parent="3dWorld/outside/powerlines" unique_id=1359542276]
 transform = Transform3D(-0.9731788, 0, 0.23004964, 0, 1, 0, -0.23004964, 0, -0.9731788, -4.3041, -8.586899, -2.9762497)
 mesh = SubResource("SphereMesh_1jyyk")
@@ -3352,6 +3451,18 @@ surface_material_override/0 = SubResource("StandardMaterial3D_8145v")
 transform = Transform3D(0.6621254, 0.65774614, -0.35911006, 0, 0.47920114, 0.87770516, 0.74939305, -0.5811508, 0.3172913, -85.60866, -64.26666, 55.59622)
 material_override = SubResource("StandardMaterial3D_wun55")
 mesh = SubResource("PlaneMesh_rx28a")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="3dWorld/outside/powerlines" unique_id=2032264344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.26807, 0, 111.09598)
+emitting = false
+amount = 250
+lifetime = 2.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.15
+visibility_aabb = AABB(-500, -500, -500, 1000, 1000, 1000)
+process_material = SubResource("ParticleProcessMaterial_5i0pt")
+draw_pass_1 = SubResource("QuadMesh_eklwx")
 
 [node name="soundsources" type="Node3D" parent="3dWorld" unique_id=523172299]
 
@@ -3428,6 +3539,14 @@ unit_size = 100.0
 max_db = 6.0
 autoplay = true
 bus = &"datacenter"
+
+[node name="datacenterexplosion" type="AudioStreamPlayer3D" parent="3dWorld/soundsources" unique_id=666752843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -394.99915, -381.39322, 550.8573)
+stream = ExtResource("57_kbuqa")
+attenuation_model = 2
+volume_db = 80.0
+unit_size = 100.0
+max_db = 6.0
 
 [node name="keys+mousesfx" type="Node3D" parent="3dWorld/soundsources" unique_id=1236688175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81671, 1.5831037)
@@ -3514,7 +3633,7 @@ loop = true
 [node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
 script = null
 
-[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="9" unique_id=2122000975 node_paths=PackedStringArray("challenges", "server")]
+[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="10" unique_id=2122000975 node_paths=PackedStringArray("challenges", "server")]
 challenges = [NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/tabchallange"), NodePath("challanges/overheatedserverchallange")]
 server = NodePath("../../../3dWorld/room/server")
 
@@ -3536,6 +3655,7 @@ start_temp = 75.0
 cooling_per_blow = 4.0
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
+min_line_time = 2.5
 
 [node name="Opening" type="CanvasLayer" parent="." unique_id=631941667]
 layer = 100
@@ -3573,7 +3693,76 @@ vertical_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Opening" unique_id=1294775596]
 libraries/ = SubResource("AnimationLibrary_peq8b")
 
-[node name="Music" type="Node" parent="." unique_id=2011424420]
+[node name="endingsequence" type="Node" parent="." unique_id=2011424420 node_paths=PackedStringArray("sequence_player", "alarm_1", "alarm_2", "alarm_3", "spark_1", "spark_2", "spark_3", "blast_light", "blast_visual", "camera", "player_body", "bed_shape", "bed_prompt", "dialogue", "thank_you_control")]
+script = ExtResource("90_t87rw")
+sequence_player = NodePath("../3dWorld/soundsources/datacenterexplosion")
+main_theme = ExtResource("91_qgrgv")
+theme_db = -10.0
+alarm_1 = NodePath("../3dWorld/outside/powerlines/OmniLight3D2")
+alarm_2 = NodePath("../3dWorld/outside/powerlines/OmniLight3D")
+alarm_2_hz = 1.0
+alarm_3 = NodePath("../3dWorld/outside/powerlines/OmniLight3D4")
+spark_1 = NodePath("../3dWorld/outside/powerlines/OmniLight3D3")
+spark_2 = NodePath("../3dWorld/outside/powerlines/OmniLight3D5")
+spark_3 = NodePath("../3dWorld/outside/powerlines/OmniLight3D6")
+blast_light = NodePath("../3dWorld/outside/powerlines/OmniLight3D7")
+blast_visual = NodePath("../3dWorld/outside/powerlines/GPUParticles3D")
+peak_energy = 300.0
+screen_flash = 0.48
+camera = NodePath("../3dWorld/Player/Camera3D")
+player_body = NodePath("../3dWorld/Player")
+bed_shape = NodePath("../3dWorld/room/mattress/interact sphere/CollisionShape3D")
+bed_prompt = NodePath("../PostProcessing/UI/Label")
+dialogue = NodePath("../dialogue")
+thank_you_control = NodePath("Control")
+
+[node name="Control" type="Control" parent="endingsequence" unique_id=504620834]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="endingsequence/Control" unique_id=1908845561]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -700.0
+offset_top = -267.0
+offset_right = 700.0
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_enila")
+theme_override_font_sizes/font_size = 36
+text = "(thank_u_for_playing!)"
+label_settings = SubResource("LabelSettings_sj01q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="endingsequence/Control" unique_id=234066471]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5002604
+anchor_top = 0.55046296
+anchor_right = 0.5002604
+anchor_bottom = 0.55046296
+offset_left = -401.5
+offset_top = -12.5
+offset_right = 401.5
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "made with love by Bea Corcutt, Isla Forrest, Daniel Voronkov & Sami Zhang"
+label_settings = SubResource("LabelSettings_c0fvs")
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]

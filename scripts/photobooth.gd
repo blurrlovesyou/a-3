@@ -10,6 +10,8 @@ const PINK := Color("6bc1e1ff")
 const PLUM := Color("2a3d62ff")
 const LIMIT := 10
 
+#simple cute photobooth thingy, the effects are in booth.gdshader 
+#it also can store images to the players drive!!!!
 @export var window_scene: PackedScene
 @export var shutter_sound: AudioStream
 @export var window_title := "Photo Booth"
