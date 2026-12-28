@@ -5,7 +5,7 @@ signal dialogue_line(text: String)
 signal bed_unlocked
 signal ending_finished
 
-#use $DatacenterEnding.start_sequence() later and turn off enable_f6.
+#use $endingsequence.start_sequence() later and turn off enable_f6.
 @export var enable_f6 := true
 @export var sequence_player: AudioStreamPlayer3D
 @export var ambience_bus: StringName = &"datacenter"
