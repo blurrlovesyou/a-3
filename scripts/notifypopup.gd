@@ -42,6 +42,7 @@ func start() -> void:
 	_fade_tween.tween_property(self, "modulate:a", 1.0, 0.2)
 
 	if sound:
+		_audio.volume_db = -3.0
 		_audio.stream = sound
 		_audio.play()
 

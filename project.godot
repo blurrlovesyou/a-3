@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="A3"
-run/main_scene="uid://bm8h2h4lummlo"
+run/main_scene="uid://cqei4jwsrjgkb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://texture/icon.svg"
 

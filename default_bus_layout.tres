@@ -1,12 +1,16 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://hrc8kx3nppuc"]
 
+[sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_g28q7"]
+resource_name = "Amplify"
+volume_db = -3.0
+
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
 resource_name = "LowPassFilter"
-cutoff_hz = 1000.0
+cutoff_hz = 1200.0
 
 [sub_resource type="AudioEffectAmplify" id="AudioEffectAmplify_j3pel"]
 resource_name = "Amplify"
-volume_db = -12.0
+volume_db = -10.0
 
 [sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_j3pel"]
 resource_name = "Distortion"
@@ -14,7 +18,12 @@ mode = 3
 drive = 1.0
 post_gain = 9.05
 
+[sub_resource type="AudioEffectHighPassFilter" id="AudioEffectHighPassFilter_j3pel"]
+resource_name = "HighPassFilter"
+
 [resource]
+bus/0/effect/0/effect = SubResource("AudioEffectAmplify_g28q7")
+bus/0/effect/0/enabled = true
 bus/1/name = &"outside"
 bus/1/solo = false
 bus/1/mute = false
@@ -35,7 +44,7 @@ bus/3/name = &"datacenter"
 bus/3/solo = false
 bus/3/mute = false
 bus/3/bypass_fx = false
-bus/3/volume_db = 0.0
+bus/3/volume_db = -0.030508041
 bus/3/send = &"outside"
 bus/4/name = &"homeserver"
 bus/4/solo = false
@@ -63,9 +72,17 @@ bus/7/mute = false
 bus/7/bypass_fx = false
 bus/7/volume_db = -4.374409
 bus/7/send = &"Master"
-bus/8/name = &"music"
+bus/8/name = &"musicroom"
 bus/8/solo = false
 bus/8/mute = false
 bus/8/bypass_fx = false
-bus/8/volume_db = 0.0
+bus/8/volume_db = -1.0237408
 bus/8/send = &"Master"
+bus/8/effect/0/effect = SubResource("AudioEffectHighPassFilter_j3pel")
+bus/8/effect/0/enabled = true
+bus/9/name = &"musichead"
+bus/9/solo = false
+bus/9/mute = false
+bus/9/bypass_fx = false
+bus/9/volume_db = -1.519247
+bus/9/send = &"Master"
