@@ -72,7 +72,10 @@
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
 [ext_resource type="AudioStream" uid="uid://8uktuwmuydxj" path="res://audio/sfx/shuttersfx.mp3" id="31_gbsdg"]
 [ext_resource type="Script" uid="uid://dg0oxd15or5cf" path="res://scripts/musicplayer.gd" id="34_gx01n"]
+[ext_resource type="AudioStream" uid="uid://dl3slblufow55" path="res://audio/sfx/gamesfx/msg.mp3" id="40_y7saa"]
 [ext_resource type="Script" uid="uid://ds0xf6ekiy46k" path="res://scripts/overheatedserverchallange.gd" id="53_2tekx"]
+[ext_resource type="AudioStream" uid="uid://jsjxikqbn08f" path="res://audio/sfx/gamesfx/captchasuccess.mp3" id="58_lnkqt"]
+[ext_resource type="AudioStream" uid="uid://dwcee0et0i80d" path="res://audio/sfx/gamesfx/captchafail.mp3" id="59_0mwha"]
 [ext_resource type="Texture2D" uid="uid://3t1eveo1gd5s" path="res://texture/ui bullshit/icons/warning.png" id="74_gbsdg"]
 [ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
 [ext_resource type="PackedScene" uid="uid://j8j1nmsqrjap" path="res://scenes/clippygame.tscn" id="99_clipgame"]
@@ -547,6 +550,7 @@ layout_mode = 0
 close_window = NodePath("../../../..")
 key_sounds = Array[AudioStream]([ExtResource("15_r3am5"), ExtResource("16_as3of"), ExtResource("17_qr5k7"), ExtResource("18_2tekx"), ExtResource("19_adhal"), ExtResource("20_m8iva"), ExtResource("21_g33wt"), ExtResource("22_ylgxn")])
 space_sound = ExtResource("23_r1726")
+message_sfx = ExtResource("40_y7saa")
 
 [node name="Title" parent="EVENTMANAGER/games/chatapp/Frame/TitleBar" parent_id_path=PackedInt32Array(1023930448, 1727394979) index="1" unique_id=1102106199]
 text = "Messages"
@@ -683,6 +687,8 @@ render_target_update_mode = 0
 [node name="main" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport" unique_id=1823262634]
 texture_filter = 1
 script = ExtResource("22_fgky1")
+pass_sfx = ExtResource("58_lnkqt")
+fail_sfx = ExtResource("59_0mwha")
 
 [node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=1522802871]
 offset_right = 544.0
@@ -1129,6 +1135,7 @@ layout_mode = 0
 
 [node name="clippygame" parent="EVENTMANAGER/games" unique_id=600649766 instance=ExtResource("99_clipgame")]
 layout_mode = 0
+msgsfx = ExtResource("40_y7saa")
 
 [node name="challanges" type="Control" parent="EVENTMANAGER" unique_id=1729721565]
 anchors_preset = 0

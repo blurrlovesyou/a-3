@@ -14,6 +14,11 @@ const OBSTACLE_SCENES : Array[PackedScene] = [
 
 # Optional: drag comp.tscn here. Not needed if a node named "comp" is already in the scene.
 @export var comp_scene : PackedScene
+@export var start_sfx: AudioStream
+@export var fail_sfx: AudioStream
+@export var win_sfx: AudioStream
+
+var _sfx := AudioStreamPlayer.new()
 
 # Game variables
 const ROBOT_START_POS := Vector2(78, 660)
@@ -67,7 +72,13 @@ func _ready() -> void:
 	build_floor()
 	build_fade_overlay()
 	setup_comp()
+	_sfx.volume_db = -14.0
+	add_child(_sfx)
 
+func play_sfx(sound: AudioStream) -> void:
+	if sound:
+		_sfx.stream = sound
+		_sfx.play()
 
 func start() -> void:
 	if _active:
@@ -140,6 +151,7 @@ func game_over() -> void:
 		return
 
 	game_running = false
+	play_sfx(fail_sfx)
 	robot.set_physics_process(false)
 	_restart_after_loss.call_deferred()
 
@@ -155,6 +167,7 @@ func win_game() -> void:
 
 	game_won = true
 	game_running = false
+	play_sfx(win_sfx)
 	robot.set_physics_process(false)
 
 	_fade_tween = create_tween()
@@ -215,6 +228,7 @@ func _process(delta: float) -> void:
 	if not game_running:
 		if Input.is_action_just_pressed("ui_accept") and not game_won:
 			game_running = true
+			play_sfx(start_sfx)
 			robot.set_physics_process(true)
 			start_label.hide()
 		return

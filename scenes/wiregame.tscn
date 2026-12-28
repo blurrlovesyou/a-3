@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://be8ycra506tm7" path="res://scripts/wiregame.gd" id="1_0gfgw"]
 [ext_resource type="Texture2D" uid="uid://b4h7iwxmi0ony" path="res://texture/tileset wire game-sheet.png" id="2_iogge"]
 [ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="2_q6iuh"]
+[ext_resource type="AudioStream" uid="uid://uax7nyhmxrb2" path="res://audio/sfx/gamesfx/wiresuccess.mp3" id="3_0wdfv"]
 [ext_resource type="Texture2D" uid="uid://cvyh7a0xllydd" path="res://texture/icon.svg" id="3_q6iuh"]
+[ext_resource type="AudioStream" uid="uid://si6niukxu2b" path="res://audio/sfx/gamesfx/wirefail.mp3" id="4_ijxea"]
 [ext_resource type="Texture2D" uid="uid://c4nas4e6pcrse" path="res://texture/ui bullshit/firewall.png" id="4_iogge"]
+[ext_resource type="AudioStream" uid="uid://ce77jghhpctpi" path="res://audio/sfx/gamesfx/wireconnect.mp3" id="5_yioin"]
+[ext_resource type="AudioStream" uid="uid://u0b3qsp820r2" path="res://audio/sfx/gamesfx/wirewall.mp3" id="6_i00s1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o4sqt"]
 texture = ExtResource("2_iogge")
@@ -76,6 +80,11 @@ offset_bottom = 336.0
 script = ExtResource("1_0gfgw")
 overlay_font = ExtResource("2_q6iuh")
 over_subtitle = "Click to start again... avoid the firewall!"
+win_sfx = ExtResource("3_0wdfv")
+killed_sfx = ExtResource("4_ijxea")
+wire_sfx = ExtResource("5_yioin")
+firewall_sfx = ExtResource("6_i00s1")
+firewall_max_db = -14.0
 
 [node name="background" type="ColorRect" parent="." unique_id=1097225719]
 layout_mode = 0

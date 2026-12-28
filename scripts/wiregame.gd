@@ -48,6 +48,20 @@ signal close_requested
 @export var heart_gap := 6.0
 @export var heart_margin := 12.0
 
+@export_group("Sound Effects")
+@export var win_sfx: AudioStream
+@export var killed_sfx: AudioStream
+@export var wire_sfx: AudioStream
+@export var firewall_sfx: AudioStream
+
+@export var firewall_audio_range := 250.0
+@export var firewall_min_db := -40.0
+@export var firewall_max_db := -3.0
+
+var _sfx := AudioStreamPlayer.new()
+var _firewall_audio := AudioStreamPlayer.new()
+
+
 var lives := 2
 var firewall_active := true
 var running := false
@@ -101,6 +115,10 @@ var _pan_tween: Tween
 
 
 func _ready() -> void:
+	add_child(_sfx)
+	_sfx.volume_db = -14.0
+	add_child(_firewall_audio)
+	_firewall_audio.stream = firewall_sfx
 	_scan()
 
 	if servers.is_empty():
@@ -132,6 +150,29 @@ func _ready() -> void:
 		start()
 
 
+func play_sfx(sound: AudioStream) -> void:
+	if sound:
+		_sfx.stream = sound
+		_sfx.play()
+
+
+func _update_firewall_audio() -> void:
+	if not firewall_sfx:
+		return
+
+	if not firewall_active or _state == State.DONE:
+		_firewall_audio.stop()
+		return
+
+	var distance := _camera_x() - (firewall.position.x + firewall_width)
+	var proximity := 1.0 - clampf(distance / maxf(firewall_audio_range, 1.0), 0.0, 1.0)
+
+	_firewall_audio.volume_db = lerpf(firewall_min_db, firewall_max_db, proximity)
+
+	if not _firewall_audio.playing:
+		_firewall_audio.play()
+		
+		
 # ---------- starting and resetting ----------
 
 func start() -> void:
@@ -143,6 +184,7 @@ func start() -> void:
 
 func stop() -> void:
 	running = false
+	_firewall_audio.stop()
 
 
 func _reset() -> void:
@@ -298,6 +340,7 @@ func _fade_in(overlay: ColorRect) -> void:
 
 
 func _show_win() -> void:
+	play_sfx(win_sfx)
 	_fade_in(_win_overlay)
 
 
@@ -546,6 +589,7 @@ func _end_drag(mouse_pos: Vector2) -> void:
 		_cancel_drag()
 		return
 
+	play_sfx(wire_sfx)
 	_launch(selected)
 
 
@@ -630,6 +674,7 @@ func _process(delta: float) -> void:
 		_drag_line.set_point_position(1, _mouse_pos - world.position)
 
 	_update_camera()
+	_update_firewall_audio()
 
 
 # the view usually shows on the current segment, but once the firewall catches up,it pushes the view along with it, so the player can't linger and so I don't need to make anything behind the firewall #lazy
@@ -715,6 +760,8 @@ func _on_firewall_caught() -> void:
 	if not firewall_active:
 		return
 
+	_firewall_audio.stop()
+	play_sfx(killed_sfx)
 	firewall_caught.emit()
 
 	lives -= 1
