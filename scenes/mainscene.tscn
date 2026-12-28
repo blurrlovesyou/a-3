@@ -2472,17 +2472,16 @@ metallic_specular = 0.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_wanb0"]
 size = Vector3(0.058452997, 0.063494, 0.03)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kbqw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfe7r"]
 albedo_texture = ExtResource("33_xwuoi")
 metallic_specular = 0.48
 roughness = 0.0
 emission_enabled = true
-emission_energy_multiplier = 0.0
 emission_texture = ExtResource("34_y4vpp")
 uv1_scale = Vector3(3.02, 1.98, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ipo6b"]
-material = SubResource("StandardMaterial3D_5kbqw")
+material = SubResource("StandardMaterial3D_bfe7r")
 size = Vector3(0.67852783, 0.5419922, 0.110839844)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5i0pt"]
@@ -2643,14 +2642,6 @@ shader_parameter/dither_strength = 0.5
 [sub_resource type="LabelSettings" id="LabelSettings_c0fvs"]
 font = ExtResource("40_dkmmk")
 font_size = 20
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfe7r"]
-albedo_texture = ExtResource("33_xwuoi")
-metallic_specular = 0.48
-roughness = 0.0
-emission_enabled = true
-emission_texture = ExtResource("34_y4vpp")
-uv1_scale = Vector3(3.02, 1.98, 1)
 
 [sub_resource type="Animation" id="Animation_7e0oe"]
 length = 0.001
