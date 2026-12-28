@@ -42,7 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://bppdbi2t8gum3" path="res://texture/physicaltexture/serverlights9.png" id="23_i3302"]
 [ext_resource type="Script" uid="uid://c1lmpivd2r2rb" path="res://scenes/headphones.gd" id="27_xsu8o"]
 [ext_resource type="AudioStream" uid="uid://bb3w3ckteco5t" path="res://audio/sfx/footsteps/step6.mp3" id="28_42hm2"]
-[ext_resource type="AudioStream" uid="uid://cty6xe8a7m4cb" path="res://audio/mmmuisc/headphonestheme.mp3" id="28_tf45i"]
+[ext_resource type="AudioStream" uid="uid://cq8t00xbp7vhf" path="res://audio/mmmuisc/headphonestheme.mp3" id="28_tf45i"]
 [ext_resource type="AudioStream" uid="uid://celjtr0mwptq4" path="res://audio/sfx/footsteps/step1.mp3" id="29_xsu8o"]
 [ext_resource type="AudioStream" uid="uid://cxa8l510tgyk" path="res://audio/sfx/footsteps/step2.mp3" id="30_s200y"]
 [ext_resource type="Shader" uid="uid://dfaqtskjwis3t" path="res://scripts/datacenter.gdshader" id="31_1jyyk"]
@@ -3490,6 +3490,12 @@ horizontal_alignment = 1
 script = ExtResource("73_c0fvs")
 speed = 2.0
 metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="PostProcessing" unique_id=531067947]
+offset_right = 2029.0
+offset_bottom = 1144.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.015686275)
 
 [node name="ComputerScreen" type="SubViewport" parent="." unique_id=245459330]
 size = Vector2i(1024, 768)

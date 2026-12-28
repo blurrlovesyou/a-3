@@ -62,6 +62,7 @@
 [ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="28_a65cc"]
 [ext_resource type="Texture2D" uid="uid://c6ia43mf1evsp" path="res://texture/ui bullshit/miss_nature_nowindow_273x219.png" id="28_adn8a"]
 [ext_resource type="Texture2D" uid="uid://b7rv5tkku02or" path="res://texture/ui bullshit/Captcha/button.png" id="28_nexts"]
+[ext_resource type="Texture2D" uid="uid://doiuml7njbtvk" path="res://texture/1ff1c2ab50446797e7322367f7b9a299.jpg" id="29_biaul"]
 [ext_resource type="Texture2D" uid="uid://bb65cj74kgjpq" path="res://texture/ui bullshit/relax_nowindow_314x160.png" id="29_gncj2"]
 [ext_resource type="Script" uid="uid://dwn0msvc80tqk" path="res://captcha/stage_2.gd" id="29_va2jt"]
 [ext_resource type="Script" uid="uid://b03i3bgdwufo7" path="res://scripts/photobooth.gd" id="29_xoucf"]
@@ -411,7 +412,7 @@ layout_mode = 1
 layout_mode = 1
 font = ExtResource("7_eyx7u")
 font_size = 13
-cat_images = Array[Texture2D]([ExtResource("16_vf5df"), ExtResource("17_sdae8"), ExtResource("18_3jyrm"), ExtResource("19_kby8s"), ExtResource("20_f5okj"), ExtResource("21_548m1"), ExtResource("22_si38u"), ExtResource("23_xoucf"), ExtResource("24_uv7h7")])
+cat_images = Array[Texture2D]([ExtResource("16_vf5df"), ExtResource("17_sdae8"), ExtResource("18_3jyrm"), ExtResource("19_kby8s"), ExtResource("20_f5okj"), ExtResource("21_548m1"), ExtResource("22_si38u"), ExtResource("23_xoucf"), ExtResource("24_uv7h7"), ExtResource("29_biaul")])
 
 [node name="readmewindow" parent="." unique_id=34517318 instance=ExtResource("99_readwin")]
 layout_mode = 1

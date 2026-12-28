@@ -3417,6 +3417,12 @@ script = ExtResource("64_1l5n5")
 speed = 2.0
 metadata/_edit_use_anchors_ = true
 
+[node name="ColorRect2" type="ColorRect" parent="PostProcessing" unique_id=490612803]
+offset_right = 2029.0
+offset_bottom = 1144.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.015686275)
+
 [node name="ComputerScreen" type="SubViewport" parent="." unique_id=607180247]
 size = Vector2i(1024, 768)
 render_target_update_mode = 4
