@@ -2,13 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bty480uub7irb" path="res://scenes/dino_game_playable.gd" id="1_oajs2"]
 [ext_resource type="PackedScene" uid="uid://blbl4ay4q7w2v" path="res://texture/dinoplaceholder/bgrnd/DinoGame.tscn" id="1_vi4g0"]
+[ext_resource type="AudioStream" uid="uid://befcjk66f4b5f" path="res://audio/sfx/gamesfx/dinostart.mp3" id="2_0y0xl"]
 [ext_resource type="PackedScene" uid="uid://d14ugwnrymdyw" path="res://texture/dinoplaceholder/bgrnd/floor.tscn" id="2_oajs2"]
+[ext_resource type="AudioStream" uid="uid://bioo2kag3rb1h" path="res://audio/sfx/gamesfx/dinofail.mp3" id="3_atpjb"]
 [ext_resource type="PackedScene" uid="uid://deeipkcicnigq" path="res://texture/dinoplaceholder/robot guy/DinoGame.tscn" id="3_ioabc"]
+[ext_resource type="AudioStream" uid="uid://b0yn52gbxepyl" path="res://audio/sfx/gamesfx/dinowin.mp3" id="4_d3vti"]
 [ext_resource type="PackedScene" uid="uid://btx86go07bp6t" path="res://scenes/Dino_Start.tscn" id="5_ioabc"]
 [ext_resource type="PackedScene" uid="uid://dacslkgj0mgqf" path="res://texture/dinoplaceholder/obstcls/comp.tscn" id="6_nit0p"]
+[ext_resource type="AudioStream" uid="uid://bjqewvsrnadse" path="res://audio/sfx/gamesfx/dinojump.mp3" id="7_udygo"]
+[ext_resource type="AudioStream" uid="uid://khkbviqn6afe" path="res://audio/sfx/gamesfx/dinoduck.mp3" id="8_2sfkp"]
 
 [node name="main" type="Node" unique_id=1155398285]
 script = ExtResource("1_oajs2")
+start_sfx = ExtResource("2_0y0xl")
+fail_sfx = ExtResource("3_atpjb")
+win_sfx = ExtResource("4_d3vti")
 
 [node name="Bgrnd" parent="." unique_id=368700755 instance=ExtResource("1_vi4g0")]
 scale = Vector2(1.12, 1.12)
@@ -17,6 +25,8 @@ transform = Transform2D(1.12, 0, 0, 1.12, 0, 0)
 [node name="robot" parent="." unique_id=75784686 instance=ExtResource("3_ioabc")]
 position = Vector2(78, 660)
 scale = Vector2(5, 5)
+jump_sfx = ExtResource("7_udygo")
+duck_sfx = ExtResource("8_2sfkp")
 
 [node name="floor_node" parent="." unique_id=1591494414 instance=ExtResource("2_oajs2")]
 position = Vector2(-16, -208)

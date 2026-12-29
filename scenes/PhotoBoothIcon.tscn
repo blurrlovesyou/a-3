@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/desktopicon.tscn" id="1_icon"]
+
+[node name="photobooth" instance=ExtResource("1_icon")]
+offset_right = 102.0
+offset_bottom = 98.0
+icon_id = "photobooth"
+label_text = "Photo Booth"
+start_hidden = false

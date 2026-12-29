@@ -6,7 +6,7 @@ signal notification_cue          # fires when the notification sound plays (hook
 
 @export var char_delay: float = 0.08
 @export var notification_sound: AudioStream     # use the same sound as the chat notification
-@export var yawn_volume_db := -8.0             # lower = quieter (0 = full volume, -20 = very quiet)
+@export var yawn_volume_db := -16.0             # lower = quieter (0 = full volume, -20 = very quiet)
 @export var yawn_sound: AudioStream             # plays at the first blink
 
 @export_group("Camera Timing")
@@ -102,7 +102,7 @@ func _run_monologue() -> void:
 
 	# 4. notification: sound, then pan to the computer and zoom in
 	if notification_sound != null:
-		_audio.volume_db = 0.0
+		_audio.volume_db = -12.0
 		_audio.stream = notification_sound
 		_audio.play()
 	notification_cue.emit()

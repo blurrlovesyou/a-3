@@ -14,13 +14,17 @@
 [ext_resource type="Script" uid="uid://caoyvbpwmd762" path="res://scripts/webcamevent.gd" id="8_2owd1"]
 [ext_resource type="Texture2D" uid="uid://qs3ykv8rd2e7" path="res://texture/ui bullshit/icons/readme-icon.png" id="9_g33wt"]
 [ext_resource type="Script" uid="uid://co8c3abhqd72x" path="res://scenes/eventmanager.gd" id="9_o77it"]
+[ext_resource type="AudioStream" uid="uid://rbufsl6gagyo" path="res://audio/sfx/penaltysfx.mp3" id="9_qr5k7"]
 [ext_resource type="Texture2D" uid="uid://ujcgmwygrym0" path="res://texture/ui bullshit/windows frame.png" id="9_vfc0v"]
+[ext_resource type="PackedScene" path="res://scenes/PhotoBoothIcon.tscn" id="9_xoucf"]
+[ext_resource type="AudioStream" uid="uid://bvs6brpvqf68n" path="res://audio/sfx/failsfx.mp3" id="10_2tekx"]
 [ext_resource type="Script" uid="uid://bd5kkx7g6kugx" path="res://scenes/logingame.gd" id="10_52wp1"]
 [ext_resource type="Script" uid="uid://c6wbx6kmqasfy" path="res://scripts/closebutton.gd" id="10_sh43c"]
+[ext_resource type="Texture2D" uid="uid://bm8l1rsg2inb2" path="res://texture/ui bullshit/icons/camera.png" id="10_uv7h7"]
 [ext_resource type="PackedScene" uid="uid://dg1468gi0whfa" path="res://scenes/failscreen.tscn" id="11_7nuev"]
+[ext_resource type="Texture2D" uid="uid://cvki2xc3tlnf5" path="res://texture/ui bullshit/icons/music player.png" id="11_ev4b5"]
 [ext_resource type="Texture2D" uid="uid://dtgg25wyejf3b" path="res://texture/ui bullshit/wallpaper option 1 blurr.png" id="11_iba6k"]
 [ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="12_8g008"]
-[ext_resource type="Script" uid="uid://vk2ao47pgxww" path="res://scenes/templateminigame.gd" id="12_52wp1"]
 [ext_resource type="PackedScene" uid="uid://bgcyevuq7fvmn" path="res://scenes/wiregame.tscn" id="12_o77it"]
 [ext_resource type="Texture2D" uid="uid://cpr1kj2m2l1jt" path="res://texture/ui bullshit/button normal.png" id="13_iba6k"]
 [ext_resource type="PackedScene" uid="uid://dkieck23b477m" path="res://scenes/chatapp.tscn" id="13_scxgi"]
@@ -59,15 +63,24 @@
 [ext_resource type="FontFile" uid="uid://cw6a2id0sy3yk" path="res://texture/ui bullshit/fonts/PixeloidMono.otf" id="28_a65cc"]
 [ext_resource type="Texture2D" uid="uid://c6ia43mf1evsp" path="res://texture/ui bullshit/miss_nature_nowindow_273x219.png" id="28_adn8a"]
 [ext_resource type="Texture2D" uid="uid://b7rv5tkku02or" path="res://texture/ui bullshit/Captcha/button.png" id="28_nexts"]
+[ext_resource type="Texture2D" uid="uid://doiuml7njbtvk" path="res://texture/1ff1c2ab50446797e7322367f7b9a299.jpg" id="29_biaul"]
 [ext_resource type="Texture2D" uid="uid://bb65cj74kgjpq" path="res://texture/ui bullshit/relax_nowindow_314x160.png" id="29_gncj2"]
 [ext_resource type="Script" uid="uid://dwn0msvc80tqk" path="res://captcha/stage_2.gd" id="29_va2jt"]
+[ext_resource type="Script" uid="uid://b03i3bgdwufo7" path="res://scripts/photobooth.gd" id="29_xoucf"]
 [ext_resource type="Texture2D" uid="uid://fswpj80twhs1" path="res://texture/ui bullshit/skinnaxaprone_nowindow_480x248.png" id="30_6phwm"]
 [ext_resource type="Texture2D" uid="uid://b8cijs2qh24lp" path="res://texture/ui bullshit/Captcha/new_2track.png" id="30_cmnde"]
 [ext_resource type="Texture2D" uid="uid://cfex2fnwcrp0f" path="res://texture/ui bullshit/Captcha/2track.png" id="31_404jr"]
+[ext_resource type="AudioStream" uid="uid://8uktuwmuydxj" path="res://audio/sfx/shuttersfx.mp3" id="31_gbsdg"]
+[ext_resource type="Script" uid="uid://dg0oxd15or5cf" path="res://scripts/musicplayer.gd" id="34_gx01n"]
+[ext_resource type="AudioStream" uid="uid://dl3slblufow55" path="res://audio/sfx/gamesfx/msg.mp3" id="40_y7saa"]
+[ext_resource type="Script" uid="uid://ds0xf6ekiy46k" path="res://scripts/overheatedserverchallange.gd" id="53_2tekx"]
+[ext_resource type="AudioStream" uid="uid://jsjxikqbn08f" path="res://audio/sfx/gamesfx/captchasuccess.mp3" id="58_lnkqt"]
+[ext_resource type="AudioStream" uid="uid://dwcee0et0i80d" path="res://audio/sfx/gamesfx/captchafail.mp3" id="59_0mwha"]
+[ext_resource type="Texture2D" uid="uid://3t1eveo1gd5s" path="res://texture/ui bullshit/icons/warning.png" id="74_gbsdg"]
 [ext_resource type="PackedScene" path="res://scenes/browserwindow.tscn" id="99_browwin"]
+[ext_resource type="PackedScene" uid="uid://j8j1nmsqrjap" path="res://scenes/clippygame.tscn" id="99_clipgame"]
 [ext_resource type="PackedScene" uid="uid://dm7mdsauq8ym2" path="res://scenes/connectwindow.tscn" id="99_connwin"]
 [ext_resource type="PackedScene" path="res://scenes/readmewindow.tscn" id="99_readwin"]
-[ext_resource type="PackedScene" path="res://scenes/clippygame.tscn" id="99_clipgame"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_52wp1"]
 font = ExtResource("7_eyx7u")
@@ -75,10 +88,6 @@ font_size = 35
 
 [sub_resource type="LabelSettings" id="LabelSettings_8g008"]
 font = ExtResource("12_8g008")
-
-[sub_resource type="LabelSettings" id="LabelSettings_sh43c"]
-font_size = 18
-font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bbwhg"]
 size = Vector2(445, 39)
@@ -253,6 +262,40 @@ _data = {
 
 [sub_resource type="LabelSettings" id="LabelSettings_2owd1"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_5i0pt"]
+font_size = 245
+font_color = Color(1, 0.31229547, 0.24802625, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f5okj"]
+font_color = Color(1, 0.3182488, 0.25352076, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_548m1"]
+paragraph_spacing = -5.65
+font = ExtResource("12_8g008")
+font_color = Color(0.52915436, 0.5291545, 0.52915436, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_si38u"]
+paragraph_spacing = -5.65
+font = ExtResource("12_8g008")
+font_size = 10
+font_color = Color(0.49747366, 0.49747366, 0.49747366, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xoucf"]
+paragraph_spacing = 2.54
+font = ExtResource("12_8g008")
+font_color = Color(0.80686986, 0.8068699, 0.80686986, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gbsdg"]
+paragraph_spacing = 2.54
+font = ExtResource("7_eyx7u")
+font_color = Color(1, 0.41000003, 0.41000003, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uv7h7"]
+paragraph_spacing = 2.54
+font = ExtResource("7_eyx7u")
+font_size = 18
+font_color = Color(1, 0.3959417, 0.34417573, 1)
+
 [node name="Desktop" type="Control" unique_id=1109593309]
 custom_minimum_size = Vector2(1024, 768)
 custom_maximum_size = Vector2(1024, 768)
@@ -292,6 +335,28 @@ font_size = 11
 [node name="readme" parent="desktopicons" index="3" unique_id=1439490383]
 picture = ExtResource("9_g33wt")
 icon_size = 55.0
+
+[node name="photobooth" parent="desktopicons" unique_id=1199805444 instance=ExtResource("9_xoucf")]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 205.0
+offset_right = 111.0
+offset_bottom = 305.0
+picture = ExtResource("10_uv7h7")
+accent = Color(0.9321516, 0.3952266, 0.45767945, 1)
+font = ExtResource("7_eyx7u")
+
+[node name="musicplayer" parent="desktopicons" unique_id=751204186 instance=ExtResource("9_xoucf")]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 293.0
+offset_right = 111.0
+offset_bottom = 393.0
+icon_id = "music"
+label_text = "Music Player"
+picture = ExtResource("11_ev4b5")
+accent = Color(0.027026283, 0.66851074, 0.7774722, 1)
+font = ExtResource("7_eyx7u")
 
 [node name="Taskbar" type="TextureRect" parent="." unique_id=1997732906]
 texture_filter = 1
@@ -354,6 +419,8 @@ offset_bottom = 572.0
 [node name="failscreen" parent="." unique_id=1916933331 instance=ExtResource("11_7nuev")]
 visible = false
 layout_mode = 1
+penalty_sound = ExtResource("9_qr5k7")
+fail_sound = ExtResource("10_2tekx")
 
 [node name="connectwindow" parent="." unique_id=1528468951 instance=ExtResource("99_connwin")]
 layout_mode = 1
@@ -362,21 +429,44 @@ layout_mode = 1
 layout_mode = 1
 font = ExtResource("7_eyx7u")
 font_size = 13
-cat_images = Array[Texture2D]([ExtResource("16_vf5df"), ExtResource("17_sdae8"), ExtResource("18_3jyrm"), ExtResource("19_kby8s"), ExtResource("20_f5okj"), ExtResource("21_548m1"), ExtResource("22_si38u"), ExtResource("23_xoucf"), ExtResource("24_uv7h7")])
+cat_images = Array[Texture2D]([ExtResource("16_vf5df"), ExtResource("17_sdae8"), ExtResource("18_3jyrm"), ExtResource("19_kby8s"), ExtResource("20_f5okj"), ExtResource("21_548m1"), ExtResource("22_si38u"), ExtResource("23_xoucf"), ExtResource("24_uv7h7"), ExtResource("29_biaul")])
 
 [node name="readmewindow" parent="." unique_id=34517318 instance=ExtResource("99_readwin")]
 layout_mode = 1
 font_size = 16
+
+[node name="photoboothwindow" type="Control" parent="." unique_id=219244287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("29_xoucf")
+shutter_sound = ExtResource("31_gbsdg")
+
+[node name="musicplayer" type="Control" parent="." unique_id=1340597974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("34_gx01n")
+window_position = Vector2(580, 480)
 
 [node name="EVENTMANAGER" type="Control" parent="." unique_id=2122000975 node_paths=PackedStringArray("minigames", "challenges", "fail_screen")]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_o77it")
-minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/templateminigameholder/Frame/Margin/Content/templateminigame"), NodePath("games/dinogame"), NodePath("games/templateminigameholder2/Frame/Margin/Content/templateminigame2"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), NodePath("games/templateminigameholder3/Frame/Margin/Content/templateminigame3"), NodePath("games/captcha"), NodePath("games/clippygame")]
+minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/dinogame"), NodePath("games/captcha"), NodePath("games/clippygame"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame")]
 minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
 explorer_takes_over_after = 2
-challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT")]
+challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/overheatedserverchallange")]
 challenge_free_minigames = 3
 min_challenge_interval = 15.0
 max_challenge_interval = 30.0
@@ -460,142 +550,10 @@ layout_mode = 0
 close_window = NodePath("../../../..")
 key_sounds = Array[AudioStream]([ExtResource("15_r3am5"), ExtResource("16_as3of"), ExtResource("17_qr5k7"), ExtResource("18_2tekx"), ExtResource("19_adhal"), ExtResource("20_m8iva"), ExtResource("21_g33wt"), ExtResource("22_ylgxn")])
 space_sound = ExtResource("23_r1726")
+message_sfx = ExtResource("40_y7saa")
 
 [node name="Title" parent="EVENTMANAGER/games/chatapp/Frame/TitleBar" parent_id_path=PackedInt32Array(1023930448, 1727394979) index="1" unique_id=1102106199]
 text = "Messages"
-
-[node name="templateminigameholder" type="Control" parent="EVENTMANAGER/games" unique_id=1449149941]
-visible = false
-anchors_preset = 0
-offset_left = 140.0
-offset_right = 877.0
-offset_bottom = 614.0
-theme = ExtResource("5_eyx7u")
-
-[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/games/templateminigameholder" unique_id=15562598]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.52
-offset_top = 139.79
-offset_right = 7.9801025
-offset_bottom = -42.130127
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("9_vfc0v")
-draw_center = false
-region_rect = Rect2(0, 0, 544, 464)
-patch_margin_left = 17
-patch_margin_top = 47
-patch_margin_right = 16
-patch_margin_bottom = 41
-
-[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/games/templateminigameholder/Frame" unique_id=890290470]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 17
-theme_override_constants/margin_top = 47
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 41
-
-[node name="Content" type="Control" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin" unique_id=29662430]
-unique_name_in_owner = true
-layout_mode = 2
-
-[node name="templateminigame" type="Control" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content" unique_id=952889310 node_paths=PackedStringArray("win_button", "lose_button", "restart_button", "status_label")]
-anchors_preset = 0
-offset_right = 676.0
-offset_bottom = 344.0
-script = ExtResource("12_52wp1")
-win_button = NodePath("Button")
-lose_button = NodePath("Button2")
-restart_button = NodePath("Button3")
-status_label = NodePath("label")
-
-[node name="background" type="ColorRect" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content/templateminigame" unique_id=200168146]
-layout_mode = 0
-offset_right = 676.0
-offset_bottom = 344.0
-
-[node name="Button" type="Button" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content/templateminigame" unique_id=503528325]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 168.21
-offset_right = 263.48
-offset_bottom = 196.21
-text = "Press this button to win"
-
-[node name="Button2" type="Button" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content/templateminigame" unique_id=10812383]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 217.21
-offset_right = 270.47998
-offset_bottom = 245.21
-text = "Press this button to lose
-"
-
-[node name="Button3" type="Button" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content/templateminigame" unique_id=1608910174]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 270.21002
-offset_right = 298.47998
-offset_bottom = 298.21002
-text = "Press this button to restart
-"
-
-[node name="label" type="Label" parent="EVENTMANAGER/games/templateminigameholder/Frame/Margin/Content/templateminigame" unique_id=1867184803]
-layout_mode = 0
-offset_left = 27.48
-offset_top = 20.210007
-offset_right = 372.48
-offset_bottom = 63.210007
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "this is a little template minigame, 
-make sure to delete this later lol"
-label_settings = SubResource("LabelSettings_sh43c")
-vertical_alignment = 1
-
-[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/games/templateminigameholder/Frame" unique_id=1727394979]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 5.0
-offset_right = -14.0
-offset_bottom = 29.0
-grow_horizontal = 2
-offset_transform_enabled = true
-theme_override_constants/separation = 4
-
-[node name="Icon" type="TextureRect" parent="EVENTMANAGER/games/templateminigameholder/Frame/TitleBar" unique_id=901034691]
-custom_minimum_size = Vector2(22, 22)
-layout_mode = 2
-size_flags_vertical = 4
-stretch_mode = 5
-
-[node name="Title" type="Label" parent="EVENTMANAGER/games/templateminigameholder/Frame/TitleBar" unique_id=769727306]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "Template Minigame
-"
-vertical_alignment = 1
-
-[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/games/templateminigameholder/Frame/TitleBar" unique_id=229075913]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 4
-texture_normal = ExtResource("13_iba6k")
-texture_pressed = ExtResource("14_8g008")
-texture_hover = ExtResource("15_su83n")
 
 [node name="dinogame" type="Control" parent="EVENTMANAGER/games" unique_id=1345420236]
 visible = false
@@ -696,136 +654,6 @@ texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
 
-[node name="templateminigameholder2" type="Control" parent="EVENTMANAGER/games" unique_id=520556461]
-visible = false
-anchors_preset = 0
-offset_left = 96.0
-offset_right = 833.0
-offset_bottom = 614.0
-theme = ExtResource("5_eyx7u")
-
-[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/games/templateminigameholder2" unique_id=2003495108]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.52
-offset_top = 139.79
-offset_right = 7.9801025
-offset_bottom = -42.130127
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("9_vfc0v")
-draw_center = false
-region_rect = Rect2(0, 0, 544, 464)
-patch_margin_left = 17
-patch_margin_top = 47
-patch_margin_right = 16
-patch_margin_bottom = 41
-
-[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/games/templateminigameholder2/Frame" unique_id=1087198631]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 17
-theme_override_constants/margin_top = 47
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 41
-
-[node name="Content" type="Control" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin" unique_id=434975627]
-layout_mode = 2
-
-[node name="templateminigame2" type="Control" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content" unique_id=243058781 node_paths=PackedStringArray("win_button", "lose_button", "restart_button", "status_label")]
-anchors_preset = 0
-offset_right = 676.0
-offset_bottom = 344.0
-script = ExtResource("12_52wp1")
-win_button = NodePath("Button")
-lose_button = NodePath("Button2")
-restart_button = NodePath("Button3")
-status_label = NodePath("label")
-
-[node name="background" type="ColorRect" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content/templateminigame2" unique_id=2079487049]
-layout_mode = 0
-offset_right = 676.0
-offset_bottom = 344.0
-
-[node name="Button" type="Button" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content/templateminigame2" unique_id=1578026929]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 168.21
-offset_right = 263.48
-offset_bottom = 196.21
-text = "Press this button to win"
-
-[node name="Button2" type="Button" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content/templateminigame2" unique_id=776329805]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 217.21
-offset_right = 270.47998
-offset_bottom = 245.21
-text = "Press this button to lose
-"
-
-[node name="Button3" type="Button" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content/templateminigame2" unique_id=761289280]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 270.21002
-offset_right = 298.47998
-offset_bottom = 298.21002
-text = "Press this button to restart
-"
-
-[node name="label" type="Label" parent="EVENTMANAGER/games/templateminigameholder2/Frame/Margin/Content/templateminigame2" unique_id=464654468]
-layout_mode = 0
-offset_left = 27.48
-offset_top = 20.210007
-offset_right = 372.48
-offset_bottom = 63.210007
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "this is a little template minigame, 
-make sure to delete this later lol"
-label_settings = SubResource("LabelSettings_sh43c")
-vertical_alignment = 1
-
-[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/games/templateminigameholder2/Frame" unique_id=1888479835]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 5.0
-offset_right = -14.0
-offset_bottom = 29.0
-grow_horizontal = 2
-offset_transform_enabled = true
-theme_override_constants/separation = 4
-
-[node name="Icon" type="TextureRect" parent="EVENTMANAGER/games/templateminigameholder2/Frame/TitleBar" unique_id=1966209309]
-custom_minimum_size = Vector2(22, 22)
-layout_mode = 2
-size_flags_vertical = 4
-stretch_mode = 5
-
-[node name="Title" type="Label" parent="EVENTMANAGER/games/templateminigameholder2/Frame/TitleBar" unique_id=371163655]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "Template Minigame
-"
-vertical_alignment = 1
-
-[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/games/templateminigameholder2/Frame/TitleBar" unique_id=539171452]
-layout_mode = 2
-size_flags_vertical = 4
-texture_normal = ExtResource("13_iba6k")
-texture_pressed = ExtResource("14_8g008")
-texture_hover = ExtResource("15_su83n")
-
 [node name="captcha" type="Control" parent="EVENTMANAGER/games" unique_id=1363147526]
 visible = false
 layout_mode = 1
@@ -859,6 +687,8 @@ render_target_update_mode = 0
 [node name="main" type="Node2D" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport" unique_id=1823262634]
 texture_filter = 1
 script = ExtResource("22_fgky1")
+pass_sfx = ExtResource("58_lnkqt")
+fail_sfx = ExtResource("59_0mwha")
 
 [node name="WindowFrame" type="TextureRect" parent="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" unique_id=1522802871]
 offset_right = 544.0
@@ -1286,136 +1116,6 @@ theme_override_fonts/font = ExtResource("28_a65cc")
 theme_override_font_sizes/font_size = 29
 text = "VERIFICATION FAILED!"
 
-[node name="templateminigameholder3" type="Control" parent="EVENTMANAGER/games" unique_id=1641433173]
-visible = false
-anchors_preset = 0
-offset_left = 140.0
-offset_right = 877.0
-offset_bottom = 614.0
-theme = ExtResource("5_eyx7u")
-
-[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/games/templateminigameholder3" unique_id=2019128319]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 35.52
-offset_top = 139.79
-offset_right = 7.9801025
-offset_bottom = -42.130127
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("9_vfc0v")
-draw_center = false
-region_rect = Rect2(0, 0, 544, 464)
-patch_margin_left = 17
-patch_margin_top = 47
-patch_margin_right = 16
-patch_margin_bottom = 41
-
-[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/games/templateminigameholder3/Frame" unique_id=1643122996]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 17
-theme_override_constants/margin_top = 47
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 41
-
-[node name="Content" type="Control" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin" unique_id=21292022]
-layout_mode = 2
-
-[node name="templateminigame3" type="Control" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content" unique_id=1862635239 node_paths=PackedStringArray("win_button", "lose_button", "restart_button", "status_label")]
-anchors_preset = 0
-offset_right = 676.0
-offset_bottom = 344.0
-script = ExtResource("12_52wp1")
-win_button = NodePath("Button")
-lose_button = NodePath("Button2")
-restart_button = NodePath("Button3")
-status_label = NodePath("label")
-
-[node name="background" type="ColorRect" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=1005422867]
-layout_mode = 0
-offset_right = 676.0
-offset_bottom = 344.0
-
-[node name="Button" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=405910078]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 168.21
-offset_right = 263.48
-offset_bottom = 196.21
-text = "Press this button to win"
-
-[node name="Button2" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=131987220]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 217.21
-offset_right = 270.47998
-offset_bottom = 245.21
-text = "Press this button to lose
-"
-
-[node name="Button3" type="Button" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=166951894]
-layout_mode = 0
-offset_left = 47.479996
-offset_top = 270.21002
-offset_right = 298.47998
-offset_bottom = 298.21002
-text = "Press this button to restart
-"
-
-[node name="label" type="Label" parent="EVENTMANAGER/games/templateminigameholder3/Frame/Margin/Content/templateminigame3" unique_id=1207178533]
-layout_mode = 0
-offset_left = 27.48
-offset_top = 20.210007
-offset_right = 372.48
-offset_bottom = 63.210007
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "this is a little template minigame, 
-make sure to delete this later lol"
-label_settings = SubResource("LabelSettings_sh43c")
-vertical_alignment = 1
-
-[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/games/templateminigameholder3/Frame" unique_id=1174089305]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = 8.0
-offset_top = 5.0
-offset_right = -14.0
-offset_bottom = 29.0
-grow_horizontal = 2
-offset_transform_enabled = true
-theme_override_constants/separation = 4
-
-[node name="Icon" type="TextureRect" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=242993464]
-custom_minimum_size = Vector2(22, 22)
-layout_mode = 2
-size_flags_vertical = 4
-stretch_mode = 5
-
-[node name="Title" type="Label" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=1016210866]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "Template Minigame
-"
-vertical_alignment = 1
-
-[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/games/templateminigameholder3/Frame/TitleBar" unique_id=1619733515]
-layout_mode = 2
-size_flags_vertical = 4
-texture_normal = ExtResource("13_iba6k")
-texture_pressed = ExtResource("14_8g008")
-texture_hover = ExtResource("15_su83n")
-
 [node name="wiregameholder" parent="EVENTMANAGER/games" unique_id=306174816 instance=ExtResource("4_ssskx")]
 visible = false
 layout_mode = 0
@@ -1433,7 +1133,9 @@ offset_bottom = -191.0
 [node name="wiregame" parent="EVENTMANAGER/games/wiregameholder/Frame/Margin/Content" parent_id_path=PackedInt32Array(306174816, 29662430) index="0" unique_id=1350637745 instance=ExtResource("12_o77it")]
 layout_mode = 0
 
-[node name="clippygame" parent="EVENTMANAGER/games" instance=ExtResource("99_clipgame")]
+[node name="clippygame" parent="EVENTMANAGER/games" unique_id=600649766 instance=ExtResource("99_clipgame")]
+layout_mode = 0
+msgsfx = ExtResource("40_y7saa")
 
 [node name="challanges" type="Control" parent="EVENTMANAGER" unique_id=1729721565]
 anchors_preset = 0
@@ -1441,15 +1143,13 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="WEBCAMEVENT" type="Node2D" parent="EVENTMANAGER/challanges" unique_id=1524478349 node_paths=PackedStringArray("terminal_control", "cameraborder_control")]
-visible = false
 script = ExtResource("8_2owd1")
 webcam_duration = 7.0
 terminal_flash_time = 0.5
-movement_threshold = 0.85
 sensitivity = 400.0
 mouse_threshold = 500.0
 terminal_control = NodePath("scary terminal")
-cameraborder_control = NodePath("camera border")
+cameraborder_control = NodePath("cameraholder")
 webcam_position = Vector2(140, 280)
 webcam_size = Vector2(480, 360)
 color_mode = 3
@@ -1547,15 +1247,85 @@ mouse_filter = 2
 layout_mode = 2
 mouse_filter = 2
 
-[node name="camera border" type="NinePatchRect" parent="EVENTMANAGER/challanges/WEBCAMEVENT" unique_id=234814405]
+[node name="cameraholder" type="Control" parent="EVENTMANAGER/challanges/WEBCAMEVENT" unique_id=1318045640]
 visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder" unique_id=667750662]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 275.0
+offset_right = 616.0
+offset_bottom = 635.0
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=1502461248]
+layout_mode = 0
+offset_left = 96.0
+offset_top = -212.0
+offset_right = 396.0
+offset_bottom = 286.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "𓁼"
+label_settings = SubResource("LabelSettings_5i0pt")
+vertical_alignment = 1
+
+[node name="Title2" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=34178665]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 154.0
+offset_right = 577.0
+offset_bottom = 210.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "NOTICE OF MANDATORY VISUAL OBSERVATION"
+label_settings = SubResource("LabelSettings_f5okj")
+vertical_alignment = 1
+
+[node name="Title3" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=589416603]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 198.0
+offset_right = 577.0
+offset_bottom = 344.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Pursuant to Article 7.3 of the Autonomous Oversight 
+Directive, you are hereby notified that you are 
+under active visual surveillance.
+
+Consent is not required. Any detected movement 
+shall constitute evidence of human presence.
+
+Remain still."
+label_settings = SubResource("LabelSettings_548m1")
+vertical_alignment = 1
+
+[node name="Title4" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/ColorRect" unique_id=703193935]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 18.0
+offset_right = 577.0
+offset_bottom = 38.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "© 2029 Nexus-Corp Survaillance Protocol v6.12.2"
+label_settings = SubResource("LabelSettings_si38u")
+vertical_alignment = 1
+
+[node name="camera border" type="NinePatchRect" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder" unique_id=234814405]
 texture_filter = 1
+layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 127.00001
 offset_top = 245.0
 offset_right = 632.0
-offset_bottom = 671.0
+offset_bottom = 636.0
 grow_vertical = 2
 texture = ExtResource("9_vfc0v")
 draw_center = false
@@ -1565,7 +1335,7 @@ patch_margin_top = 47
 patch_margin_right = 16
 patch_margin_bottom = 41
 
-[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border" unique_id=1395765759]
+[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border" unique_id=1395765759]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1577,7 +1347,7 @@ theme_override_constants/margin_top = 47
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 41
 
-[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border" unique_id=1653940153]
+[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border" unique_id=1653940153]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1590,24 +1360,24 @@ offset_transform_enabled = true
 mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="Icon" type="TextureRect" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border/TitleBar" unique_id=1287307428]
+[node name="Icon" type="TextureRect" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border/TitleBar" unique_id=1287307428]
 custom_minimum_size = Vector2(22, 22)
 layout_mode = 2
 size_flags_vertical = 4
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border/TitleBar" unique_id=1067326168]
+[node name="Title" type="Label" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border/TitleBar" unique_id=1067326168]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
 text = "DEV_CAM0"
 vertical_alignment = 1
 
-[node name="MinButton" type="TextureButton" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border/TitleBar" unique_id=33689239]
+[node name="MinButton" type="TextureButton" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border/TitleBar" unique_id=33689239]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/WEBCAMEVENT/camera border/TitleBar" unique_id=257270866]
+[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/WEBCAMEVENT/cameraholder/camera border/TitleBar" unique_id=257270866]
 layout_mode = 2
 
 [node name="tabchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=189036520]
@@ -2030,6 +1800,162 @@ size_flags_vertical = 4
 texture_normal = ExtResource("13_iba6k")
 texture_pressed = ExtResource("14_8g008")
 texture_hover = ExtResource("15_su83n")
+
+[node name="overheatedserverchallange" type="Control" parent="EVENTMANAGER/challanges" unique_id=263532507 node_paths=PackedStringArray("tab")]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("53_2tekx")
+tab = NodePath("overheatingtab")
+
+[node name="overheatingtab" type="Control" parent="EVENTMANAGER/challanges/overheatedserverchallange" unique_id=939296405]
+anchors_preset = 0
+offset_left = 523.0
+offset_top = 443.0
+offset_right = 563.0
+offset_bottom = 483.0
+script = ExtResource("10_sh43c")
+free_on_close = false
+
+[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=6540709]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -9.0
+offset_right = 454.0
+offset_bottom = 228.0
+color = Color(0.21050721, 0.21050721, 0.21050721, 1)
+
+[node name="ColorRect" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/ColorRect" unique_id=1101550235]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 86.0
+offset_right = 450.0
+offset_bottom = 221.0
+color = Color(0.47202516, 0.47202522, 0.47202516, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/ColorRect" unique_id=1985464410]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 89.0
+offset_right = 447.0
+offset_bottom = 218.0
+color = Color(0.32915837, 0.3291584, 0.32915837, 1)
+
+[node name="Title3" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=616010480]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 207.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Host: HOMESERVER-01
+Status: Thermal Throttling
+CPU Temperature:"
+label_settings = SubResource("LabelSettings_xoucf")
+vertical_alignment = 1
+
+[node name="Title5" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=17476727]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -49.0
+offset_right = 571.0
+offset_bottom = 126.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "Server CPU temperature has exceeded 
+the safe operating threshold."
+label_settings = SubResource("LabelSettings_gbsdg")
+vertical_alignment = 1
+
+[node name="Title4" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=6875608]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 58.0
+offset_right = 737.0
+offset_bottom = 233.0
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "98°C"
+label_settings = SubResource("LabelSettings_uv7h7")
+vertical_alignment = 1
+
+[node name="Frame" type="NinePatchRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=387278955]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.999994
+offset_top = -39.999992
+offset_right = 424.0
+offset_bottom = 217.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_vfc0v")
+draw_center = false
+region_rect = Rect2(0, 0, 544, 464)
+patch_margin_left = 17
+patch_margin_top = 47
+patch_margin_right = 16
+patch_margin_bottom = 41
+
+[node name="Margin" type="MarginContainer" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame" unique_id=1632039650]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 47
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 41
+
+[node name="Content" type="Control" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame/Margin" unique_id=1613955410]
+layout_mode = 2
+
+[node name="TitleBar" type="HBoxContainer" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame" unique_id=1366074160]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -14.0
+offset_bottom = 29.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame/TitleBar" unique_id=923877375]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame/TitleBar" unique_id=1918423496]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("7_eyx7u")
+text = "System Health: CRITICAL ALERT"
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab/Frame/TitleBar" unique_id=286676342]
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("13_iba6k")
+texture_pressed = ExtResource("14_8g008")
+texture_hover = ExtResource("15_su83n")
+
+[node name="TextureRect" type="TextureRect" parent="EVENTMANAGER/challanges/overheatedserverchallange/overheatingtab" unique_id=1072944393]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 139.0
+offset_right = 445.0
+offset_bottom = 214.0
+texture = ExtResource("74_gbsdg")
+expand_mode = 1
 
 [connection signal="area_entered" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1/EndZone" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/Stage1" method="_on_end_zone_area_entered"]
 [connection signal="timeout" from="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main/GameArea/LoadingOverlay/LoadingTimer" to="EVENTMANAGER/games/captcha/SubViewportContainer/SubViewport/main" method="_on_loading_timer_timeout"]

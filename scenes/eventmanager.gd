@@ -44,6 +44,8 @@ signal explorer_ready    # the automatic part is over, the desktop explorer take
 var _at_computer := false
 var _running := false
 var _failed := false
+var _strikes := 0
+var _strike_boxes: Array[ColorRect] = []
 
 var _game_index := -1
 var _game: CanvasItem = null
@@ -57,6 +59,7 @@ var _fail_timer := -1.0
 
 func _ready() -> void:
 	add_to_group("event_manager")
+	_build_strike_ui()
 
 	minigames = _check_events(minigames, ["finished"])
 	challenges = _check_events(challenges, ["succeeded", "failed"])
@@ -97,6 +100,8 @@ func start_run() -> void:
 		_switch_off(challenge)
 
 	_failed = false
+	_strikes = 0
+	_update_strikes()
 	_running = true
 	_game_index = -1
 	_schedule_challenge()
@@ -119,7 +124,7 @@ func set_player_at_computer(at_computer: bool) -> void:
 		return
 	_at_computer = at_computer
 
-	if not at_computer and _challenge:
+	if not at_computer and _challenge and not _challenge.is_in_group("room_challenge"):
 		if _challenge.is_in_group("non_blocking_challenge"):
 			_on_challenge_done(_challenge, true)
 		elif _challenge_visible:
@@ -309,14 +314,20 @@ func _cancel_challenge() -> void:
 func _on_challenge_done(challenge: CanvasItem, success: bool) -> void:
 	if challenge != _challenge:
 		return
-		
+
 	challenge_ended.emit(challenge, success)
 	_cancel_challenge()
-	if success:
-		_schedule_challenge()
-		_update_pause()
-	else:
-		_fail(challenge)
+	if not success:
+		_strikes += 1
+		_update_strikes()
+		if _strikes >= 3:
+			_fail(challenge)
+			return
+		if fail_screen:
+			fail_screen.call("play_penalty")
+
+	_schedule_challenge()
+	_update_pause()
 
 
 #-------FAILINHG__________---------------
@@ -404,3 +415,44 @@ func _check_events(list: Array[CanvasItem], needed_signals: Array) -> Array[Canv
 		else:
 			push_error("EventManager: '%s' needs start(), stop() and signals %s." % [node.name, needed_signals])
 	return out
+
+
+func _build_strike_ui() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	get_tree().root.add_child.call_deferred(layer)
+
+	var row := HBoxContainer.new()
+	layer.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	row.offset_right = -30
+	row.offset_left = -30
+	row.offset_top = 30
+	row.add_theme_constant_override("separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	for i in 3:
+		var box := PanelContainer.new()
+		box.custom_minimum_size = Vector2(32, 32)
+		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0, 0, 0, 0.5)
+		style.border_color = Color.WHITE
+		style.set_border_width_all(2)
+		style.set_content_margin_all(5)
+		box.add_theme_stylebox_override("panel", style)
+		row.add_child(box)
+
+		var fill := ColorRect.new()
+		fill.color = Color(1.0, 0.15, 0.15)
+		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fill.visible = false
+		box.add_child(fill)
+		_strike_boxes.append(fill)
+
+
+func _update_strikes() -> void:
+	for i in _strike_boxes.size():
+		_strike_boxes[i].visible = i < _strikes

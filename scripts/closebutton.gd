@@ -14,7 +14,7 @@ func _ready() -> void:
 func _on_close_pressed() -> void:
 	closed.emit()
 
-	if free_on_close:
+	if free_on_close: 
 		queue_free()
 	else:
 		hide()

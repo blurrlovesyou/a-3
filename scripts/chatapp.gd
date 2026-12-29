@@ -31,6 +31,8 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var key_sounds: Array[AudioStream] = []  # key1 to key8 from daniels sfx
 @export var space_sound: AudioStream            # key9(space)
 @export var key_volume_db := -6.0
+@export var message_sfx: AudioStream
+var _message_audio: AudioStreamPlayer
 
 @export_group("look")                           # change these colours if u want lol
 @export var bg_color := Color(0.04, 0.06, 0.08)
@@ -149,8 +151,13 @@ func _ready() -> void:
 	_key_audio = AudioStreamPlayer.new()
 	_key_audio.volume_db = key_volume_db
 	add_child(_key_audio)
+	_key_audio.bus = &"outside"
 	_build_ui()
 	_reset_ui()
+	_message_audio = AudioStreamPlayer.new()
+	_message_audio.volume_db = -14.0
+	add_child(_message_audio)
+	_message_audio.stream = message_sfx
 	if close_window:
 		close_window.connect("closed", _on_window_closed)
 
@@ -443,6 +450,8 @@ func _contact_says(text: String, run_id: int) -> void:
 
 	# The message is sent. Stop showing the indicator.
 	_contact_typing.hide()
+	
+	_message_audio.play()
 
 	_log.push_color(contact_color)
 	_log.add_text("<%s> : " % contact_name)

@@ -38,6 +38,8 @@ const DIALOGUE := preload("res://scripts/clippydialogue.gd")
 @export var line_pause := 0.35                        # pause between clippy lines
 @export var type_sound: AudioStream                   # little bli (add later)
 @export var type_volume_db := -14.0
+@export var msgsfx: AudioStream
+var _sfx := AudioStreamPlayer.new()
 
 var _window: Control
 var _avatar: Control
@@ -80,6 +82,9 @@ func _ready() -> void:
 	_audio.stream = type_sound
 	_audio.volume_db = type_volume_db
 	add_child(_audio)
+	_sfx.stream = msgsfx
+	_sfx.volume_db = -14.0
+	add_child(_sfx)
 	hide()
 
 
@@ -231,7 +236,7 @@ func _say(raw: String, run_id: int) -> void:
 		expression = text.substr(1, text.find("}") - 1)
 		text = text.substr(text.find("}") + 1).strip_edges()
 	_avatar.set_expression(expression)
-
+	_sfx.play()
 	var label := _add_log_line("Clippy", text, clippy_color)
 	label.visible_characters = 0
 	_skip_typing = false

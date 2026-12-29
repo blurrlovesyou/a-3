@@ -17,6 +17,10 @@ const LOADING_TEXTS: Array[String] = [
 @export var final_button_text: String = "FINISH"
 @export var retry_after_fail_when_main_scene: bool = true
 @export var retry_delay: float = 1.5
+@export var pass_sfx: AudioStream
+@export var fail_sfx: AudioStream
+
+var _sfx := AudioStreamPlayer.new()
 
 @onready var fail_label: CanvasItem = $FailLabel
 @onready var next_button: Button = $NextButton
@@ -49,13 +53,18 @@ func _ready() -> void:
 	fail_label.move_to_front()
 	next_button.z_index = 10
 	fail_label.z_index = 11
-
+	_sfx.volume_db = -14.0
+	add_child(_sfx)
 	_stop_internal()
 
 	if autostart_when_main_scene and _is_standalone():
 		start()
 
-
+func play_sfx(sound: AudioStream) -> void:
+	if sound:
+		_sfx.stream = sound
+		_sfx.play()
+		
 func start() -> void:
 	if not is_node_ready():
 		await ready
@@ -136,6 +145,7 @@ func _on_stage_cleared(stage_number: int) -> void:
 
 	state = State.CLEARED
 	print("CAPTCHA GAME: STAGE %d CLEARED" % stage_number)
+	play_sfx(pass_sfx)
 	if current_stage >= stages.size():
 		next_button.text = final_button_text
 	else:
@@ -167,6 +177,7 @@ func _on_stage_failed(stage_number: int) -> void:
 
 	state = State.FAILED
 	print("CAPTCHA GAME: FAILURE RECEIVED (stage %d)" % stage_number)
+	play_sfx(fail_sfx)
 
 	for stage in stages:
 		_stage_call(stage, &"lock_stage")

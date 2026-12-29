@@ -14,6 +14,10 @@ signal finished
 @onready var static_rect: ColorRect = %static
 @onready var black: ColorRect = %black
 
+@export var penalty_sound: AudioStream
+@export var fail_sound: AudioStream
+@export var penalty_duration := 1.0
+
 const FAKE_LINES := [
 	"tracing route to {ip} ...",
 	"packet received from {ip}",
@@ -26,10 +30,20 @@ const FAKE_LINES := [
 ]
 
 var _playing := false
+var _audio := AudioStreamPlayer.new()
+var _penalty_glitch: ColorRect
+var _penalty_tween: Tween
 
 func _ready() -> void:
 	hide()
 	visibility_changed.connect(_on_visibility_changed)
+	add_child(_audio)
+	_audio.bus = &"globalsfx"
+	_penalty_glitch = glitch.duplicate() as ColorRect
+	_penalty_glitch.material = glitch.material.duplicate()
+	_penalty_glitch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_penalty_glitch.hide()
+	get_parent().add_child.call_deferred(_penalty_glitch)
 
 func _on_visibility_changed() -> void:
 	if visible and not _playing:
@@ -39,6 +53,16 @@ func play() -> void:
 	if _playing:
 		return
 	_playing = true
+	
+	if _penalty_tween:
+		_penalty_tween.kill()
+	_penalty_glitch.hide()
+	_audio.stop()
+
+	if fail_sound:
+		_audio.stream = fail_sound
+		_audio.play()
+		
 	_reset()
 	show()
 
@@ -60,7 +84,30 @@ func play() -> void:
 	static_rect.show()
 	await get_tree().create_timer(1.2).timeout
 	black.show()
+
+	var layer := CanvasLayer.new()
+	layer.layer = 200
+	get_tree().root.add_child(layer)
+
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 0)
+	layer.add_child(fade)
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var master := AudioServer.get_bus_index("Master")
+	var volume := AudioServer.get_bus_volume_db(master)
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(fade, "color:a", 1.0, 4.0)
+	tween.tween_method(func(db: float): AudioServer.set_bus_volume_db(master, db), volume, -80.0, 4.0)
+	await tween.finished
+	_audio.stop()
+	await get_tree().create_timer(1.0).timeout
+	AudioServer.set_bus_volume_db(master, volume)
+	layer.queue_free()
 	finished.emit()
+	get_tree().change_scene_to_file("res://scenes/titlescene.tscn")
 
 
 func _set_glitch(value: float, duration: float) -> void:
@@ -113,7 +160,24 @@ func _spawn_window(title: String, text: String, win_size: Vector2, win_scale: fl
 	bg.add_child(label)
 	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-#TEMPORARY!! press F9 to test the fail screen
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_F9:
-		play()
+func play_penalty() -> void:
+	if _playing:
+		return
+
+	if _penalty_tween:
+		_penalty_tween.kill()
+
+	_penalty_glitch.move_to_front()
+	_penalty_glitch.show()
+	_penalty_glitch.material.set_shader_parameter("intensity", 0.8)
+
+	_audio.stop()
+	if penalty_sound:
+		_audio.stream = penalty_sound
+		_audio.play()
+
+	_penalty_tween = create_tween()
+	_penalty_tween.tween_property(_penalty_glitch.material, "shader_parameter/intensity", 0.0, penalty_duration)
+	await _penalty_tween.finished
+	_penalty_glitch.hide()
+	_audio.stop()

@@ -13,18 +13,28 @@ const FRAME_1_THRESHOLD = JUMP_VELOCITY * 0.65  # -390
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var run_shape: CollisionShape2D = find_child("run_collision", true, false)
 @onready var duck_shape: CollisionShape2D = find_child("duck_collision", true, false)
+@export var jump_sfx: AudioStream
+@export var duck_sfx: AudioStream
+
+var _sfx := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
 	# Debug: shows what this script can actually see.
 	print("Script is on: ", name)
 	print_tree_pretty()
+	_sfx.volume_db = -14.0
+	add_child(_sfx)
 	if run_shape == null:
 		push_error("run_collision not found under " + name)
 	if duck_shape == null:
 		push_error("duck_collision not found under " + name)
 
-
+func play_sfx(sound: AudioStream) -> void:
+	if sound:
+		_sfx.stream = sound
+		_sfx.play()
+		
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -33,6 +43,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor() and get_parent().game_running:
 		velocity.y = JUMP_VELOCITY
+		play_sfx(jump_sfx)
 
 	# Horizontal movement.
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -50,6 +61,8 @@ func update_animation() -> void:
 		play_jump_frame()
 		set_collision(true)   # run shape while in the air
 	elif Input.is_action_pressed("ui_down"):
+		if sprite.animation != "duck":
+			play_sfx(duck_sfx)
 		sprite.play("duck")
 		set_collision(false)  # duck shape
 	else:

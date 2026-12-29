@@ -6,6 +6,7 @@ extends CanvasLayer
 var _crosshair: Control
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 100 #so its above eveything
 	#centered cross shown when player is not behind computer
 	_crosshair = Control.new()
