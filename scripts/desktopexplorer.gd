@@ -60,6 +60,11 @@ func reveal(id: String) -> void:
 			_audio.play()
 
 
+func set_badge(id: String, on: bool) -> void:
+	if _icons.has(id):
+		_icons[id].set_badge(on)
+
+
 func hide_icon(id: String) -> void:
 	if _icons.has(id):
 		_icons[id].hide()
