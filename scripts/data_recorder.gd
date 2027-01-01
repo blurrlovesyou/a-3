@@ -73,6 +73,10 @@ func _setup_notices() -> void:
 
 		row.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
+		row.add_theme_font_override(
+			"font", load("res://texture/ui bullshit/fonts/PixeloidSans.otf")
+		)
+
 		row.add_theme_font_size_override(
 			"font_size", 17
 		)

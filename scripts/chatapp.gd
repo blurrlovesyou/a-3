@@ -938,7 +938,7 @@ func open_app() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	close_window.process_mode = Node.PROCESS_MODE_INHERIT
 	close_window.show()
-	close_window.move_to_front()
+	WindowLayers.raise(close_window)
 	if _running:
 		_select_chat(0)                             # carry on with the conversation
 	_apply_layout()

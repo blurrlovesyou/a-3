@@ -21,15 +21,24 @@ const RESULT_SPEED := 0.045
 var playing := false
 var completed := false
 
+# cyber typing sounds, made in code (short synth blips) plus a faint low hum under the whole report
+const BLIP_RATE := 22050
+var _blips: Array[AudioStreamWAV] = []
+var _players: Array[AudioStreamPlayer] = []
+var _hum: AudioStreamPlayer
+var _blip_count := 0
+
 var event_history: Array = []
 var event_counts: Dictionary = {}
 
 
 func _ready() -> void:
+	add_to_group("ending_report")
+	_build_sounds()
 	return_hint.hide()
 	margin.offset_bottom = -60.0
-	
-	layer = 100
+
+	layer = 130          # above daniel's black screen (layer 120)
 
 	report.bbcode_enabled = true
 	report.scroll_active = true
@@ -57,6 +66,7 @@ func start_report(preview: bool = false) -> void:
 		return
 
 	playing = true
+	_hum.play()
 
 	if preview:
 		_load_preview_data()
@@ -89,6 +99,8 @@ func start_report(preview: bool = false) -> void:
 	completed = true
 
 	return_hint.show()
+	var hum_fade := create_tween()
+	hum_fade.tween_property(_hum, "volume_db", -60.0, 3.0)
 
 
 func _load_session_data() -> void:
@@ -484,6 +496,7 @@ func _type_line(
 	while index < message.length():
 		report.add_text(message.substr(index, chunk))
 		index += chunk
+		_blip()
 
 		await _wait(speed * chunk)
 
@@ -576,9 +589,12 @@ func _input(event: InputEvent) -> void:
 
 			get_tree().paused = false
 
-			get_tree().change_scene_to_file.call_deferred(
-				"res://scenes/mainscene.tscn"
-			)
+			if standalone_preview and get_tree().current_scene == self:
+				get_tree().change_scene_to_file.call_deferred(
+					"res://scenes/mainscene.tscn"
+				)
+			else:
+				get_tree().quit()       # the real game is over
 
 		return
 
@@ -586,7 +602,75 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if OS.is_debug_build():
-		if event.keycode == KEY_F10:
+	if Playtest.DEV_KEYS:
+		if event.keycode == Playtest.REPORT_KEY:
 			get_viewport().set_input_as_handled()
 			start_report(true)
+
+
+# ---------------- cyber typing sounds ----------------
+
+func _build_sounds() -> void:
+	# four different short blips: square chirps and a noisy tick
+	_blips = [
+		_synth(1800.0, 0.035, 1),
+		_synth(2400.0, 0.03, 1),
+		_synth(1250.0, 0.045, 0),
+		_synth(3100.0, 0.025, 2),
+	]
+	for i in 3:
+		var player := AudioStreamPlayer.new()
+		player.volume_db = -20.0
+		add_child(player)
+		_players.append(player)
+
+	# low hum that loops under the report
+	var hum := AudioStreamWAV.new()
+	hum.format = AudioStreamWAV.FORMAT_16_BITS
+	hum.mix_rate = BLIP_RATE
+	var seconds := 2.0
+	var count := int(BLIP_RATE * seconds)
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	for i in count:
+		var t := float(i) / BLIP_RATE
+		var value := 0.5 * sin(TAU * 55.0 * t) + 0.25 * sin(TAU * 110.0 * t) + 0.08 * sin(TAU * 165.0 * t)
+		data.encode_s16(i * 2, int(clampf(value, -1.0, 1.0) * 12000.0))
+	hum.data = data
+	hum.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	hum.loop_end = count
+	_hum = AudioStreamPlayer.new()
+	_hum.stream = hum
+	_hum.volume_db = -26.0
+	add_child(_hum)
+
+
+# kind 0 = sine, 1 = square, 2 = noise tick
+func _synth(freq: float, seconds: float, kind: int) -> AudioStreamWAV:
+	var count := int(BLIP_RATE * seconds)
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	for i in count:
+		var t := float(i) / BLIP_RATE
+		var envelope := 1.0 - float(i) / count
+		var wave := sin(TAU * freq * t)
+		if kind == 1:
+			wave = 1.0 if wave >= 0.0 else -1.0
+		elif kind == 2:
+			wave = randf_range(-1.0, 1.0)
+		data.encode_s16(i * 2, int(wave * envelope * 9000.0))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = BLIP_RATE
+	stream.data = data
+	return stream
+
+
+func _blip() -> void:
+	_blip_count += 1
+	if _blip_count % 2 != 0 or _players.is_empty():
+		return
+	var player := _players[_blip_count % _players.size()]
+	player.stream = _blips[randi() % _blips.size()]
+	player.pitch_scale = randf_range(0.85, 1.25)
+	player.play()

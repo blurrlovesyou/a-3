@@ -10,7 +10,7 @@ signal all_finished                                         # the queue is empty
 @export var autoplay_id := ""            # testing: type a sequence name here and it plays on start
 @export var ui_theme: Theme              # change theme for diff font
 @export var click_to_advance := false    # set to true to make click or space skip to the next line
-@export var manual_advance := false      # blocks auto advance, set to click to continue
+@export var manual_advance := true       # blocks auto advance, set to click to continue
 @export var min_line_time := 1.6
 @export var time_per_char := 0.05
 @export var gap_between_lines := 0.25
@@ -38,6 +38,11 @@ const SEQUENCES := {
 	"ending": [
 		"Great.",
 		"Well... I guess I should try and get onto the internet then."
+	],
+	"killhint": [
+		"Okay... I'm in.",
+		"What did the readme say again...",
+		"Something I had to type into the terminal?"
 	],
 	"uh_oh": ["Uh oh..."],
 	"goodnight": [

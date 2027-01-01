@@ -27,3 +27,10 @@ When finished:
 
 Warning: ZIP does NOT contain latest changes made in your local TerminalUI.
 Do not overwrite your manually created 2dGame.tscn or terminal.gd.
+
+How to finish the game (for players)
+------------------------------------
+- Hold right click to zoom in while sitting at the computer (Mac trackpad: two-finger click).
+- After Clippy gives you the server IP, the terminal icon appears on the desktop.
+- In the terminal type: connect <ip>   (starts the wire game)
+- Finish the wire game to get into the primary server, then type: /kill

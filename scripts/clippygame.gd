@@ -107,6 +107,7 @@ func stop() -> void:
 # playtesting: counts as won, the player already 'has' the ip
 func skip() -> void:
 	InternetState.server_ip_found = true
+	get_tree().call_group("desktop_explorer", "on_ip_found", portal.server_ip)
 	finished.emit()
 
 
@@ -212,6 +213,7 @@ func _win() -> void:
 	_done = true
 	InternetState.server_ip_found = true
 	_add_log_line("", "[ server ip saved: %s ]" % portal.server_ip, player_color)
+	get_tree().call_group("desktop_explorer", "on_ip_found", portal.server_ip)
 	var button := _make_button("Close")
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	button.custom_minimum_size = Vector2(120, 30)

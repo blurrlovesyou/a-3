@@ -5,8 +5,10 @@ signal dialogue_line(text: String)
 signal bed_unlocked
 signal ending_finished
 
-#use $endingsequence.start_sequence() later and turn off enable_f6.
-@export var enable_f6 := true
+# the terminal's /kill calls begin_from_computer() (stands the player up, then start_sequence()).
+# the test key (Playtest.END_KEY, F6) only works while Playtest.HAND_IN is false.
+# after the bed + thank you screen, sami's ending report plays on the black screen (the plot twist).
+@export var play_report_after := true
 @export var sequence_player: AudioStreamPlayer3D
 @export var ambience_bus: StringName = &"datacenter"
 @export var main_theme: AudioStream
@@ -71,6 +73,7 @@ var _noise := FastNoiseLite.new()
 
 
 func _ready() -> void:
+	add_to_group("ending_sequence")
 	_ui = CanvasLayer.new()
 	_ui.layer = 120
 	add_child(_ui)
@@ -110,11 +113,59 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if enable_f6 and event.keycode == KEY_F6:
+		if Playtest.DEV_KEYS and event.keycode == Playtest.END_KEY:
 			start_sequence()
 		elif event.keycode == KEY_E and _in_range():
 			get_viewport().set_input_as_handled()
 			_sleep()
+
+
+# called by the terminal when the player types /kill: leave the computer first, then the ending starts
+func begin_from_computer() -> void:
+	if _started:
+		return
+	get_tree().call_group("event_manager", "stop_run")
+	_remove_headphones()
+	get_tree().call_group("computer_area", "force_exit")
+	await get_tree().create_timer(1.6).timeout
+	start_sequence()
+
+
+# takes the headphones off, stops the computer music and makes sure they can't be put back on
+func _remove_headphones() -> void:
+	for headphones in get_tree().get_nodes_in_group("music_headphones"):
+		if headphones.has_method("reset_headphones"):
+			headphones.call("reset_headphones")
+		if headphones.has_method("music_playing") and headphones.call("music_playing"):
+			headphones.call("toggle_music")
+		if "input_ray_pickable" in headphones:
+			headphones.set("input_ray_pickable", false)
+
+
+# slowly turns the player's head towards the bed, so they know where to go
+func _look_at_bed() -> void:
+	if not player_body or not bed_shape:
+		return
+	var head := camera if camera else get_viewport().get_camera_3d()
+	if head == null:
+		return
+	var direction := bed_shape.global_position - head.global_position
+	var target_yaw := atan2(-direction.x, -direction.z)
+	var flat := Vector2(direction.x, direction.z).length()
+	var target_pitch := clampf(atan2(direction.y, flat), deg_to_rad(-40), deg_to_rad(40))
+	var locked: bool = "is_locked_in" in player_body
+	if locked:
+		player_body.set("is_locked_in", true)
+	var start_yaw := player_body.rotation.y
+	var start_pitch := head.rotation.x
+	var tween := create_tween()
+	tween.tween_method(func(weight: float) -> void:
+		player_body.rotation.y = lerp_angle(start_yaw, target_yaw, weight)
+		head.rotation.x = lerpf(start_pitch, target_pitch, weight)
+	, 0.0, 1.0, 2.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
+	if locked:
+		player_body.set("is_locked_in", false)
 
 
 func start_sequence() -> void:
@@ -268,6 +319,7 @@ func _forward_line(id: String, _index: int, text: String) -> void:
 func _unlock_bed() -> void:
 	# An explicit dialogue.stop() also empties the queue, avoiding a soft lock.
 	dialogue.disconnect("line_started", _forward_line)
+	_look_at_bed()
 	bed_shape.set_deferred("disabled", false)
 	_can_sleep = true
 	bed_unlocked.emit()
@@ -299,6 +351,13 @@ func _sleep() -> void:
 		thank_you_control.hide()
 	_music.stop()
 	ending_finished.emit()
+	if play_report_after:
+		# the calm is over: no music, a few seconds of nothing, then the report types in on the black screen
+		await get_tree().create_timer(3.5).timeout
+		var report := get_tree().get_first_node_in_group("ending_report")
+		if report and report.has_method("start_report"):
+			report.call("start_report")
+			return          # the report quits the game itself when the player presses space
 	if quit_on_finish:
 		get_tree().quit()
 

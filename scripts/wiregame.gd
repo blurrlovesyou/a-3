@@ -17,8 +17,8 @@ signal close_requested
 @export var window_to_close: Node   # the window frame to close; empty = found automatically
 
 @export_group("firewall")
-@export var firewall_speed := 30.0
-@export var firewall_start_gap := 180.0
+@export var firewall_speed := 20.0
+@export var firewall_start_gap := 220.0
 @export var firewall_width := 32.0
 @export var firewall_visible_width := 32.0   # how much of the firewall stays on screen once it pushes the view
 @export var virus_hit_radius := 8.0
@@ -35,11 +35,11 @@ signal close_requested
 @export var title_size := 32
 @export var subtitle_size := 16
 @export var win_title := "ACCESS GRANTED"
-@export var win_subtitle := "SERVER 001 OFFLINE"
+@export var win_subtitle := "YOU ARE IN THE PRIMARY SERVER"
 @export var over_title := "GAME OVER: INFILTRATION DETECTED"
 @export var over_subtitle := "Start again and avoid the firewall!"
 @export var restart_on_click := true         # click the game over screen to try again
-@export var win_button_text := "Close"
+@export var win_button_text := "Continue"
 
 @export_group("hearts")
 @export var heart_full: Texture2D            # drag heart drawings in here
@@ -115,6 +115,7 @@ var _pan_tween: Tween
 
 
 func _ready() -> void:
+	add_to_group("no_challenges")      # no server overheating while this game runs
 	add_child(_sfx)
 	_sfx.volume_db = -14.0
 	add_child(_firewall_audio)
@@ -138,6 +139,8 @@ func _ready() -> void:
 		_debug.queue_redraw()
 
 	_build_overlays()
+	_build_tutorial()
+	_build_fx()
 
 	for flame in firewall.get_children():
 		if flame is AnimatedSprite2D:
@@ -179,7 +182,11 @@ func start() -> void:
 	if servers.is_empty():
 		return
 	_reset()
-	running = true
+	if _tutorial_seen or get_tree().current_scene == self:
+		running = true
+	else:
+		running = false          # wait for the tutorial click
+		_tutorial_overlay.show()
 
 
 func stop() -> void:
@@ -193,6 +200,8 @@ func _reset() -> void:
 
 	_win_overlay.hide()
 	_over_overlay.hide()
+	if _tutorial_overlay:
+		_tutorial_overlay.hide()
 	lives = max_lives
 	lives_changed.emit(lives)
 	_update_hearts()
@@ -215,6 +224,105 @@ func _reset() -> void:
 	_find_source_plug()
 	_state = State.IDLE
 	_update_camera()
+
+
+# ---------- looks: pulses, lamps, sparks, scanlines, hit feedback (nothing here changes the gameplay) ----------
+
+var _fx: Node2D
+var _sparks: CPUParticles2D
+var _scanlines: ColorRect
+var _hit_flash: ColorRect
+var _shake := 0.0
+var _world_y := 0.0
+
+
+func _build_fx() -> void:
+	_world_y = world.position.y
+
+	_fx = WireFx.new()
+	world.add_child(_fx)
+	world.move_child(_fx, wires.get_index() + 1)     # above the wires, below the virus
+	_fx.call("setup", self)
+
+	# sparks flying off the front of the firewall
+	_sparks = CPUParticles2D.new()
+	_sparks.position = Vector2(firewall_width, 176.0)
+	_sparks.amount = 70
+	_sparks.lifetime = 0.8
+	_sparks.local_coords = false
+	_sparks.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_sparks.emission_rect_extents = Vector2(2.0, 170.0)
+	_sparks.direction = Vector2(1.0, -0.35)
+	_sparks.spread = 35.0
+	_sparks.gravity = Vector2(0.0, -25.0)
+	_sparks.initial_velocity_min = 40.0
+	_sparks.initial_velocity_max = 120.0
+	_sparks.scale_amount_min = 1.5
+	_sparks.scale_amount_max = 3.0
+	var ramp := Gradient.new()
+	ramp.colors = PackedColorArray([Color(1.0, 0.95, 0.5, 1.0), Color(1.0, 0.45, 0.1, 0.8), Color(0.8, 0.1, 0.05, 0.0)])
+	ramp.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	_sparks.color_ramp = ramp
+	firewall.add_child(_sparks)
+
+	# faint scanlines over the whole game (below the win / game over / tutorial screens)
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+void fragment() {
+	float line = step(0.5, fract(FRAGCOORD.y / 3.0));
+	COLOR = vec4(0.0, 0.0, 0.0, 0.16 * line);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	_scanlines = ColorRect.new()
+	_scanlines.material = material
+	_scanlines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_scanlines.color = Color.WHITE
+	add_child(_scanlines)
+	_scanlines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# red flash when the firewall catches you
+	_hit_flash = ColorRect.new()
+	_hit_flash.color = Color(1.0, 0.1, 0.1, 0.0)
+	_hit_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hit_flash)
+	_hit_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	# keep the fx below the overlays (win, game over, tutorial)
+	for overlay in [_win_overlay, _over_overlay, _tutorial_overlay]:
+		if overlay:
+			move_child(overlay, get_child_count() - 1)
+
+
+func _hit_feedback() -> void:
+	var flash := create_tween()
+	_hit_flash.color.a = 0.4
+	flash.tween_property(_hit_flash, "color:a", 0.0, 0.5)
+	var shake := create_tween()
+	shake.tween_method(func(value: float) -> void: _shake = value, 6.0, 0.0, 0.45)
+
+
+# ---------- tutorial (first time only, click to start) ----------
+
+var _tutorial_overlay: ColorRect
+var _tutorial_seen := false
+
+
+func _build_tutorial() -> void:
+	_tutorial_overlay = _make_overlay(
+		"FIREWALL RUN",
+		"Click and drag a wire from the virus to the right port.\nThe virus travels along the wires to the next server.\nStay ahead of the firewall. You only have 2 lives.\n\n[ Click to start ]",
+		Color(0.55, 0.8, 1.0))
+	_tutorial_overlay.gui_input.connect(_on_tutorial_gui_input)
+
+
+func _on_tutorial_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_tutorial_seen = true
+		_tutorial_overlay.hide()
+		running = true
 
 
 # ---------- glow, hearts and overlays (built in code) ----------
@@ -685,6 +793,12 @@ func _camera_x() -> float:
 func _update_camera() -> void:
 	var cam := _camera_x()
 	world.position.x = -cam
+	world.position.y = _world_y + (randf_range(-1.0, 1.0) * _shake if _shake > 0.0 else 0.0)
+
+	if _sparks:
+		# the closer the firewall, the wilder the sparks
+		var gap := clampf((virus.position.x - (firewall.position.x + firewall_width)) / 300.0, 0.0, 1.0)
+		_sparks.speed_scale = lerpf(2.2, 0.8, gap)
 
 	# glow on the left edge: grows as the firewall approaches the view 
 	# glow settings can be tweaked with: glow_color, glow_width, glow_range and glow_strength in inspector
@@ -767,6 +881,7 @@ func _on_firewall_caught() -> void:
 	lives -= 1
 	lives_changed.emit(lives)
 	_update_hearts(true)
+	_hit_feedback()
 
 	# stop the current route
 	_points.clear()

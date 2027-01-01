@@ -21,6 +21,6 @@ scale = Vector2(3, 3)
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_6r4sw")
 text = "PRESS SPACE TO START
-Get Your Work to The Next Computer"
+Get Your PC Onto The Internet"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -196,7 +196,7 @@ theme_override_colors/font_outline_color = Color(0.48235294, 0.42745098, 0.48235
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_q6iuh")
 theme_override_font_sizes/font_size = 10
-text = "server 005"
+text = "Server 005"
 horizontal_alignment = 1
 
 [node name="server 004" type="Label" parent="world/labels" unique_id=1427961731]
@@ -208,7 +208,7 @@ theme_override_colors/font_outline_color = Color(0.48235294, 0.42745098, 0.48235
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_q6iuh")
 theme_override_font_sizes/font_size = 10
-text = "server 004"
+text = "Server 004"
 horizontal_alignment = 1
 
 [node name="server 003" type="Label" parent="world/labels" unique_id=877576278]
@@ -220,7 +220,7 @@ theme_override_colors/font_outline_color = Color(0.48235294, 0.42745098, 0.48235
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_q6iuh")
 theme_override_font_sizes/font_size = 10
-text = "server 003"
+text = "Server 003"
 horizontal_alignment = 1
 
 [node name="server 002" type="Label" parent="world/labels" unique_id=2008485450]
@@ -232,7 +232,7 @@ theme_override_colors/font_outline_color = Color(0.48235294, 0.42745098, 0.48235
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_q6iuh")
 theme_override_font_sizes/font_size = 10
-text = "server 002"
+text = "Server 002"
 horizontal_alignment = 1
 
 [node name="server 001" type="Label" parent="world/labels" unique_id=1019107029]
@@ -244,5 +244,5 @@ theme_override_colors/font_outline_color = Color(0.48235294, 0.42745098, 0.48235
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_q6iuh")
 theme_override_font_sizes/font_size = 10
-text = "server 001"
+text = "Server 001"
 horizontal_alignment = 1

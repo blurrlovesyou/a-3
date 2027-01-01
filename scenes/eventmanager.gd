@@ -160,6 +160,8 @@ func _process(delta: float) -> void:
 	# _game_index is zero-based: 0 and 1 are the first two games.
 	if _game == null or _game_index < maxi(0, challenge_free_minigames):
 		return
+	if _game.is_in_group("no_challenges"):
+		return
 
 	# The challenge clock only ticks while the player is at the computer.
 	if _challenge == null and _at_computer and not challenges.is_empty():
@@ -287,6 +289,7 @@ func _schedule_challenge() -> void:
 
 func _start_challenge(challenge: CanvasItem) -> void:
 	_challenge = challenge
+	move_to_front()          # pop-ups go above every open window
 	_challenge_visible = false
 	_switch_on(challenge)
 	challenge.call("start")
@@ -365,6 +368,11 @@ func _switch_on(node: CanvasItem) -> void:
 	window.show()
 	node.process_mode = Node.PROCESS_MODE_INHERIT
 	node.show()
+	if window is Control and not _is_challenge(node):
+		WindowLayers.raise(window as Control)     # a game that opens is the newest window
+
+func _is_challenge(node: CanvasItem) -> bool:
+	return challenges.has(node)
 
 func _switch_off(node: CanvasItem) -> void:
 	var window := _window_of(node)
