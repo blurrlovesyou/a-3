@@ -4,11 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://b4h7iwxmi0ony" path="res://texture/tileset wire game-sheet.png" id="2_iogge"]
 [ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="2_q6iuh"]
 [ext_resource type="AudioStream" uid="uid://uax7nyhmxrb2" path="res://audio/sfx/gamesfx/wiresuccess.mp3" id="3_0wdfv"]
-[ext_resource type="Texture2D" uid="uid://cvyh7a0xllydd" path="res://texture/icon.svg" id="3_q6iuh"]
+[ext_resource type="Texture2D" uid="uid://4flsiuyjjj32" path="res://texture/ui bullshit/heart_full.png" id="3_i00s1"]
+[ext_resource type="Texture2D" uid="uid://bwm32ta0qf06g" path="res://texture/ui bullshit/heart_empty.png" id="4_an0bd"]
 [ext_resource type="AudioStream" uid="uid://si6niukxu2b" path="res://audio/sfx/gamesfx/wirefail.mp3" id="4_ijxea"]
 [ext_resource type="Texture2D" uid="uid://c4nas4e6pcrse" path="res://texture/ui bullshit/firewall.png" id="4_iogge"]
 [ext_resource type="AudioStream" uid="uid://ce77jghhpctpi" path="res://audio/sfx/gamesfx/wireconnect.mp3" id="5_yioin"]
 [ext_resource type="AudioStream" uid="uid://u0b3qsp820r2" path="res://audio/sfx/gamesfx/wirewall.mp3" id="6_i00s1"]
+[ext_resource type="Texture2D" uid="uid://dwjf1ifaccq" path="res://texture/wiregame/wiregame-background.png" id="bg_tex"]
+[ext_resource type="Texture2D" uid="uid://crjncbv3kyv8m" path="res://texture/wiregame/virus.png" id="virus_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o4sqt"]
 texture = ExtResource("2_iogge")
@@ -80,18 +83,24 @@ offset_bottom = 336.0
 script = ExtResource("1_0gfgw")
 overlay_font = ExtResource("2_q6iuh")
 over_subtitle = "Click to start again... avoid the firewall!"
+heart_full = ExtResource("3_i00s1")
+heart_empty = ExtResource("4_an0bd")
 win_sfx = ExtResource("3_0wdfv")
 killed_sfx = ExtResource("4_ijxea")
 wire_sfx = ExtResource("5_yioin")
 firewall_sfx = ExtResource("6_i00s1")
 firewall_max_db = -14.0
 
-[node name="background" type="ColorRect" parent="." unique_id=1097225719]
+[node name="background" type="TextureRect" parent="." unique_id=1097225719]
+modulate = Color(0.6078776, 0.64386564, 0.7501607, 1)
+texture_filter = 1
 layout_mode = 0
+offset_top = -15.0
 offset_right = 624.0
-offset_bottom = 336.0
+offset_bottom = 351.0
 mouse_filter = 2
-color = Color(0.041527532, 0.059744827, 0.12819797, 1)
+texture = ExtResource("bg_tex")
+expand_mode = 1
 
 [node name="world" type="Node2D" parent="." unique_id=1834609443]
 
@@ -101,9 +110,9 @@ tile_map_data = PackedByteArray("AAAfAAcAAAAAAAAAAAAeAA4AAAAFAAAAAAA5AAMAAAAAAAA
 tile_set = SubResource("TileSet_pygsw")
 
 [node name="virus" type="Sprite2D" parent="world" unique_id=351363810]
+texture_filter = 1
 position = Vector2(8.000006, 8.000002)
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("3_q6iuh")
+texture = ExtResource("virus_tex")
 
 [node name="firewall" type="Node2D" parent="world" unique_id=704996113]
 position = Vector2(0, -8)

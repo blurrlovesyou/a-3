@@ -11,8 +11,8 @@ class_name Playtest
 const HAND_IN := false
 
 # start at the desktop as if everything before the wire game is done (intro, chat, clippy, ip found)
-const TEST_BEFORE_WIRE := false
-const SKIP_INTRO := false
+const TEST_BEFORE_WIRE := true
+const SKIP_INTRO := true
 
 const DEV_KEYS := not HAND_IN
 const ENABLE_SKIP_KEY := DEV_KEYS
