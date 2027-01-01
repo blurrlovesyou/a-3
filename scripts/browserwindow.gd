@@ -584,6 +584,7 @@ func _on_login_pressed() -> void:
 	var user_ok := _user_field.text.strip_edges().to_lower() == portal.username.to_lower()   # username: capitals don't matter
 	var pass_ok := _pass_field.text == portal.password                                      # password: exact
 	if not (user_ok and pass_ok):
+		get_tree().call_group("a3_data_recorder", "record", &"login_failed")
 		_login_error.text = "Incorrect username or password."
 		_login_error.show()
 		_pass_field.text = ""

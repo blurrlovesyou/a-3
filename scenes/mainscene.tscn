@@ -81,6 +81,7 @@
 [ext_resource type="AudioStream" uid="uid://bnx2ri14eg6i1" path="res://audio/sfx/mouse+keys/mous3.mp3" id="65_xwuoi"]
 [ext_resource type="AudioStream" uid="uid://cili25p1s6dy3" path="res://audio/sfx/mouse+keys/mous4.mp3" id="66_y4vpp"]
 [ext_resource type="AudioStream" uid="uid://b0w7v0fepg1m1" path="res://audio/sfx/mouse+keys/key9(space).mp3" id="67_bfe7r"]
+[ext_resource type="Script" uid="uid://dflwm5ycir66s" path="res://scripts/old_stack.gd" id="72_3sx64"]
 [ext_resource type="Script" uid="uid://cgef56wjgu7nh" path="res://scenes/blink.gd" id="73_c0fvs"]
 [ext_resource type="AudioStream" uid="uid://6ghwsgack1ou" path="res://audio/sfx/serveroverheatingsfx.mp3" id="76_peq8b"]
 [ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="78_y4vpp"]
@@ -90,9 +91,12 @@
 [ext_resource type="AudioStream" uid="uid://cdqqxumvpg1wr" path="res://audio/sfx/breaths/out4.mp3" id="83_tf45i"]
 [ext_resource type="AudioStream" uid="uid://dh567dc7iotun" path="res://audio/sfx/breaths/out5.mp3" id="84_t87rw"]
 [ext_resource type="AudioStream" uid="uid://bk1dhbb2agtvs" path="res://audio/sfx/breaths/breathin.mp3" id="85_qgrgv"]
+[ext_resource type="PackedScene" uid="uid://dlwkpqv7m6od8" path="res://scenes/terminalwindow.tscn" id="86_sj01q"]
+[ext_resource type="Script" uid="uid://by3cixkmdnp6h" path="res://scripts/data_recorder.gd" id="88_7c0se"]
 [ext_resource type="Script" uid="uid://jc84pdtif0o5" path="res://scripts/endingsequence.gd" id="90_t87rw"]
 [ext_resource type="AudioStream" uid="uid://i8dm6n3f3u8u" path="res://audio/mmmuisc/main theme.mp3" id="91_qgrgv"]
 [ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="93_hnx5d"]
+[ext_resource type="Script" uid="uid://djtun8vsorv0j" path="res://scripts/ending_report.gd" id="97_v353v"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ipo6b"]
 panorama = ExtResource("1_1f2rr")
@@ -2690,6 +2694,9 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_eklwx"]
 material = SubResource("StandardMaterial3D_v353v")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_xkpfm"]
+size = Vector3(3.6, 3, 5.2)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5i0pt"]
 shader = ExtResource("8_owwh3")
 shader_parameter/res = Vector2(960, 540)
@@ -3567,6 +3574,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006620109, 0.9541062, 1.721
 [node name="WindowLookTarget" type="Marker3D" parent="3dWorld" unique_id=186395820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6147296, 1.4850926, 2.2004602)
 
+[node name="OldStack" type="Area3D" parent="3dWorld" unique_id=1906568116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.319, 1.381, -2.876)
+collision_layer = 0
+monitorable = false
+script = ExtResource("72_3sx64")
+debug_overlay = false
+
+[node name="InteractionZone" type="CollisionShape3D" parent="3dWorld/OldStack" unique_id=1388037846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23952603, 0, -0.75595665)
+shape = SubResource("BoxShape3D_xkpfm")
+
+[node name="HUD" type="CanvasLayer" parent="3dWorld/OldStack" unique_id=2040577442]
+
+[node name="Prompt" type="Label" parent="3dWorld/OldStack/HUD" unique_id=1657285699]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ReadPanel" type="ColorRect" parent="3dWorld/OldStack/HUD" unique_id=1690287993]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Description" type="Label" parent="3dWorld/OldStack/HUD/ReadPanel" unique_id=1429225759]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ExitHint" type="Label" parent="3dWorld/OldStack/HUD/ReadPanel" unique_id=700240588]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=1599240723]
 
 [node name="ColorRect" type="ColorRect" parent="PostProcessing" unique_id=488072489]
@@ -3634,9 +3672,18 @@ loop = true
 [node name="Desktop" parent="ComputerScreen" unique_id=1109593309 instance=ExtResource("9_lj14v")]
 script = null
 
-[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="10" unique_id=2122000975 node_paths=PackedStringArray("challenges", "server")]
+[node name="EVENTMANAGER" parent="ComputerScreen/Desktop" index="10" unique_id=2122000975 node_paths=PackedStringArray("minigames", "challenges", "server")]
+minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/dinogame"), NodePath("games/captcha"), NodePath("games/clippygame"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), null]
 challenges = [NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/tabchallange"), NodePath("challanges/overheatedserverchallange")]
 server = NodePath("../../../3dWorld/room/server")
+
+[node name="TerminalWindow" parent="ComputerScreen/Desktop/EVENTMANAGER/games" parent_id_path=PackedInt32Array(1109593309, 1864201397) index="7" unique_id=1580266200 instance=ExtResource("86_sj01q")]
+visible = false
+layout_mode = 0
+
+[node name="TerminalUI" parent="ComputerScreen/Desktop/EVENTMANAGER/games/TerminalWindow/Frame/Margin/Content" parent_id_path=PackedInt32Array(1580266200, 1233364978) index="0" unique_id=1212023907 node_paths=PackedStringArray("event_manager", "wire_game")]
+event_manager = NodePath("../../../../../..")
+wire_game = NodePath("../../../../../wiregameholder/Frame/Margin/Content/wiregame")
 
 [node name="tabchallange" parent="ComputerScreen/Desktop/EVENTMANAGER/challanges" parent_id_path=PackedInt32Array(1109593309, 1729721565) index="1" unique_id=189036520]
 visible = true
@@ -3654,6 +3701,23 @@ blow_sfx = Array[AudioStream]([ExtResource("80_ynify"), ExtResource("81_dkmmk"),
 gasp_sfx = ExtResource("85_qgrgv")
 start_temp = 75.0
 cooling_per_blow = 4.0
+
+[node name="DataRecorder" type="CanvasLayer" parent="ComputerScreen" unique_id=2004632808]
+script = ExtResource("88_7c0se")
+
+[node name="Notice" type="Label" parent="ComputerScreen/DataRecorder" unique_id=260461669]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Notice2" type="Label" parent="ComputerScreen/DataRecorder" unique_id=820434578]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Notice3" type="Label" parent="ComputerScreen/DataRecorder" unique_id=1761681659]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="ComputerScreen/DataRecorder" unique_id=1137811108]
 
 [node name="dialogue" parent="." unique_id=275615785 instance=ExtResource("10_jifap")]
 min_line_time = 2.5
@@ -3765,6 +3829,59 @@ label_settings = SubResource("LabelSettings_c0fvs")
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="EndingReport" type="CanvasLayer" parent="." unique_id=1517988427]
+layer = 100
+script = ExtResource("97_v353v")
+
+[node name="Background" type="ColorRect" parent="EndingReport" unique_id=306741263]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Margin" type="MarginContainer" parent="EndingReport" unique_id=1239220405]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Report" type="RichTextLabel" parent="EndingReport/Margin" unique_id=1830622634]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_enila")
+theme_override_fonts/bold_font = ExtResource("93_hnx5d")
+theme_override_fonts/mono_font = ExtResource("2_enila")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+scroll_following = true
+
+[node name="TypeTimer" type="Timer" parent="EndingReport" unique_id=1385304580]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="EndingReport" unique_id=460681802]
+
+[node name="ReturnHint" type="Label" parent="EndingReport" unique_id=1108459154]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -91.5
+offset_top = -23.0
+offset_right = 91.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_enila")
+text = "[press 'space' to return]"
+horizontal_alignment = 1
+
 [connection signal="webcam_ended" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_ended"]
 [connection signal="webcam_started" from="ComputerScreen/Desktop/EVENTMANAGER/challanges/WEBCAMEVENT" to="3dWorld/SCREEn/webcam/webcamlight" method="_on_webcamevent_webcam_started"]
 
@@ -3773,3 +3890,4 @@ metadata/_edit_use_anchors_ = true
 [editable path="ComputerScreen/Desktop/testwindow"]
 [editable path="ComputerScreen/Desktop/EVENTMANAGER/games/chatapp"]
 [editable path="ComputerScreen/Desktop/EVENTMANAGER/games/wiregameholder"]
+[editable path="ComputerScreen/Desktop/EVENTMANAGER/games/TerminalWindow"]

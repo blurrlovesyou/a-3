@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bta8nvqogs0ox" path="res://texture/ui bullshit/button pressed.png" id="6_k52h1"]
 [ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="7_shje2"]
 
-[node name="Window" type="Control" unique_id=1035633741]
+[node name="TerminalWindow" type="Control" unique_id=1035633741]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 737.0

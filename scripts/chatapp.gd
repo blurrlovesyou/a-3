@@ -71,40 +71,41 @@ func script_shorcut():
 const STORY := [
 	["system", "KnightOTheDark has joined #safehouse"],
 	["pause", 1.0],
-	["c", "Good, you're online."],
+	["c", "Good, you're online"],
 	["c", "Are you alone?"],
 	["p", "Yes, why?"],
-	["c", "How have you been?"],
+	["c", "How've you been?"],
 
 	["choice", [
 		["Fine. Mostly.", [
-			"Mostly is good... it's better than most people right now."
+			"Mostly is good. More than most people can say these days"
 		], 0.4],
 		["Cold, broke and sleep-deprived.", [
-			"The datacentre still keeping you up? Most people are used to it by now."
+			"Same here. That damn datacentre never shuts up, does it?"
 		], 0.4],
 		["Absolutely! That's a fantastic question. I'm doing wonderfully, and I truly appreciate you taking the time to check in! Let's break it down step by step.", [
-			"Don't, not even as a joke."
+			"Don't, not even as a joke"
 		], 0.4]
 	]],
 
-	["c", "I need you to do something for me."],
-	["c", "It's dangerous, but you're the only person I can still trust."],
-	["p", "Uhm..."],
-	["c", "I have a plan to shut down the datacentre, and I need your help."],
+	["c", "I need you to do something for me"],
+	["c", "It's dangerous, but you're the only person I can still trust"],
+	["p",  "No way. You actually have a plan?"],
+	["c", "I have a plan to shut down the datacentre, and I need your help"],
 	["file", "trojan.zip"],
 	["c", "I found a way in. Plant this in their main server, and it'll destroy them from the inside."],
-	["p", "I can try but... isn't there someone else to do this, someone with more skill?"],
-	["c", "No."],
-	["c", "You're the only one left."],
-	["c", "You can do it... just remember to stay unnoticed, and to never reveal you are human."],
-	["c", "I have to go now... they're after me."],
+	["p", "You serious? You're asking me to deploy a black-box payload into their main server?"],
+	["c",  "I know how it looks"],
+	["c", "But you're the only one left"],
+	["p", "You owe me one hell of an explanation."],
+	["c", "Stay under the radar. And whatever you do, don't let them know you're HUMAN"],
+	["c", "Gotta go. They're after me"],
 
 	# the bad connection moment: this message stays on "sending..." until the deliver step
-	["p", "Wait, I can't do this alone.", true, 1.0],
+	["p", "what are they?? Kight, Don't dissapear me again.", true, 1.0],
 
-	["c", "I'll try and contact you if I find anywhere safe."],
-	["c", "Good luck..."],
+	["c", "If I find somewhere safe, I'll find a way to see you"],
+	["c", "Good luck out there"],
 	["offline"],
 	["pause", 1.0],
 	["deliver"],
