@@ -42,6 +42,7 @@ var _last_click := -10.0
 var _highlight: ColorRect
 var _picture: TextureRect
 var _label: Label
+var _badge: ColorRect                           # little red square: something is waiting in this app
 
 
 func _ready() -> void:
@@ -83,6 +84,19 @@ func _build() -> void:
 	_label.add_theme_constant_override("shadow_offset_y", 1)
 	add_child(_label, false, Node.INTERNAL_MODE_FRONT)
 
+	_badge = ColorRect.new()
+	_badge.color = Color.BLACK
+	_badge.size = Vector2(14, 14)
+	_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.visible = false
+	var dot := ColorRect.new()
+	dot.color = Color(1.0, 0.2, 0.2)
+	dot.position = Vector2(2, 2)
+	dot.size = Vector2(10, 10)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge.add_child(dot)
+	add_child(_badge, false, Node.INTERNAL_MODE_FRONT)
+
 
 func _refresh() -> void:
 	if _picture == null:
@@ -90,6 +104,7 @@ func _refresh() -> void:
 	_picture.texture = picture if picture != null else _make_filler(accent)
 	_picture.size = Vector2(icon_size, icon_size)
 	_picture.position = Vector2((size.x - icon_size) / 2.0, 4.0)
+	_badge.position = Vector2((size.x + icon_size) / 2.0 - 8.0, 0.0)
 
 	_label.text = label_text
 	if font != null:
@@ -121,6 +136,12 @@ func _make_filler(color: Color) -> Texture2D:
 		for x in range(9, 23):
 			img.set_pixel(x, y, Color(0.5, 0.5, 0.55))
 	return ImageTexture.create_from_image(img)
+
+
+# red dot on the icon (e.g. a new message while the app is closed)
+func set_badge(value: bool) -> void:
+	if _badge:
+		_badge.visible = value
 
 
 func set_selected(value: bool) -> void:

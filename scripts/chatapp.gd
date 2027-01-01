@@ -9,6 +9,13 @@ signal attachment_received(file_name: String)   # trojan.zip: put it on the desk
 @export var notification_sound: AudioStream
 @export var close_window: Control               #finish in event manager to contiue
 
+@export_group("messaging app")                  # the chat is also an app on the desktop: close it by accident and click 'messages' to carry on
+@export var lore_logs := true                   # the old chats with other people (written in scripts/messagelogs.gd)
+@export var show_list_during_intro := true      # false = the contact list is hidden during the opening chat (only shows when opened from the desktop icon)
+@export var sidebar_width := 0.0                  # 0 = just wide enough for the longest name
+@export var sidebar_font_size := 0              # 0 = same font size as the chat
+@export var app_icon_id := "messages"           # icon_id of the desktop icon
+
 @export_group("timing")
 @export var char_delay := 0.03                  # contact typing speed
 @export var message_gap := 0.9                  # pause before each new line
@@ -73,14 +80,14 @@ const STORY := [
 	["pause", 1.0],
 	["c", "Good, you're online"],
 	["c", "Are you alone?"],
-	["p", "Yes, why?"],
+	["p", "yes, why?"],
 	["c", "How've you been?"],
 
 	["choice", [
-		["Fine. Mostly.", [
+		["fine. mostly.", [
 			"Mostly is good. More than most people can say these days"
 		], 0.4],
-		["Cold, broke and sleep-deprived.", [
+		["cold, broke and sleep-deprived.", [
 			"Same here. That damn datacentre never shuts up, does it?"
 		], 0.4],
 		["Absolutely! That's a fantastic question. I'm doing wonderfully, and I truly appreciate you taking the time to check in! Let's break it down step by step.", [
@@ -90,19 +97,19 @@ const STORY := [
 
 	["c", "I need you to do something for me"],
 	["c", "It's dangerous, but you're the only person I can still trust"],
-	["p",  "No way. You actually have a plan?"],
+	["p", "no way. you actually have a plan?"],
 	["c", "I have a plan to shut down the datacentre, and I need your help"],
 	["file", "trojan.zip"],
 	["c", "I found a way in. Plant this in their main server, and it'll destroy them from the inside."],
-	["p", "You serious? You're asking me to deploy a black-box payload into their main server?"],
-	["c",  "I know how it looks"],
+	["p", "you serious? you're asking me to deploy a black-box payload into their main server?"],
+	["c", "I know how it looks"],
 	["c", "But you're the only one left"],
-	["p", "You owe me one hell of an explanation."],
+	["p", "you owe me one hell of an explanation."],
 	["c", "Stay under the radar. And whatever you do, don't let them know you're HUMAN"],
 	["c", "Gotta go. They're after me"],
 
 	# the bad connection moment: this message stays on "sending..." until the deliver step
-	["p", "what are they?? Kight, Don't dissapear me again.", true, 1.0],
+	["p", "what are they?? knight, don't disappear on me again.", true, 1.0],
 
 	["c", "If I find somewhere safe, I'll find a way to see you"],
 	["c", "Good luck out there"],
@@ -132,6 +139,22 @@ var _send_requested := false
 var _chosen_option := -1
 var _waiting_for_choice := false
 
+var _started := false                 # the chat has been started (by the event manager) at least once
+var _story_done := false              # the story is over: the chat with KnightOTheDark is only a log now
+var _opened_from_icon := false
+var _unread := false                  # something is waiting for the player while the chat is not on screen
+var _was_viewing := false
+var _chats: Array = []                # the old chats (MessageLogs)
+var _current_chat := 0                # 0 = the live chat, 1... = old chats
+var _contact_buttons: Array[Button] = []
+
+var _sidebar: PanelContainer
+var _chat_box: VBoxContainer          # the live chat (log, typing indicator, text bar)
+var _input_row: HBoxContainer
+var _lore_box: VBoxContainer          # the old chats
+var _lore_avatar: ColorRect
+var _lore_title: Label
+var _lore_log: RichTextLabel
 var _log: RichTextLabel
 var _options: VBoxContainer
 var _pending: Label
@@ -153,6 +176,7 @@ func _ready() -> void:
 	_key_audio.volume_db = key_volume_db
 	add_child(_key_audio)
 	_key_audio.bus = &"outside"
+	_chats = MessageLogs.parse() if lore_logs else []
 	_build_ui()
 	_reset_ui()
 	_message_audio = AudioStreamPlayer.new()
@@ -161,6 +185,8 @@ func _ready() -> void:
 	_message_audio.stream = message_sfx
 	if close_window:
 		close_window.connect("closed", _on_window_closed)
+		close_window.set("free_on_close", false)      # the close button only hides the window, so it can be opened again
+	_hook_up_icon.call_deferred()
 
 
 # ---------- the chat itself ----------
@@ -173,7 +199,13 @@ func start() -> void:
 	var run_id := _run_id
 
 	_running = true
+	_started = true
+	_story_done = false
+	_opened_from_icon = false
 	_reset_ui()
+	_input_row.show()
+	_select_chat(0)
+	_apply_layout()
 
 	await _play_story(run_id)
 
@@ -188,10 +220,12 @@ func start() -> void:
 		await _show_terminated(run_id)
 		if not _is_run_active(run_id):
 			return
-		if close_window:
-			close_window.hide()
+	_finish_story_ui()
+	if close_window:
+		close_window.hide()
 
 	_running = false
+	_apply_layout()
 	await _play_ending_dialogue()      # the last dialogue lines, then we move on
 	finished.emit()
 
@@ -199,6 +233,8 @@ func start() -> void:
 # full-screen overlay at the end of the chat, waits until the player presses the button
 func _show_terminated(run_id: int) -> void:
 	_terminated_pressed = false
+	if not await _wait_until_viewing(run_id):
+		return
 
 	var overlay := PanelContainer.new()
 	var style := StyleBoxFlat.new()
@@ -241,6 +277,7 @@ func _show_terminated(run_id: int) -> void:
 		if delta < 0.0:
 			overlay.queue_free()
 			return
+		_nag_if_hidden()
 	overlay.queue_free()
 
 
@@ -280,6 +317,8 @@ func stop() -> void:
 	_pending.hide()
 	_contact_typing.hide()
 	_clear_options()
+	_unread = false
+	_refresh_attention()
 
 	_chat_tick.emit(0.0)
 
@@ -459,6 +498,8 @@ func _contact_says(text: String, run_id: int) -> void:
 	_log.pop()
 
 	_log.add_text(text)
+	if not _chat_box.is_visible_in_tree():
+		_mark_unread()
 	if not _is_run_active(run_id):
 		return
 
@@ -503,6 +544,8 @@ func _system_line(text: String, run_id: int) -> void:
 	_log.add_text("*** %s ***" % text)
 	_log.pop()
 	_log.newline()
+	if not _chat_box.is_visible_in_tree():
+		_mark_unread()
 
 
 func _log_player_line(text: String) -> void:
@@ -520,6 +563,8 @@ func _player_turn(
 	slow: bool = false,
 		send_delay_override: float = -1.0
 ) -> void:
+	if not await _wait_until_viewing(run_id):       # the reply only types itself while the chat is open
+		return
 	if not await _wait_seconds(player_pause, run_id):
 		return
 
@@ -529,6 +574,9 @@ func _player_turn(
 	for i in text.length():
 		if not _is_run_active(run_id):
 			return
+		if not _chat_box.is_visible_in_tree():      # closed while typing: carries on when it's opened again
+			if not await _wait_until_viewing(run_id):
+				return
 
 		_field.text = text.substr(0, i + 1)
 		_clack(text[i])
@@ -550,6 +598,7 @@ func _player_turn(
 		var delta: float = await _wait_tick(run_id)
 		if delta < 0.0:
 			return
+		_nag_if_hidden()
 
 	_stop_glow()
 	_send.disabled = true
@@ -591,7 +640,7 @@ func _player_turn(
 
 
 func _request_send() -> void:
-	if not _running or not can_process() or _send.disabled:
+	if not _running or not can_process() or _send.disabled or not _chat_box.is_visible_in_tree():
 		return
 
 	_send_requested = true
@@ -606,6 +655,8 @@ func _deliver_pending() -> void:
 
 # several options: the player clicks one, and then it types itself into the bar
 func _choose(options: Array, run_id: int) -> int:
+	if not await _wait_until_viewing(run_id):
+		return -1
 	if not await _wait_seconds(message_gap, run_id):
 		return -1
 
@@ -627,6 +678,7 @@ func _choose(options: Array, run_id: int) -> int:
 		var delta: float = await _wait_tick(run_id)
 		if delta < 0.0:
 			return -1
+		_nag_if_hidden()
 
 	var idx := _chosen_option
 	_waiting_for_choice = false
@@ -674,7 +726,7 @@ func _stop_glow() -> void:
 # ---------- input ----------
 
 func _input(event: InputEvent) -> void:
-	if not _running or not can_process():
+	if not _running or not can_process() or not _chat_box.is_visible_in_tree():
 		return
 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -687,6 +739,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_poll_viewing()
 	if not _running:
 		return
 
@@ -714,6 +767,7 @@ func _reset_ui() -> void:
 	_waiting_for_choice = false
 	_set_online(true)
 	_clear_options()
+	_unread = false
 	_update_network_status()
 
 
@@ -739,9 +793,17 @@ func _build_ui() -> void:
 	add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	var root_row := HBoxContainer.new()
+	root_row.add_theme_constant_override("separation", 6)
+	margin.add_child(root_row)
+
+	_build_sidebar(root_row)
+
 	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 6)
-	margin.add_child(box)
+	root_row.add_child(box)
+	_chat_box = box
 
 	# header: avatar + name + online status
 	var header := HBoxContainer.new()
@@ -751,13 +813,15 @@ func _build_ui() -> void:
 	_avatar.custom_minimum_size = Vector2(20, 20)
 	header.add_child(_avatar)
 	_contact_label = _make_label("")
+	_contact_label.clip_text = true
+	_contact_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_contact_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(_contact_label)
 	
 	
 	# Push the network indicator to the right of the header
 	var header_spacer := Control.new()
-	header_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header_spacer.size_flags_horizontal = Control.SIZE_FILL         # the name takes the free room, so it can shrink if needed
 	header.add_child(header_spacer)
 
 	_network_label = _make_label("")
@@ -799,6 +863,7 @@ func _build_ui() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	box.add_child(row)
+	_input_row = row
 
 	var prompt := _make_label("<%s> :" % player_tag)
 	prompt.add_theme_color_override("font_color", player_color)
@@ -826,6 +891,8 @@ func _build_ui() -> void:
 	_send.disabled = true
 	_send.pressed.connect(_request_send)
 	row.add_child(_send)
+
+	_build_lore_view(root_row)
 	
 
 func _update_network_status() -> void:
@@ -853,11 +920,250 @@ func _update_network_status() -> void:
 		)
 
 
+# closing the window only hides it: the chat keeps going in the background
+# until it needs the player (their next reply), and waits for the window to be opened again
 func _on_window_closed() -> void:
-	if not _running:
-		return
+	pass
 
-	stop()
-	finished.emit()
+
+# ---------- the messaging app (desktop icon, contact list, old chats) ----------
+
+# called when the 'messages' icon on the desktop is opened
+func open_app() -> void:
+	if close_window == null:
+		return
+	if not _started and not Playtest.SKIP_INTRO:
+		return                                      # the intro hasn't reached the chat yet
+	_opened_from_icon = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+	close_window.process_mode = Node.PROCESS_MODE_INHERIT
+	close_window.show()
+	close_window.move_to_front()
+	if _running:
+		_select_chat(0)                             # carry on with the conversation
+	_apply_layout()
+	_poll_viewing()
+
+
+func _hook_up_icon() -> void:
+	var explorer := get_tree().get_first_node_in_group("desktop_explorer")
+	if explorer and explorer.has_signal("icon_opened"):
+		explorer.icon_opened.connect(func(id: String): if id == app_icon_id: open_app())
+
+
+# true once the live chat is on screen (window open AND the KnightOTheDark chat selected)
+func _wait_until_viewing(run_id: int) -> bool:
+	if _chat_box.is_visible_in_tree():
+		return true
+	_mark_unread()
+	while not _chat_box.is_visible_in_tree():
+		var delta: float = await _wait_tick(run_id)
+		if delta < 0.0:
+			return false
+	return true
+
+
+func _poll_viewing() -> void:
+	if _chat_box == null:
+		return
+	var viewing := _chat_box.is_visible_in_tree()
+	if viewing == _was_viewing:
+		return
+	_was_viewing = viewing
+	if viewing:
+		_unread = false
+		_scroll_log_bottom.call_deferred()
+	_refresh_attention()
+
+
+# the story is waiting for the player but the chat is not on screen: red dot on the icon
+func _nag_if_hidden() -> void:
+	if not _unread and not _chat_box.is_visible_in_tree():
+		_mark_unread()
+
+
+func _mark_unread() -> void:
+	if _unread:
+		return
+	_unread = true
+	_refresh_attention()
+
+
+# red dot on the desktop icon (when the window is closed) and a [!] next to the contact
+func _refresh_attention() -> void:
+	_refresh_sidebar()
+	var explorer := get_tree().get_first_node_in_group("desktop_explorer") if is_inside_tree() else null
+	if explorer and explorer.has_method("set_badge"):
+		explorer.set_badge(app_icon_id, _unread and not is_visible_in_tree())
+
+
+func _scroll_log_bottom() -> void:
+	await get_tree().process_frame
+	_log.scroll_to_line(maxi(_log.get_line_count() - 1, 0))
+
+
+# the account deleted line at the end of the story, the text bar goes away
+func _finish_story_ui() -> void:
+	_story_done = true
+	_log.push_color(system_color)
+	_log.add_text("*** The person you are messaging has deleted their account. ***")
+	_log.pop()
+	_log.newline()
+	_input_row.hide()
+
+
+func _apply_layout() -> void:
+	if _sidebar == null:
+		return
+	var show_list := lore_logs and not _chats.is_empty() and (_opened_from_icon or not _running or show_list_during_intro)
+	_sidebar.visible = show_list
+	if not show_list and _current_chat != 0:
+		_select_chat(0)
+
+
+func _select_chat(index: int) -> void:
+	_current_chat = clampi(index, 0, _chats.size())
+	_chat_box.visible = _current_chat == 0
+	_lore_box.visible = _current_chat != 0
+	if _current_chat != 0:
+		_show_lore(_chats[_current_chat - 1])
+	_refresh_sidebar()
+
+
+func _show_lore(chat: Dictionary) -> void:
+	var color: Color = chat["color"]
+	_lore_avatar.color = color
+	_lore_title.text = chat["name"] + ("  -  " + chat["status"] if chat["status"] != "" else "")
+	_lore_log.clear()
+	for line in chat["lines"]:
+		match line["kind"]:
+			"day":
+				_lore_log.push_color(system_color)
+				_lore_log.add_text("---------- %s ----------" % line["text"])
+				_lore_log.pop()
+			"sys":
+				_lore_log.push_color(system_color)
+				_lore_log.add_text("*** %s ***" % line["text"])
+				_lore_log.pop()
+			_:
+				var from_them: bool = line["kind"] == "them"
+				if line["time"] != "":
+					_lore_log.push_color(system_color)
+					_lore_log.add_text("[%s] " % line["time"])
+					_lore_log.pop()
+				_lore_log.push_color(color if from_them else player_color)
+				_lore_log.add_text("<%s> : " % (chat["name"] if from_them else player_tag))
+				_lore_log.pop()
+				_lore_log.add_text(line["text"])
+		_lore_log.newline()
+	_scroll_lore_bottom.call_deferred()
+
+
+func _scroll_lore_bottom() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_lore_log.scroll_to_line(maxi(_lore_log.get_line_count() - 1, 0))
+
+
+func _build_sidebar(parent: Control) -> void:
+	_sidebar = PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1, 1, 1, 0.05)
+	style.set_border_width_all(1)
+	style.border_color = system_color
+	style.set_content_margin_all(3)
+	_sidebar.add_theme_stylebox_override("panel", style)
+	parent.add_child(_sidebar)
+
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 2)
+	_sidebar.add_child(list)
+
+	var title := _make_label("Contacts")
+	title.add_theme_color_override("font_color", system_color)
+	list.add_child(title)
+
+	var names: Array[String] = [contact_name]
+	for chat in _chats:
+		names.append(chat["name"])
+	var widest := 0.0
+	for i in names.size():
+		var button := Button.new()
+		button.flat = true
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.clip_text = true
+		button.focus_mode = Control.FOCUS_NONE
+		if sidebar_font_size > 0:
+			button.add_theme_font_size_override("font_size", sidebar_font_size)
+		button.pressed.connect(_select_chat.bind(i))
+		list.add_child(button)
+		_contact_buttons.append(button)
+		var font := button.get_theme_font("font")
+		var font_size := sidebar_font_size if sidebar_font_size > 0 else button.get_theme_font_size("font_size")
+		widest = maxf(widest, font.get_string_size(names[i], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	# the width of the list: the longest name + the button and panel padding (so the chat next to it keeps its room)
+	_sidebar.custom_minimum_size = Vector2(sidebar_width if sidebar_width > 0.0 else ceilf(widest) + 14.0, 0.0)
+	_refresh_sidebar()
+
+
+func _refresh_sidebar() -> void:
+	for i in _contact_buttons.size():
+		var button := _contact_buttons[i]
+		var selected := i == _current_chat
+		var shown_name: String = contact_name if i == 0 else _chats[i - 1]["name"]
+		var unread := i == 0 and _unread            # something is waiting for you in this chat
+		button.text = shown_name
+		var color := text_color if selected else system_color
+		var back := Color(1, 1, 1, 0.12) if selected else Color(0, 0, 0, 0)
+		if unread:
+			color = contact_color
+			back = Color(contact_color.r, contact_color.g, contact_color.b, 0.18)
+		for key in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+			button.add_theme_color_override(key, color)
+		for key in ["normal", "pressed", "focus"]:
+			button.add_theme_stylebox_override(key, _contact_style(back))
+		button.add_theme_stylebox_override("hover", _contact_style(Color(1, 1, 1, 0.07) if back.a == 0.0 else back))
+		button.add_theme_stylebox_override("hover_pressed", _contact_style(back))
+
+
+func _contact_style(back: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = back
+	style.content_margin_left = 3
+	style.content_margin_right = 3
+	style.content_margin_top = 2
+	style.content_margin_bottom = 2
+	return style
+
+
+func _build_lore_view(parent: Control) -> void:
+	_lore_box = VBoxContainer.new()
+	_lore_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lore_box.add_theme_constant_override("separation", 6)
+	_lore_box.hide()
+	parent.add_child(_lore_box)
+
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 8)
+	_lore_box.add_child(header)
+	_lore_avatar = ColorRect.new()
+	_lore_avatar.custom_minimum_size = Vector2(20, 20)
+	header.add_child(_lore_avatar)
+	_lore_title = _make_label("")
+	_lore_title.clip_text = true
+	_lore_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lore_title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(_lore_title)
+
+	_lore_log = RichTextLabel.new()
+	_lore_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_lore_log.selection_enabled = false
+	_lore_log.focus_mode = Control.FOCUS_NONE
+	_lore_log.add_theme_color_override("default_color", text_color)
+	_lore_box.add_child(_lore_log)
+
+	var footer := _make_label("This conversation is archived.")
+	footer.add_theme_color_override("font_color", system_color)
+	_lore_box.add_child(footer)
 	
 	
