@@ -1,7 +1,7 @@
 class_name Playtest
-# ALL the testing switches live here. nothing else in the game reads keys for testing.
+# ALL the testing switches 
 #
-# BEFORE HANDING IN: set HAND_IN := true. that one line turns every switch below off.
+# BEFORE HANDING IN: set HAND_IN := true: turns every switch below off
 #
 # dev keys while playtesting (only work when HAND_IN is false):
 #   F10  skip the current minigame (counts as won)
@@ -11,8 +11,8 @@ class_name Playtest
 const HAND_IN := false
 
 # start at the desktop as if everything before the wire game is done (intro, chat, clippy, ip found)
-const TEST_BEFORE_WIRE := true
-const SKIP_INTRO := true
+const TEST_BEFORE_WIRE := false
+const SKIP_INTRO := false
 
 const DEV_KEYS := not HAND_IN
 const ENABLE_SKIP_KEY := DEV_KEYS
