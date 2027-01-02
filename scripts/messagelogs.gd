@@ -31,7 +31,7 @@ const TEXT := """
 23:50 | them | promise to come find me if i disappear
 23:52 | you | i promise
 @day 14/11/2029
-19:30 | you | noor?
+19:30 | you | daisy?
 19:33 | you | are you there?
 @day 02/02/2030
 12:10 | you | it's been months. please just say something
