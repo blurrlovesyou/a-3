@@ -115,9 +115,12 @@ func _spawn_next_tab() -> void:
 	)
 
 
+
 func _on_tab_closed(tab: Control) -> void:
 	if not running or not _open_tabs.has(tab):
 		return
+
+	get_tree().call_group("a3_data_recorder", "record", &"ad_closed")
 
 	_open_tabs.erase(tab)
 

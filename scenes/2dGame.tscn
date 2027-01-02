@@ -463,7 +463,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_o77it")
-minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/dinogame"), NodePath("games/captcha"), NodePath("games/clippygame"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame")]
+minigames = [NodePath("games/logingame"), NodePath("games/notifypopup"), NodePath("games/chatapp/Frame/Margin/Content/chatapp"), NodePath("games/dinogame"), NodePath("games/captcha"), NodePath("games/clippygame"), NodePath("games/wiregameholder/Frame/Margin/Content/wiregame"), null]
 minigame_delays = Array[float]([3.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0])
 explorer_takes_over_after = 2
 challenges = [NodePath("challanges/tabchallange"), NodePath("challanges/WEBCAMEVENT"), NodePath("challanges/overheatedserverchallange")]
@@ -532,21 +532,28 @@ label_settings = SubResource("LabelSettings_8g008")
 [node name="notifypopup" parent="EVENTMANAGER/games" unique_id=1655707665 instance=ExtResource("14_wrhhu")]
 visible = false
 layout_mode = 0
-offset_left = 37.0
+offset_left = 687.0
 offset_top = 37.0
-offset_right = 337.0
+offset_right = 987.0
 offset_bottom = 147.0
 
 [node name="chatapp" parent="EVENTMANAGER/games" unique_id=1023930448 instance=ExtResource("4_ssskx")]
 visible = false
 layout_mode = 0
-offset_left = 115.0
-offset_top = 76.0
-offset_right = 628.0
-offset_bottom = 524.0
+offset_left = 70.0
+offset_top = 40.0
+offset_right = 790.0
+offset_bottom = 555.0
 
 [node name="chatapp" parent="EVENTMANAGER/games/chatapp/Frame/Margin/Content" parent_id_path=PackedInt32Array(1023930448, 29662430) index="0" unique_id=1650252862 node_paths=PackedStringArray("close_window") instance=ExtResource("13_scxgi")]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 close_window = NodePath("../../../..")
 key_sounds = Array[AudioStream]([ExtResource("15_r3am5"), ExtResource("16_as3of"), ExtResource("17_qr5k7"), ExtResource("18_2tekx"), ExtResource("19_adhal"), ExtResource("20_m8iva"), ExtResource("21_g33wt"), ExtResource("22_ylgxn")])
 space_sound = ExtResource("23_r1726")
@@ -1864,8 +1871,8 @@ offset_right = 571.0
 offset_bottom = 126.0
 size_flags_horizontal = 3
 theme_override_fonts/font = ExtResource("7_eyx7u")
-text = "Server CPU temperature has exceeded 
-the safe operating threshold."
+text = "The server in your ROOM is
+overheating. Cool it down quickly!"
 label_settings = SubResource("LabelSettings_gbsdg")
 vertical_alignment = 1
 

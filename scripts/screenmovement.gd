@@ -22,7 +22,12 @@ var is_transitioning := false
 var original_camera_transform: Transform3D #original locaiton of camera before entering
 
 
+var _hint: Label
+var _hint_shows := 0
+
+
 func _ready():
+	add_to_group("computer_area")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
@@ -102,10 +107,43 @@ func enter_computer():
 		if screen_input:
 			screen_input.set_active(true)
 		is_transitioning = false
+		_show_hint()
 	)
 	
 	if server.state == Server.State.OFF:
 		server.set_state(Server.State.STABLE) #turn on serverlights
+
+
+# used by the ending: stand the player up from the computer
+func force_exit() -> void:
+	if is_using_computer and not is_transitioning:
+		exit_computer()
+
+
+# short help line while sitting at the computer (the first 3 times)
+func _show_hint() -> void:
+	if _hint_shows >= 3 or interaction_label == null:
+		return
+	_hint_shows += 1
+	if _hint == null:
+		_hint = Label.new()
+		_hint.label_settings = interaction_label.label_settings
+		_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_hint.text = "[hold right click to zoom in]   [esc to get up]\n(mac trackpad: two-finger click)"
+		interaction_label.get_parent().add_child(_hint)
+		_hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		_hint.offset_left = -320.0
+		_hint.offset_right = 320.0
+		_hint.offset_top = -110.0
+		_hint.offset_bottom = -50.0
+	_hint.modulate.a = 0.0
+	_hint.show()
+	var tween := create_tween()
+	tween.tween_property(_hint, "modulate:a", 1.0, 0.6)
+	tween.tween_interval(6.0)
+	tween.tween_property(_hint, "modulate:a", 0.0, 1.0)
+	tween.tween_callback(_hint.hide)
 
 
 func exit_computer():

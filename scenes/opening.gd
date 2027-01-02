@@ -110,7 +110,7 @@ func _run_monologue() -> void:
 	await _turn_to(computer_target, computer_turn_duration, computer_zoom_fov).finished
 	await _play_sequence("notification")
 
-	dialogue_node.manual_advance = false
+	dialogue_node.manual_advance = true          # all dialogue stays click to continue
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().create_timer(computer_hold_duration).timeout
 

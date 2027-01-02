@@ -35,6 +35,11 @@ func _ready() -> void:
 		for id in ["trojan", "readme"]:
 			if _icons.has(id):
 				_icons[id].show()
+		InternetState.connected = true
+		InternetState.logged_in = true
+		InternetState.server_ip_found = true
+		if _icons.has("terminal"):
+			_icons["terminal"].show()
 
 
 func _input(event: InputEvent) -> void:
@@ -58,6 +63,26 @@ func reveal(id: String) -> void:
 		if reveal_sound:
 			_audio.stream = reveal_sound
 			_audio.play()
+
+
+func set_badge(id: String, on: bool) -> void:
+	if _icons.has(id):
+		_icons[id].set_badge(on)
+
+
+# clippy calls this when the player got the server ip: the terminal icon appears and a note writes the ip down
+func on_ip_found(ip: String) -> void:
+	reveal("terminal")
+	set_badge("terminal", true)
+	# the note lives in the same container as the terminal window, so it can stay above it
+	var manager := get_tree().get_first_node_in_group("event_manager")
+	var container: Node = manager.get_node_or_null("games") if manager else null
+	if container == null:
+		container = get_parent()
+	var note := IpNote.new()
+	container.add_child(note)
+	note.setup(ip)
+	note.move_to_front()
 
 
 func hide_icon(id: String) -> void:
@@ -89,7 +114,6 @@ func _on_icon_selected(icon: Control) -> void:
 
 func _on_icon_opened(id: String) -> void:
 	icon_opened.emit(id)
-	print("desktopexplorer: opened ", id)       # temporary, remove when the apps are hooked up
 
 
 func _deselect_all() -> void:

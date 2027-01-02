@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dlwkpqv7m6od8"]
+
+[ext_resource type="Theme" uid="uid://cv4hjhdlp7pih" path="res://texture/ui bullshit/ui_theme.tres" id="1_e8xkm"]
+[ext_resource type="Script" uid="uid://c6wbx6kmqasfy" path="res://scripts/closebutton.gd" id="2_kcoon"]
+[ext_resource type="Texture2D" uid="uid://ujcgmwygrym0" path="res://texture/ui bullshit/windows frame.png" id="3_aq2is"]
+[ext_resource type="Script" uid="uid://dj6m03lsbprqs" path="res://scenes/terminal.gd" id="4_yuqj5"]
+[ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="5_n4lad"]
+[ext_resource type="Texture2D" uid="uid://cpr1kj2m2l1jt" path="res://texture/ui bullshit/button normal.png" id="6_a7wkq"]
+[ext_resource type="Texture2D" uid="uid://bta8nvqogs0ox" path="res://texture/ui bullshit/button pressed.png" id="7_s5lom"]
+[ext_resource type="Texture2D" uid="uid://c3afsep6yalyf" path="res://texture/ui bullshit/button hover.png" id="8_jjgwn"]
+
+[node name="TerminalWindow" type="Control" unique_id=1580266200]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 737.0
+offset_bottom = 614.0
+theme = ExtResource("1_e8xkm")
+script = ExtResource("2_kcoon")
+free_on_close = false
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=1528293748]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_aq2is")
+draw_center = false
+region_rect = Rect2(0, 0, 544, 464)
+patch_margin_left = 17
+patch_margin_top = 47
+patch_margin_right = 16
+patch_margin_bottom = 41
+
+[node name="Margin" type="MarginContainer" parent="Frame" unique_id=1987821225]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 17
+theme_override_constants/margin_top = 47
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 41
+
+[node name="Content" type="Control" parent="Frame/Margin" unique_id=1233364978]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TerminalUI" type="Control" parent="Frame/Margin/Content" unique_id=1212023907]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_yuqj5")
+
+[node name="Background" type="ColorRect" parent="Frame/Margin/Content/TerminalUI" unique_id=209501472]
+layout_mode = 0
+offset_right = 705.0
+offset_bottom = 526.0
+color = Color(0, 0, 0, 1)
+
+[node name="Padding" type="MarginContainer" parent="Frame/Margin/Content/TerminalUI" unique_id=1590961856]
+layout_mode = 0
+offset_right = 706.0
+offset_bottom = 526.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="Frame/Margin/Content/TerminalUI/Padding" unique_id=1474414882]
+layout_mode = 2
+
+[node name="Output" type="RichTextLabel" parent="Frame/Margin/Content/TerminalUI/Padding/VBox" unique_id=1956490026]
+layout_mode = 2
+fit_content = true
+scroll_following = true
+
+[node name="InputRow" type="HBoxContainer" parent="Frame/Margin/Content/TerminalUI/Padding/VBox" unique_id=1255982130]
+layout_mode = 2
+
+[node name="Prompt" type="Label" parent="Frame/Margin/Content/TerminalUI/Padding/VBox/InputRow" unique_id=1868717209]
+layout_mode = 2
+text = "C:\\>"
+
+[node name="CommandInput" type="LineEdit" parent="Frame/Margin/Content/TerminalUI/Padding/VBox/InputRow" unique_id=1662317594]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleBar" type="HBoxContainer" parent="Frame" unique_id=1655841889]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -14.0
+offset_bottom = 29.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 4
+
+[node name="Icon" type="TextureRect" parent="Frame/TitleBar" unique_id=577170174]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Frame/TitleBar" unique_id=501968354]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("5_n4lad")
+text = "Terminal "
+vertical_alignment = 1
+
+[node name="CloseButton" type="TextureButton" parent="Frame/TitleBar" unique_id=394863072]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("6_a7wkq")
+texture_pressed = ExtResource("7_s5lom")
+texture_hover = ExtResource("8_jjgwn")

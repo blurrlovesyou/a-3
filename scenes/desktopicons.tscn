@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://brp43arw3l3bu" path="res://scripts/desktopexplorer.gd" id="1_expl"]
 [ext_resource type="PackedScene" path="res://scenes/desktopicon.tscn" id="2_icon"]
 [ext_resource type="FontFile" uid="uid://c6031vc4g1acq" path="res://texture/ui bullshit/fonts/PixeloidSans.otf" id="3_ypx83"]
+[ext_resource type="FontFile" uid="uid://djtn5txgb4ak4" path="res://texture/ui bullshit/fonts/PixeloidSans-Bold.otf" id="4_a1gas"]
+[ext_resource type="Texture2D" uid="uid://c3o6jo5rw1o6" path="res://texture/ui bullshit/icons/chatapp-icon.png" id="4_yjdc8"]
+[ext_resource type="Texture2D" uid="uid://byrq5bx60u46x" path="res://texture/ui bullshit/icons/terminal_icon.png" id="6_dlmaf"]
 
 [node name="desktopicons" type="Control" unique_id=1754937463]
 layout_mode = 3
@@ -58,4 +61,31 @@ icon_id = "readme"
 label_text = "readme.txt"
 accent = Color(0.95, 0.8, 0.3, 1)
 font = ExtResource("3_ypx83")
+start_hidden = true
+
+[node name="messages" parent="." unique_id=482913307 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 395.0
+offset_right = 108.0
+offset_bottom = 495.0
+icon_id = "messages"
+label_text = "Messages"
+picture = ExtResource("4_yjdc8")
+accent = Color(0.4, 0.8, 1, 1)
+icon_size = 60.0
+font = ExtResource("4_a1gas")
+
+[node name="terminal" parent="." unique_id=1312961141 instance=ExtResource("2_icon")]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 12.0
+offset_right = 208.0
+offset_bottom = 112.0
+icon_id = "terminal"
+label_text = "Terminal"
+picture = ExtResource("6_dlmaf")
+accent = Color(0.4, 0.9, 0.5, 1)
+icon_size = 60.0
+font = ExtResource("4_a1gas")
 start_hidden = true

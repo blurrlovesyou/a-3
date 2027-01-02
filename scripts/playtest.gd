@@ -1,15 +1,24 @@
 class_name Playtest
-# toggle for playtesting: set SKIP_INTRO to true and the game skips:
-#   - the black screen, camera wake-up and monologue (opening.gd)
-#    - the login screen, notification and chat (the event manager doesn't start)
-# and the trojan.zip + readme icons are already on the desktop
-# remember to set it back to false before handing in the game!
+# ALL the testing switches 
+#
+# BEFORE HANDING IN: set HAND_IN := true: turns every switch below off
+#
+# dev keys while playtesting (only work when HAND_IN is false):
+#   F10  skip the current minigame (counts as won)
+#   F6   start daniel's 3d ending instantly
+#   F7   play sami's ending report ntsantly
 
-const SKIP_INTRO := true
+const HAND_IN := false
 
-# skipping minigames while playtesting (set both to false before handing in the game!):
-#   ENABLE_SKIP_KEY: press SKIP_KEY (F10) while at the computer and the current minigame counts as won
-#   AUTO_SKIP_MINIGAMES: every minigame started from the desktop (dino, captcha, clippy...) is won immediately
-const ENABLE_SKIP_KEY := true
+# start at the desktop as if everything before the wire game is done (intro, chat, clippy, ip found)
+const TEST_BEFORE_WIRE := false
+const SKIP_INTRO := false
+
+const DEV_KEYS := not HAND_IN
+const ENABLE_SKIP_KEY := DEV_KEYS
 const SKIP_KEY := KEY_F10
-const AUTO_SKIP_MINIGAMES := false
+const END_KEY := KEY_F6
+const REPORT_KEY := KEY_F7
+
+# every minigame started from the desktop is won immediately
+const AUTO_SKIP_MINIGAMES := false and not HAND_IN
